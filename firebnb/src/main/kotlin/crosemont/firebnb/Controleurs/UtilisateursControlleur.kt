@@ -20,9 +20,9 @@ class UtilisateursController {
             téléphone = "514-312-7786",
             role = Utilisateur.Role.LOCATAIRE,
             scoreSatisfaction = 0.0,
-            dateCréation = "2024-08-25",
+            anneNaissance = 2002,
             sexe = "Homme",
-            anneNaissance = 2002
+            dateCréation = "2024-08-25"
         ),
         Utilisateur(
             id = 2,
@@ -33,9 +33,10 @@ class UtilisateursController {
             téléphone = "514-332-4733",
             role = Utilisateur.Role.PROPRIÉTAIRE,
             scoreSatisfaction = 2.0,
-            dateCréation = "2024-02-02",
+            anneNaissance = 2002,
             sexe = "Femme",
-            anneNaissance = 2002
+            dateCréation = "2024-02-02"
+
             
         ),
         Utilisateur(
@@ -47,11 +48,42 @@ class UtilisateursController {
             téléphone = "514-114-4563",
             role = Utilisateur.Role.PROPRIÉTAIRE,
             scoreSatisfaction = 4.0,
-            dateCréation = "2023-04-05",
+            anneNaissance = 1999,
             sexe = "Homme",
-            anneNaissance = 1999
+            dateCréation = "2023-04-05"
         )
     )
+
+    @PostMapping("/creer")
+    fun creerUtilisateur() {
+        // Code pour créer un utilisateur (vide)
+    }
+
+    @GetMapping("/{id}")
+    fun afficherUtilisateurParId(@PathVariable id: Long) {
+        // Retourne un utilisateur par ID (vide)
+    }
+
+    @GetMapping("/{id}/reservations")
+    fun afficherReservationsParUtilisateurId(@PathVariable id: Long) {
+        // Retourne les réservations d’un utilisateur donné (vide)
+    }
+
+    @GetMapping("/{userId}/reservation/{reservationId}")
+    fun afficherReservationParId(@PathVariable userId: Long, @PathVariable reservationId: Long) {
+        // Retourne une réservation spécifique pour un utilisateur donné (vide)
+    }
+
+    @PutMapping("/{id}/modifier")
+    fun modifierUtilisateur(@PathVariable id: Long) {
+        // Code pour modifier un utilisateur (vide)
+    }
+
+    @DeleteMapping("/{id}")
+    fun supprimerUtilisateur(@PathVariable id: Long) {
+        // Code pour supprimer un utilisateur par ID (vide)
+    }
 }
+
 
 

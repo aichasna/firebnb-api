@@ -11,6 +11,7 @@ data class Utilisateur(val id:Int,
                        val anneNaissance: Int?,
                        val sexe: String?,
                        val dateCréation: String
+
                        ){
 
     enum class Role{ LOCATAIRE, PROPRIÉTAIRE }
