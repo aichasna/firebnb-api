@@ -7,10 +7,10 @@ data class Utilisateur(val id:Int,
                        val motDePasse: String,
                        val téléphone: String,
                        val role: Role,
-                       val scoreSatisfaction: Double = 0,
-                       val anneNaissance?: Int,
+                       val scoreSatisfaction: Double = 0.0,
+                       val anneNaissance: Int?,
                        val sexe: String?,
-                       val dateCréation: Date
+                       val dateCréation: String
                        ){
 
     enum class Role{ LOCATAIRE, PROPRIÉTAIRE }

@@ -1,6 +1,6 @@
 package crosemont.firebnb.Controleurs
 
-import crosemont.firebnb.Modeles.Utilisateur
+import crosemont.firebnb.Modèles.Utilisateur
 
 import org.springframework.web.bind.annotation.*
 import org.springframework.http.HttpStatus
@@ -52,9 +52,6 @@ class UtilisateursController {
             anneNaissance = 1999
         )
     )
-    @GetMapping("/ ")
-
-
 }
 
 
