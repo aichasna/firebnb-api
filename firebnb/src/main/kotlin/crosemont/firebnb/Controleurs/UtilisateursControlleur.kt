@@ -1,4 +1,4 @@
-package crosemont.firebnb.Controleur
+package crosemont.firebnb.Controleurs
 
 import crosemont.firebnb.Modeles.Utilisateur
 
