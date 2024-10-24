@@ -16,6 +16,7 @@ data class Propriété(val id: Int,
                      val equipements: List<String> = mutableListOf(),
                      val datesDisponibles: List<LocalDate> = mutableListOf(),
                      val animauxAcceptes: Boolean,
+                     val disponible: Boolean,
                      val propriétaire: Utilisateur,
 ){
 }
