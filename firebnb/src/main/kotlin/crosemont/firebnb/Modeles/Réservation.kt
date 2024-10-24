@@ -10,7 +10,8 @@ data class Réservation (val id: Int,
                         val dateDépart: LocalDate,
                         val dateRéservation: LocalDate,
                         val prix: Double,
-                        val status: Status
+                        val status: Status,
+                        val addresse : String
     ){
     enum class Status { EN_ATTENTE, ACCEPTE, REFUSE, COMPLETE, ANNULE }
 
