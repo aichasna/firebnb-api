@@ -54,33 +54,43 @@ class UtilisateursController {
         )
     )
 
-    @PostMapping("/creer")
+    @PostMapping("/")
     fun creerUtilisateur() {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
         // Code pour créer un utilisateur (vide)
     }
 
     @GetMapping("/{id}")
     fun afficherUtilisateurParId(@PathVariable id: Long) {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
         // Retourne un utilisateur par ID (vide)
+    }
+    @GetMapping(params = ["role"])
+    fun obtenirUtilisateursParRole(@RequestParam role: Double): ResponseEntity<String> {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
     }
 
     @GetMapping("/{id}/reservations")
     fun afficherReservationsParUtilisateurId(@PathVariable id: Long) {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
         // Retourne les réservations d’un utilisateur donné (vide)
     }
 
     @GetMapping("/{userId}/reservation/{reservationId}")
     fun afficherReservationParId(@PathVariable userId: Long, @PathVariable reservationId: Long) {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
         // Retourne une réservation spécifique pour un utilisateur donné (vide)
     }
 
-    @PutMapping("/{id}/modifier")
+    @PutMapping("/{id}/")
     fun modifierUtilisateur(@PathVariable id: Long) {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
         // Code pour modifier un utilisateur (vide)
     }
 
     @DeleteMapping("/{id}")
     fun supprimerUtilisateur(@PathVariable id: Long) {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
         // Code pour supprimer un utilisateur par ID (vide)
     }
 }
