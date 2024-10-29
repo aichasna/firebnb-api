@@ -4,22 +4,20 @@ DELETE FROM Propriete;
 DELETE FROM Utilisateur;
 
 -- Insert data Utilisateur
-INSERT INTO Utilisateur (nom, prenom, email, mot_de_passe, telephone, role, ScoreSatisfaction, anneeNaissance, sexe, DateCreation)
+INSERT INTO Utilisateur (nom, prenom, email, motDePasse, telephone, role, scoreSatisfaction, anneeNaissance, sexe) 
 VALUES 
-('Durand', 'Marie', 'marie.durand@gmail.com', 'password123', '555-1234', 'Locataire', 4.5, 1990, 'Femme', '2024-10-23'),
-('Dupont', 'Jean', 'jean.dupont@gmail.com', 'jeanpass', '555-5678', 'Proprietaire', 3.9, 1985, 'Homme', '2024-09-10'),
-('Smith', 'Alex', 'alex.smith@gmail.com', 'alex456', '555-9876', 'Locataire', 5.0, 1995, 'Autre', '2024-10-01');
+('Dupont', 'Jean', 'jean.dupont@example.com', 'motdepasse123', '0612345678', 'LOCATAIRE', 4.5, 1990, 'HOMME'),
+('Martin', 'Sophie', 'sophie.martin@example.com', 'motdepasse456', '0698765432', 'PROPRIÉTAIRE', 5.0, 1988, 'FEMME');
 
 -- Insert data Propriete
-INSERT INTO Propriete (utilisateur_id, adresse, equipements, description, date_disponible, nb_chambres, nb_invite, nb_salle_de_bain, animaux_acceptes)
+INSERT INTO Propriete (titre, description, adresse, nbChambres, nbSallesDeBain, capaciteMax, prixParNuit, animauxAcceptes, utilisateurId) 
 VALUES 
-(2, '123 Rue de Paris', '[Wifi, TV, Cuisine]', 'Appartement spacieux au centre-ville', '2024-11-01', 2, 4, 1, TRUE),
-(2, '456 Rue des Lilas', '[Piscine, Parking]', 'Maison avec piscine proche des commerces', '2024-12-15', 3, 6, 2, FALSE),
-(3, '789 Avenue des Champs', '[Chauffage, Lave-linge]', 'Studio confortable dans quartier calme', '2024-10-30', 1, 2, 1, TRUE);
+('Maison de campagne', 'Belle maison avec vue sur la montagne', '123 Rue des Alpes, Lyon', 3, 2, 6, 120.0, TRUE, 2),
+('Appartement en ville', 'Appartement moderne en plein centre-ville', '45 Boulevard Haussmann, Paris', 2, 1, 4, 90.0, FALSE, 2);
+
 
 -- Insert data Reservation
-INSERT INTO Reservation (utilisateur_id, propriete_id, date_arrive, date_sortie, dateReservation, prix, Status)
+INSERT INTO Reservation (utilisateurId, proprieteId, dateArrive, dateSortie, dateReservation, prix, status) 
 VALUES 
-(1, 1, '2024-11-05', '2024-11-10', '2024-10-24', 500, 'Accepté'),
-(1, 2, '2024-12-20', '2024-12-27', '2024-10-24', 1200, 'En attente'),
-(3, 3, '2024-11-01', '2024-11-05', '2024-10-23', 400, 'Complété');
+(1, 1, '2024-12-20', '2024-12-27', '2024-10-25', 840.0, 'EN_ATTENTE'),
+(1, 2, '2025-01-10', '2025-01-15', '2024-10-26', 450.0, 'ACCEPTÉ');
