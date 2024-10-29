@@ -10,7 +10,7 @@ CREATE TABLE Utilisateur (
     ScoreSatisfaction DOUBLE DEFAULT 0 NOT NULL,
     anneeNaissance INT(4),
     sexe SET('Homme', 'Femme', 'Autre'),
-    DateCreation DATE NOT NULL DEFAULT CURRENT_DATE,
+    DateCreation DATE NOT NULL DEFAULT (CURRENT_DATE),
     PRIMARY KEY (id)
 );
 
