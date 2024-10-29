@@ -1,0 +1,39 @@
+-- Utilisateur
+CREATE TABLE Utilisateur (
+    id INT AUTO_INCREMENT NOT NULL,
+    nom VARCHAR(255) NOT NULL,
+    prenom VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    mot_de_passe VARCHAR(255) NOT NULL,
+    telephone VARCHAR(255) NOT NULL,
+    role ENUM('Locataire', 'Proprietaire') NOT NULL,
+    ScoreSatisfaction DOUBLE DEFAULT 0 NOT NULL,
+    anneeNaissance INT(4),
+    sexe SET('Homme', 'Femme', 'Autre'),
+    DateCreation DATE NOT NULL DEFAULT CURRENT_DATE,
+    PRIMARY KEY (id)
+);
+
+-- Insert data Utilisateur
+INSERT INTO Utilisateur (nom, prenom, email, mot_de_passe, telephone, role, ScoreSatisfaction, anneeNaissance, sexe, DateCreation)
+VALUES 
+('Durand', 'Marie', 'marie.durand@gmail.com', 'password123', '555-1234', 'Locataire', 4.5, 1990, 'Femme', '2024-10-23'),
+('Dupont', 'Jean', 'jean.dupont@gmail.com', 'jeanpass', '555-5678', 'Proprietaire', 3.9, 1985, 'Homme', '2024-09-10'),
+('Smith', 'Alex', 'alex.smith@gmail.com', 'alex456', '555-9876', 'Locataire', 5.0, 1995, 'Autre', '2024-10-01');
+
+-- Propriete
+CREATE TABLE Propriete (
+    id INT AUTO_INCREMENT NOT NULL,
+    utilisateur_id INT NOT NULL,
+    adresse VARCHAR(255),
+    photo BLOB,
+    equipements TEXT,
+    description TEXT,
+    date_disponible DATE,
+    nb_chambres INT,
+    nb_invite INT,
+    nb_salle_de_bain INT,
+    animaux_acceptes BOOLEAN,
+    PRIMARY KEY (id),
+    FOREIGN KEY (utilisateur_id) REFERENCES Utilisateur(id)
+);
