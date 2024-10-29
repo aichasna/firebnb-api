@@ -5,10 +5,12 @@ import crosemont.firebnb.Modeles.Utilisateur
 import org.springframework.web.bind.annotation.*
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
+import java.time.LocalDate
 
 @RestController
 @RequestMapping("/utilisateurs")
 class UtilisateursController {
+
     @GetMapping
     fun obtenir_Utilisateurs() = listOf(
         Utilisateur(
@@ -21,8 +23,8 @@ class UtilisateursController {
             role = Utilisateur.Role.LOCATAIRE,
             scoreSatisfaction = 0.0,
             anneNaissance = 2002,
-            sexe = "Homme",
-            dateCréation = "2024-08-25"
+            sexe = Utilisateur.Sexe.HOMME,
+            dateCréation = LocalDate.of(2024, 8,25)
         ),
         Utilisateur(
             id = 2,
@@ -34,8 +36,8 @@ class UtilisateursController {
             role = Utilisateur.Role.PROPRIÉTAIRE,
             scoreSatisfaction = 2.0,
             anneNaissance = 2002,
-            sexe = "Femme",
-            dateCréation = "2024-02-02"
+            sexe = Utilisateur.Sexe.FEMME,
+            dateCréation = LocalDate.of(2024, 8,25, )
 
             
         ),
@@ -49,47 +51,47 @@ class UtilisateursController {
             role = Utilisateur.Role.PROPRIÉTAIRE,
             scoreSatisfaction = 4.0,
             anneNaissance = 1999,
-            sexe = "Homme",
-            dateCréation = "2023-04-05"
+            sexe = Utilisateur.Sexe.HOMME,
+            dateCréation = LocalDate.of(2024, 8,25, )
         )
     )
 
     @PostMapping("/")
-    fun creerUtilisateur() {
+    fun creerUtilisateur(): ResponseEntity<String> {
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
         // Code pour créer un utilisateur (vide)
     }
 
     @GetMapping("/{id}")
-    fun afficherUtilisateurParId(@PathVariable id: Long) {
+    fun afficherUtilisateurParId(@PathVariable id: Int): ResponseEntity<String> {
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
         // Retourne un utilisateur par ID (vide)
     }
     @GetMapping(params = ["role"])
-    fun obtenirUtilisateursParRole(@RequestParam role: Double): ResponseEntity<String> {
+    fun obtenirUtilisateursParRole(@RequestParam role: String): ResponseEntity<String> {
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
     }
 
     @GetMapping("/{id}/reservations")
-    fun afficherReservationsParUtilisateurId(@PathVariable id: Long) {
+    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<String> {
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
         // Retourne les réservations d’un utilisateur donné (vide)
     }
 
-    @GetMapping("/{userId}/reservation/{reservationId}")
-    fun afficherReservationParId(@PathVariable userId: Long, @PathVariable reservationId: Long) {
+    @GetMapping("/{Id}/reservation/{reservationId}")
+    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Long): ResponseEntity<String> {
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
         // Retourne une réservation spécifique pour un utilisateur donné (vide)
     }
 
-    @PutMapping("/{id}/")
-    fun modifierUtilisateur(@PathVariable id: Long) {
+    @PutMapping("/{id}")
+    fun modifierUtilisateur(@PathVariable id: Int): ResponseEntity<String> {
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
         // Code pour modifier un utilisateur (vide)
     }
 
     @DeleteMapping("/{id}")
-    fun supprimerUtilisateur(@PathVariable id: Long) {
+    fun supprimerUtilisateur(@PathVariable id: Int): ResponseEntity<String> {
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
         // Code pour supprimer un utilisateur par ID (vide)
     }
