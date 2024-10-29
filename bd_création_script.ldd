@@ -44,3 +44,31 @@ CREATE TABLE Reservation (
     FOREIGN KEY (utilisateurId) REFERENCES Utilisateur(id),
     FOREIGN KEY (proprieteId) REFERENCES Propriete(id)
 );
+
+CREATE TABLE `photos` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `photo` blob NOT NULL,
+  `proprieteId` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `propriete_id_idx` (`proprieteId`),
+  CONSTRAINT `propriete_id` FOREIGN KEY (`proprieteId`) REFERENCES `propriete` (`id`)
+);
+
+CREATE TABLE `datesDisponibles` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `dateDebut` Date,
+  `dateFin` Date,
+  `proprieteId` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `propriete_id_idx` (`proprieteId`),
+  CONSTRAINT `propriete_idDate` FOREIGN KEY (`proprieteId`) REFERENCES `propriete` (`id`)
+  );
+  
+  CREATE TABLE `equipements` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nom` blob NOT NULL,
+  `proprieteId` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `propriete_id_idx` (`proprieteId`),
+  CONSTRAINT `propriete_idEquip` FOREIGN KEY (`proprieteId`) REFERENCES `propriete` (`id`)
+);
