@@ -10,9 +10,27 @@ VALUES
 ('Maison de campagne', 'Belle maison avec vue sur la montagne', '123 Rue des Alpes, Lyon', 3, 2, 6, 120.0, TRUE, 2),
 ('Appartement en ville', 'Appartement moderne en plein centre-ville', '45 Boulevard Haussmann, Paris', 2, 1, 4, 90.0, FALSE, 2);
 
-
 -- Insert data Reservation
 INSERT INTO Reservation (utilisateurId, proprieteId, dateArrive, dateSortie, dateReservation, prix, status) 
 VALUES 
 (1, 1, '2024-12-20', '2024-12-27', '2024-10-25', 840.0, 'EN_ATTENTE'),
 (1, 2, '2025-01-10', '2025-01-15', '2024-10-26', 450.0, 'ACCEPTÉ');
+
+INSERT INTO `photos` (`photo`, `proprieteId`)
+VALUES
+  ('/path/to/photo1.jpg', 1),
+  ('/path/to/photo2.jpg', 1),
+  ('/path/to/photo3.jpg', 2);
+  
+  INSERT INTO `datesDisponibles` (`dateDebut`, `dateFin`, `proprieteId`)
+VALUES
+  ('2024-11-01', '2024-11-10', 1),
+  ('2024-12-01', '2024-12-15', 1),
+  ('2025-01-01', '2025-01-10', 2);
+
+    INSERT INTO `equipements` (`nom`, `proprieteId`)
+VALUES
+  ('WiFi', 1),
+  ('Piscine', 1),
+  ('Parking', 2),
+  ('Salle de sport', 2);
