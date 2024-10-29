@@ -1,0 +1,25 @@
+-- Suppression des données existantes pour éviter les doublons
+DELETE FROM Reservation;
+DELETE FROM Propriete;
+DELETE FROM Utilisateur;
+
+-- Insert data Utilisateur
+INSERT INTO Utilisateur (nom, prenom, email, mot_de_passe, telephone, role, ScoreSatisfaction, anneeNaissance, sexe, DateCreation)
+VALUES 
+('Durand', 'Marie', 'marie.durand@gmail.com', 'password123', '555-1234', 'Locataire', 4.5, 1990, 'Femme', '2024-10-23'),
+('Dupont', 'Jean', 'jean.dupont@gmail.com', 'jeanpass', '555-5678', 'Proprietaire', 3.9, 1985, 'Homme', '2024-09-10'),
+('Smith', 'Alex', 'alex.smith@gmail.com', 'alex456', '555-9876', 'Locataire', 5.0, 1995, 'Autre', '2024-10-01');
+
+-- Insert data Propriete
+INSERT INTO Propriete (utilisateur_id, adresse, equipements, description, date_disponible, nb_chambres, nb_invite, nb_salle_de_bain, animaux_acceptes)
+VALUES 
+(2, '123 Rue de Paris', '[Wifi, TV, Cuisine]', 'Appartement spacieux au centre-ville', '2024-11-01', 2, 4, 1, TRUE),
+(2, '456 Rue des Lilas', '[Piscine, Parking]', 'Maison avec piscine proche des commerces', '2024-12-15', 3, 6, 2, FALSE),
+(3, '789 Avenue des Champs', '[Chauffage, Lave-linge]', 'Studio confortable dans quartier calme', '2024-10-30', 1, 2, 1, TRUE);
+
+-- Insert data Reservation
+INSERT INTO Reservation (utilisateur_id, propriete_id, date_arrive, date_sortie, dateReservation, prix, Status)
+VALUES 
+(1, 1, '2024-11-05', '2024-11-10', '2024-10-24', 500, 'Accepté'),
+(1, 2, '2024-12-20', '2024-12-27', '2024-10-24', 1200, 'En attente'),
+(3, 3, '2024-11-01', '2024-11-05', '2024-10-23', 400, 'Complété');
