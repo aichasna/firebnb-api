@@ -1,4 +1,4 @@
-package crosemont.firebnb.Dao
+package crosemont.firebnb.DAO
 
 interface DAO<T> {
     fun chercherTous(): List<T>
