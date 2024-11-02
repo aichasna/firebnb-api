@@ -57,10 +57,7 @@ class UtilisateursController {
     )
 
     @PostMapping("/")
-    fun creerUtilisateur(): ResponseEntity<String> {
-        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
-        // Code pour créer un utilisateur (vide)
-    }
+    fun creerUtilisateur(@RequestBody utilisateur: Utilisateur): ResponseEntity<Utilisateur> = ResponseEntity(HttpStatus.NOT_IMPLEMENTED)
 
     @GetMapping("/{id}")
     fun afficherUtilisateurParId(@PathVariable id: Int): ResponseEntity<String> {
