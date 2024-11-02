@@ -1,7 +1,8 @@
 package crosemont.firebnb.DAO
-import crosemont.firebnb.Modèles.Utilisateur
 
-interface UtilisateurDAO: DAO<Utilisateur> {
+import crosemont.firebnb.Modeles.Utilisateur
+
+interface UtilisateursDAO: DAO<Utilisateur> {
     override fun chercherTous(): List<Utilisateur>
     override fun chercherParId(id: Int): Utilisateur?
     override fun ajouter(utilisateur: Utilisateur): Utilisateur?
