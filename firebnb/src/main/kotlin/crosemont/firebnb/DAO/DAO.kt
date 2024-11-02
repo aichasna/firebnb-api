@@ -2,8 +2,8 @@ package crosemont.firebnb.DAO
 
 interface DAO<T> {
     fun chercherTous(): List<T>
-    fun chercherParCode(code: String): T?
+    fun chercherParId(id: Int): T?
     fun ajouter(element: T): T?
-    fun modifier(id: String, element: T): T?
-    fun effacer(id: String)
+    fun modifier(id: Int, element: T): T?
+    fun effacer(id: Int)
 }
