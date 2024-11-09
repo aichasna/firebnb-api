@@ -128,10 +128,24 @@ class UtilisateursController(val service: UtilisateursService) {
         // Code pour modifier un utilisateur (vide)
     }
 
-    @DeleteMapping("/{id}")
-    fun supprimerUtilisateur(@PathVariable id: Int): ResponseEntity<String> {
-        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
-        // Code pour supprimer un utilisateur par ID (vide)
+    @Operation(
+        summary = "supprimer un utilisateur.",
+        description = "supprimer un utilisateur du service.",
+        operationId = "supprimerUtilisateur",
+        responses = [
+            ApiResponse(responseCode = "204", description = "La suppression de l'utilisateur a été effectuée."),
+            ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
+            ApiResponse(responseCode = "401", description = "L'utilisateur voulant effectuer l'opération n'est pas correctement authentifié."),
+            ApiResponse(responseCode = "403", description = "L'utilisateur voulant effectuer l'opération n'a pas les droits nécessaires."),
+            ApiResponse(responseCode = "404", description = "ce compte n'est pas inscrit au service."),
+        ])
+
+    @DeleteMapping(
+        value = ["/utilisateur/{id}"]
+    )
+    fun supprimerUtilisateur(@PathVariable id: Int): ResponseEntity<Void> {
+        service.effacer(id)
+        return ResponseEntity.noContent().build()
     }
 }
 
