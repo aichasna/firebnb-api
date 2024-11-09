@@ -1,6 +1,7 @@
 package crosemont.firebnb.DAO
 
 import crosemont.firebnb.Modeles.Utilisateur
+import crosemont.firebnb.Modeles.Reservation
 
 import crosemont.firebnb.DAO.UtilisateursDAO
 import org.springframework.jdbc.core.JdbcTemplate
@@ -76,5 +77,47 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
 
     override fun effacer(id: Int) {
         db.update("DELETE FROM Utilisateurs WHERE id = ?", id)
+    }
+
+    override fun chercherParRole(role : String): Utilisateur?{
+      return db.query("SELECT * FROM Utilisateurs WHERE role = ?", arrayOf(role)) { resultat, _ ->
+            Utilisateur(
+                id = resultat.getInt("id"),
+                nom = resultat.getString("nom"),
+                prénom = resultat.getString("prenom"),
+                email = resultat.getString("email"),
+                motDePasse = resultat.getString("motDePasse"),
+                téléphone = resultat.getString("telephone"),
+                role = Utilisateur.Role.valueOf(resultat.getString("role")),
+                scoreSatisfaction = resultat.getDouble("scoreSatisfaction"),
+                anneNaissance = resultat.getInt("anneeNaissance").takeIf { !resultat.wasNull() },
+                sexe = Utilisateur.Sexe.valueOf(resultat.getString("sexe")),
+                dateCréation = resultat.getObject("dateCreation", LocalDate::class.java)
+            )
+        }.firstOrNull()
+    }
+
+    fun chercherReservationsParUtilisateur(idUtilisateur : Int):List<Reservation> {
+        ("SELECT * FROM Reservations WHERE idUtilisateur = ?", arrayOf(idUtilisateur)) { resultat, _ ->
+            Reservation(
+                id = resultat.getInt("id"),
+                idUtilisateur = resultat.getInt("idUtilisateur"),
+                dateDebut = resultat.getObject("dateDebut", LocalDate::class.java),
+                dateFin = resultat.getObject("dateFin", LocalDate::class.java),
+                statut = resultat.getString("statut")
+            )
+        }
+    }
+
+    override fun chercherUneReservationParUtilisateur(idUtilisateur: Int, idReservation :Int ): Reservation? {
+        return db.query("SELECT * FROM Reservations WHERE idUtilisateur = ? AND idReservation = ? LIMIT 1", arrayOf(idUtilisateur,idReservation)) { resultat, _ ->
+            Reservation(
+                id = resultat.getInt("id"),
+                idUtilisateur = resultat.getInt("idUtilisateur"),
+                dateDebut = resultat.getObject("dateDebut", LocalDate::class.java),
+                dateFin = resultat.getObject("dateFin", LocalDate::class.java),
+                statut = resultat.getString("statut" )
+            )
+        }.firstOrNull()
     }
 }
