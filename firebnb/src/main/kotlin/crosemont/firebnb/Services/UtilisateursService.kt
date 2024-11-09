@@ -5,6 +5,9 @@ import crosemont.firebnb.DAO.UtilisateurDAOImpl
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Modeles.Réservation
 import org.springframework.stereotype.Service
+import crosemont.firebnb.Exceptions.RessourceInexistanteException
+import crosemont.firebnb.Exceptions.ConflitAvecUneRessourceExistanteException
+
 
 @Service
 class UtilisateurService( val utilisateur_dao: UtilisateurDAO = UtilisateurDAOImpl() ) {
@@ -20,6 +23,10 @@ class UtilisateurService( val utilisateur_dao: UtilisateurDAO = UtilisateurDAOIm
     fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation? = dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)
 
     fun ajouter(utilisateur: Utilisateur): Utilisateur? {
+      val utilisateur = dao.chercherParId(id)
+      if (utilisateur != null ) {
+        throw ConflitAvecUneRessourceExistanteException("L'utilisateur $id existe déjà")
+}
         return dao.ajouter(utilisateur)
     }
 
