@@ -1,16 +1,31 @@
 package crosemont.firebnb.Controleurs
 
 import crosemont.firebnb.Modeles.Utilisateur
-
+import crosemont.firebnb.Services.UtilisateursService
 import org.springframework.web.bind.annotation.*
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import java.time.LocalDate
 
 @RestController
-@RequestMapping("/utilisateurs")
-class UtilisateursController {
-
+@RequestMapping("\${api.base-path:}")`
+@Tag(
+    name = "Utilisateur",
+    description = "Points d'accès aux ressources liées aux utilisateurs inscrits au service."
+)
+class UtilisateursController(val service: UtilisateursService) {
+    @Operation(
+        summary = "Obtenir la liste des utilisateurs.",
+        description = "Retourne la liste de tous les utilisateurs inscrits au service.",
+        operationId = "obtenirUtilisateurs",
+        responses = [
+            ApiResponse(responseCode = "200", description = "Une liste des utilisateurs, potentiellement vide, a été retournée."),
+        ])
+    @GetMapping(
+        value = ["/utilisateurs"],
+        produces = ["application/json"])
+    fun obtenirUtilisateurs() = service.chercherTous()
+    /*
     @GetMapping
     fun obtenir_Utilisateurs() = listOf(
         Utilisateur(
@@ -54,7 +69,7 @@ class UtilisateursController {
             sexe = Utilisateur.Sexe.HOMME,
             dateCréation = LocalDate.of(2024, 8,25, )
         )
-    )
+    )*/
 
     @PostMapping("/")
     fun creerUtilisateur(@RequestBody utilisateur: Utilisateur): ResponseEntity<Utilisateur> = ResponseEntity(HttpStatus.NOT_IMPLEMENTED)
