@@ -4,8 +4,8 @@ import crosemont.firebnb.Propriété
 import java.time.LocalDate
 
 data class Réservation (val id: Int,
-                        val locataire_id: Utilisateur,
-                        val propriété_id: Propriété,
+                        val locataire: Utilisateur,
+                        val propriété: Propriété,
                         val dateArrivée: LocalDate,
                         val dateDépart: LocalDate,
                         val dateRéservation: LocalDate,

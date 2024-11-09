@@ -1,0 +1,101 @@
+package crosemont.firebnb.Controleurs
+
+import crosemont.firebnb.Modeles.Utilisateur
+
+import org.springframework.web.bind.annotation.*
+import org.springframework.http.HttpStatus
+import org.springframework.http.ResponseEntity
+import java.time.LocalDate
+
+@RestController
+@RequestMapping("/utilisateurs")
+class UtilisateursController {
+
+    @GetMapping
+    fun obtenir_Utilisateurs() = listOf(
+        Utilisateur(
+            id = 1,
+            nom = "Ben Othman",
+            prénom = "Selim",
+            email  = "selim@gmail.com",
+            motDePasse="ABC123",
+            téléphone = "514-312-7786",
+            role = Utilisateur.Role.LOCATAIRE,
+            scoreSatisfaction = 0.0,
+            anneNaissance = 2002,
+            sexe = Utilisateur.Sexe.HOMME,
+            dateCréation = LocalDate.of(2024, 8,25)
+        ),
+        Utilisateur(
+            id = 2,
+            nom = "Barbier",
+            prénom = "josephine",
+            email = "josephine@gmail.com",
+            motDePasse="jojo112",
+            téléphone = "514-332-4733",
+            role = Utilisateur.Role.PROPRIÉTAIRE,
+            scoreSatisfaction = 2.0,
+            anneNaissance = 2002,
+            sexe = Utilisateur.Sexe.FEMME,
+            dateCréation = LocalDate.of(2024, 8,25, )
+
+            
+        ),
+        Utilisateur(
+            id = 3,
+            nom = "Tramblay",
+            prénom = "Bob",
+            email = "bob@gmail.com",
+            motDePasse= "bobby2020",
+            téléphone = "514-114-4563",
+            role = Utilisateur.Role.PROPRIÉTAIRE,
+            scoreSatisfaction = 4.0,
+            anneNaissance = 1999,
+            sexe = Utilisateur.Sexe.HOMME,
+            dateCréation = LocalDate.of(2024, 8,25, )
+        )
+    )
+
+    @PostMapping("/")
+    fun creerUtilisateur(): ResponseEntity<String> {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
+        // Code pour créer un utilisateur (vide)
+    }
+
+    @GetMapping("/{id}")
+    fun afficherUtilisateurParId(@PathVariable id: Int): ResponseEntity<String> {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
+        // Retourne un utilisateur par ID (vide)
+    }
+    @GetMapping(params = ["role"])
+    fun obtenirUtilisateursParRole(@RequestParam role: String): ResponseEntity<String> {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
+    }
+
+    @GetMapping("/{id}/reservations")
+    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<String> {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
+        // Retourne les réservations d’un utilisateur donné (vide)
+    }
+
+    @GetMapping("/{Id}/reservation/{reservationId}")
+    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Long): ResponseEntity<String> {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
+        // Retourne une réservation spécifique pour un utilisateur donné (vide)
+    }
+
+    @PutMapping("/{id}")
+    fun modifierUtilisateur(@PathVariable id: Int): ResponseEntity<String> {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
+        // Code pour modifier un utilisateur (vide)
+    }
+
+    @DeleteMapping("/{id}")
+    fun supprimerUtilisateur(@PathVariable id: Int): ResponseEntity<String> {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
+        // Code pour supprimer un utilisateur par ID (vide)
+    }
+}
+
+
+
