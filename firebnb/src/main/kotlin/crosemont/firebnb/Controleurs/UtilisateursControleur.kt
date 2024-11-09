@@ -71,8 +71,34 @@ class UtilisateursController(val service: UtilisateursService) {
         )
     )*/
 
+    @Operation(
+        summary = "Inscrire un utilisateur.",
+        description = "Inscrit un utilisateur au service.",
+        operationId = "creerUtilisateur",
+        responses = [
+            ApiResponse(responseCode = "201", description = "L'utilisateur a été ajouté."),
+            ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
+            ApiResponse(responseCode = "409", description = "L'utilisateur est déjà inscrit au service.")
+        ])
+    @PostMapping(
+        value = ["/utilisateurs"],
+        consumes = ["application/json"],
+        produces = ["application/json"])
     @PostMapping("/")
-    fun creerUtilisateur(@RequestBody utilisateur: Utilisateur): ResponseEntity<Utilisateur> = ResponseEntity(HttpStatus.NOT_IMPLEMENTED)
+    fun creerUtilisateur(@RequestBody utilisateur: Utilisateur): ResponseEntity<Utilisateur> {
+        val nouvelUtilisateur = service.ajouter(Utilisateur)
+
+        if (nouveauRnouvelUtilisateur != null) {
+            val uri = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{code}")
+                .buildAndExpand(nouvelUtilisateur.id)
+                .toUri()
+
+            return ResponseEntity.created(uri).body(nouvelUtilisateur)
+        }
+        return ResponseEntity.badRequest().build()
+    }
 
     @GetMapping("/{id}")
     fun afficherUtilisateurParId(@PathVariable id: Int): ResponseEntity<String> {
