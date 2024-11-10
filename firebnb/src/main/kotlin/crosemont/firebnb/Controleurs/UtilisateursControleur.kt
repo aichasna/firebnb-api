@@ -125,10 +125,22 @@ class UtilisateursController(val service: UtilisateursService) {
         produces = ["application/json"])
     fun obtenirUtilisateursParRole() = service.chercherTousParRole()
 
+
+
+    @Operation(
+    summary = "Obtenir une liste de réservations par ID utilisateur.",
+    description = "Retourne une liste de réservations en utilisant l'ID de l'utilisateur",
+    operationId = "obtenirReservationsParUtilisateur",
+    responses = [
+        ApiResponse(responseCode = "200", description = "Les réservation ont été trouvée."),
+        ApiResponse(responseCode = "404", description = "Les réservations ou l'utilisateur spécifié n'existe pas."),
+        ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
+    ])
+
     @GetMapping("/{id}/reservations")
-    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<String> {
-        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
-        // Retourne les réservations d’un utilisateur donné (vide)
+    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<Reservation> {
+        service.chercherReservationsParUtilisateur(id) ?: throw RessourceInexistanteException("L'utilisateur $id n' a pas de reservation.")
+       
     }
 
     @Operation(
@@ -142,10 +154,9 @@ class UtilisateursController(val service: UtilisateursService) {
     ])
 
     @GetMapping("/{Id}/reservation/{reservationId}")
-    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Long): ResponseEntity<String> {
-        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
-        // Retourne une réservation spécifique pour un utilisateur donné (vide)
-    }
+    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Long): ResponseEntity<Reservation> { 
+        service.chercherUneReservationParUtilisateur(id , reservationId) ?: throw RessourceInexistanteException("La reservation $reservationId ou l'utilisateur $id n'existe pas.")
+        }
     @Operation(
         summary = "Modifier un compte utilisateur.",
         description = "Modifie les informations du compte utilisateur.",
