@@ -81,10 +81,9 @@ class UtilisateursController(val service: UtilisateursService) {
             ApiResponse(responseCode = "409", description = "L'utilisateur est déjà inscrit au service.")
         ])
     @PostMapping(
-        value = ["/utilisateurs"],
+        value = ["/"],
         consumes = ["application/json"],
         produces = ["application/json"])
-    @PostMapping("/")
     fun creerUtilisateur(@RequestBody utilisateur: Utilisateur): ResponseEntity<Utilisateur> {
         val nouvelUtilisateur = service.ajouter(Utilisateur)
 
@@ -100,15 +99,31 @@ class UtilisateursController(val service: UtilisateursService) {
         return ResponseEntity.badRequest().build()
     }
 
-    @GetMapping("/{id}")
-    fun afficherUtilisateurParId(@PathVariable id: Int): ResponseEntity<String> {
-        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
-        // Retourne un utilisateur par ID (vide)
-    }
-    @GetMapping(params = ["role"])
-    fun obtenirUtilisateursParRole(@RequestParam role: String): ResponseEntity<String> {
-        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
-    }
+    @Operation(
+        summary = "Obtenir un utilisateur par son id.",
+        description = "Retourne les informations d'un utiliateur en le cherchant par son id.",
+        operationId = "afficherUtilisateurParId",
+        responses = [
+            ApiResponse(responseCode = "200", description = "L'utilisateur a été trouvé."),
+            ApiResponse(responseCode = "404", description = "L'utilisateur recherché n'existe pas dans le service.")
+        ])
+    @GetMapping(
+        value = ["/{id}"],
+        produces = ["application/json"])
+    fun afficherUtilisateurParId(@PathVariable id: Int): ResponseEntity<String>  = service.chercherParId(id) ?: throw RessourceInexistanteException("L'utilisateur $id n'existe pas.")
+    
+    @Operation(
+        summary = "Obtenir la liste des utilisateurs par role.",
+        description = "Retourne la liste de tous les utilisateurs qui ont le même rôle.",
+        operationId = "obtenirUtilisateursParRole",
+        responses = [
+            ApiResponse(responseCode = "200", description = "Une liste des utilisateurs, potentiellement vide, a été retournée."),
+        ])
+    @GetMapping(
+        value = ["/utilisateurs"],
+        params = ["role"],
+        produces = ["application/json"])
+    fun obtenirUtilisateursParRole() = service.chercherTousParRole()
 
     @GetMapping("/{id}/reservations")
     fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<String> {
