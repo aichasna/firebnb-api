@@ -1,0 +1,49 @@
+package crosemont.firebnb.Services
+
+import crosemont.firebnb.DAO.UtilisateurDAO
+import crosemont.firebnb.DAO.UtilisateurDAOImpl
+import crosemont.firebnb.Modeles.Utilisateur
+import crosemont.firebnb.Modeles.Réservation
+import org.springframework.stereotype.Service
+import crosemont.firebnb.Exceptions.RessourceInexistanteException
+import crosemont.firebnb.Exceptions.ConflitAvecUneRessourceExistanteException
+
+
+@Service
+class UtilisateurService( val utilisateur_dao: UtilisateurDAO = UtilisateurDAOImpl() ) {
+
+	fun validerDroit(utilisateur: Utilisateur, role: Utilisateur.Role): Boolean{
+        return utilisateur.role == role
+    }
+
+    fun chercherTous(): List<Utilisateur> = dao.chercherTous()
+    fun chercherParId(id: Int): Utilisateur? = dao.chercherParId(id)
+    fun chercherTousParRole(role: String): List<Utilisateur> = dao.chercherParRole(role)
+    fun chercherReservationsParUtilisateur(id_utilisateur: Int): List<Réservation> = dao.chercherReservationsParUtilisateur(id_utilisateur)
+    fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation? = dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)
+
+    fun ajouter(utilisateur: Utilisateur): Utilisateur? {
+      val utilisateur = dao.chercherParId(id)
+      if (utilisateur != null ) {
+        throw ConflitAvecUneRessourceExistanteException("L'utilisateur $id existe déjà")
+}
+        return dao.ajouter(utilisateur)
+    }
+
+    fun modifier(id_utilisateur: Int, utilisateur: Utilisateur): Utilisateur? {
+		val utilisateur_original = dao.chercherParId(id)
+		if (utilisateur_original == null ) {
+            throw RessourceInexistanteException("L'utilisateur $id n'existe pas.")
+		}
+      return dao.modifier(id_utilisateur, utilisateur)
+    }
+
+    fun effacer(id_utilisateur: Int) {
+		val utilisateur_original = dao.chercherParId(id)
+		if (utilisateur_original == null ) {
+            throw RessourceInexistanteException("L'utilisateur $id n'existe pas.")
+		}
+    dao.effacer(id_utilisateur)
+
+    }
+}
