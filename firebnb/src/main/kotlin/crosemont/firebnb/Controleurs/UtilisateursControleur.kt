@@ -80,22 +80,60 @@ class UtilisateursController(val service: UtilisateursService) {
         produces = ["application/json"])
     fun obtenirUtilisateursParRole() = service.chercherTousParRole()
 
+
+
+    @Operation(
+    summary = "Obtenir une liste de réservations par ID utilisateur.",
+    description = "Retourne une liste de réservations en utilisant l'ID de l'utilisateur",
+    operationId = "obtenirReservationsParUtilisateur",
+    responses = [
+        ApiResponse(responseCode = "200", description = "Les réservation ont été trouvée."),
+        ApiResponse(responseCode = "404", description = "Les réservations ou l'utilisateur spécifié n'existe pas."),
+        ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
+    ])
+
     @GetMapping("/{id}/reservations")
-    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<String> {
-        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
-        // Retourne les réservations d’un utilisateur donné (vide)
+    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<Reservation> {
+        service.chercherReservationsParUtilisateur(id) ?: throw RessourceInexistanteException("L'utilisateur $id n' a pas de reservation.")
+       
     }
+
+    @Operation(
+    summary = "Obtenir une réservation spécifique par ID pour un utilisateur.",
+    description = "Retourne une réservation spécifique en utilisant l'ID de l'utilisateur et l'ID de la réservation.",
+    operationId = "obtenirReservationParUtilisateur",
+    responses = [
+        ApiResponse(responseCode = "200", description = "La réservation a été trouvée."),
+        ApiResponse(responseCode = "404", description = "La réservation ou l'utilisateur spécifié n'existe pas."),
+        ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
+    ])
 
     @GetMapping("/{Id}/reservation/{reservationId}")
-    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Long): ResponseEntity<String> {
-        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
-        // Retourne une réservation spécifique pour un utilisateur donné (vide)
-    }
-
-    @PutMapping("/{id}")
-    fun modifierUtilisateur(@PathVariable id: Int): ResponseEntity<String> {
-        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("Ce point d'accès n'est pas encore implémenté.")
-        // Code pour modifier un utilisateur (vide)
+    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Long): ResponseEntity<Reservation> { 
+        service.chercherUneReservationParUtilisateur(id , reservationId) ?: throw RessourceInexistanteException("La reservation $reservationId ou l'utilisateur $id n'existe pas.")
+        }
+    @Operation(
+        summary = "Modifier un compte utilisateur.",
+        description = "Modifie les informations du compte utilisateur.",
+        operationId = "maj",
+        responses = [
+            ApiResponse(responseCode = "200", description = "Les informations de l'utilisateur ont été mises à jour."),
+            ApiResponse(responseCode = "404", description = "L'utilisateur n'existait pas"),
+            ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
+            ApiResponse(responseCode = "401", description = "L'utilisateur voulant effectuer l'opération n'est pas correctement authentifié."),
+            ApiResponse(responseCode = "403", description = "L'utilisateur voulant effectuer l'opération n'a pas les droits nécessaires."),
+        ])
+    @PutMapping(
+        value = ["/utilisateur/{id}"],
+        consumes = ["application/json"],
+        produces = ["application/json"])
+    fun modifierUtilisateur(@PathVariable id: Int@RequestBody utilisateur: Utilisateur): ResponseEntity<String> {
+        try {
+            service.modifier(id, utilisateur)
+            return ResponseEntity.ok("Les informations de l'utilisateur ont été mises à jour.")
+        } catch (e: RessourceInexistanteException) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
+        }
     }
 
     @Operation(
