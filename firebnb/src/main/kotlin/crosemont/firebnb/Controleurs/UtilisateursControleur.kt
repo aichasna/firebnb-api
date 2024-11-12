@@ -25,51 +25,6 @@ class UtilisateursController(val service: UtilisateursService) {
         value = ["/utilisateurs"],
         produces = ["application/json"])
     fun obtenirUtilisateurs() = service.chercherTous()
-    /*
-    @GetMapping
-    fun obtenir_Utilisateurs() = listOf(
-        Utilisateur(
-            id = 1,
-            nom = "Ben Othman",
-            prénom = "Selim",
-            email  = "selim@gmail.com",
-            motDePasse="ABC123",
-            téléphone = "514-312-7786",
-            role = Utilisateur.Role.LOCATAIRE,
-            scoreSatisfaction = 0.0,
-            anneNaissance = 2002,
-            sexe = Utilisateur.Sexe.HOMME,
-            dateCréation = LocalDate.of(2024, 8,25)
-        ),
-        Utilisateur(
-            id = 2,
-            nom = "Barbier",
-            prénom = "josephine",
-            email = "josephine@gmail.com",
-            motDePasse="jojo112",
-            téléphone = "514-332-4733",
-            role = Utilisateur.Role.PROPRIÉTAIRE,
-            scoreSatisfaction = 2.0,
-            anneNaissance = 2002,
-            sexe = Utilisateur.Sexe.FEMME,
-            dateCréation = LocalDate.of(2024, 8,25, )
-
-            
-        ),
-        Utilisateur(
-            id = 3,
-            nom = "Tramblay",
-            prénom = "Bob",
-            email = "bob@gmail.com",
-            motDePasse= "bobby2020",
-            téléphone = "514-114-4563",
-            role = Utilisateur.Role.PROPRIÉTAIRE,
-            scoreSatisfaction = 4.0,
-            anneNaissance = 1999,
-            sexe = Utilisateur.Sexe.HOMME,
-            dateCréation = LocalDate.of(2024, 8,25, )
-        )
-    )*/
 
     @Operation(
         summary = "Inscrire un utilisateur.",
