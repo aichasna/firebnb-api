@@ -12,9 +12,9 @@ import java.time.LocalDate
 @Repository
 class ReservationDAOImpl(private val bd: JdbcTemplate) : ReservationDAO {
 
-    override fun chercherTous(): List<`Réservation`> = bd.query("SELECT id, dateArrive,dateSortie, dateReservation, prix, status FROM Reservation "){
+    override fun chercherTous(): List<`Réservation`> = bd.query("SELECT id,utilisateurId,proprieteId, dateArrive,dateSortie, dateReservation, prix, status FROM Reservation  "){
         réponse, _ ->
-        `Réservation`(`réponse`.getInt("id"), `réponse`.getObject("dateArrive",LocalDate::class.java), `réponse`.getObject("dateSortie",LocalDate::class.java),`réponse`.getObject("dateReservation",LocalDate::class.java) , `réponse`.getDouble("prix") , Réservation.Status.valueOf(`réponse`.getString("status")))
+        `Réservation`(`réponse`.getInt("id"),`réponse`.getInt("utilisateurId"),`réponse`.getInt("proprieteId"), `réponse`.getObject("dateArrive",LocalDate::class.java), `réponse`.getObject("dateSortie",LocalDate::class.java),`réponse`.getObject("dateReservation",LocalDate::class.java) , `réponse`.getDouble("prix") , Réservation.Status.valueOf(`réponse`.getString("status")))
 
     }
     }
