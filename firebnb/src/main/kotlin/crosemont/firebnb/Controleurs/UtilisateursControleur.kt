@@ -1,19 +1,25 @@
 package crosemont.firebnb.Controleurs
 
 import crosemont.firebnb.Modeles.Utilisateur
-import crosemont.firebnb.Services.UtilisateursService
+
+import crosemont.firebnb.Modeles.Réservation
+import crosemont.firebnb.Services.UtilisateurService
+import io.swagger.v3.oas.annotations.Operation
+import io.swagger.v3.oas.annotations.responses.ApiResponse
+import io.swagger.v3.oas.annotations.tags.Tag
 import org.springframework.web.bind.annotation.*
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder
 import java.time.LocalDate
 
 @RestController
-@RequestMapping("\${api.base-path:}")`
+@RequestMapping("\${api.base-path:}")
 @Tag(
     name = "Utilisateur",
     description = "Points d'accès aux ressources liées aux utilisateurs inscrits au service."
 )
-class UtilisateursController(val service: UtilisateursService) {
+class UtilisateursController(val service: UtilisateurService) {
     @Operation(
         summary = "Obtenir la liste des utilisateurs.",
         description = "Retourne la liste de tous les utilisateurs inscrits au service.",
@@ -40,9 +46,9 @@ class UtilisateursController(val service: UtilisateursService) {
         consumes = ["application/json"],
         produces = ["application/json"])
     fun creerUtilisateur(@RequestBody utilisateur: Utilisateur): ResponseEntity<Utilisateur> {
-        val nouvelUtilisateur = service.ajouter(Utilisateur)
+        val nouvelUtilisateur = service.ajouter(utilisateur)
 
-        if (nouveauRnouvelUtilisateur != null) {
+        if (nouvelUtilisateur != null) {
             val uri = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{code}")
@@ -65,7 +71,7 @@ class UtilisateursController(val service: UtilisateursService) {
     @GetMapping(
         value = ["/{id}"],
         produces = ["application/json"])
-    fun afficherUtilisateurParId(@PathVariable id: Int): ResponseEntity<String>  = service.chercherParId(id) ?: throw RessourceInexistanteException("L'utilisateur $id n'existe pas.")
+    fun afficherUtilisateurParId(@PathVariable id: Int): Utilisateur = service.chercherParId(id) ?: throw RuntimeException("L'utilisateur $id n'existe pas.")
     
     @Operation(
         summary = "Obtenir la liste des utilisateurs par role.",
@@ -78,7 +84,7 @@ class UtilisateursController(val service: UtilisateursService) {
         value = ["/utilisateurs"],
         params = ["role"],
         produces = ["application/json"])
-    fun obtenirUtilisateursParRole() = service.chercherTousParRole()
+    fun obtenirUtilisateursParRole() = service.chercherTousParRole("params") //a refaire
 
 
 
@@ -93,9 +99,9 @@ class UtilisateursController(val service: UtilisateursService) {
     ])
 
     @GetMapping("/{id}/reservations")
-    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<Reservation> {
-        service.chercherReservationsParUtilisateur(id) ?: throw RessourceInexistanteException("L'utilisateur $id n' a pas de reservation.")
-       
+    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<List<Réservation>> {
+        service.chercherReservationsParUtilisateur(id) ?: throw RuntimeException("L'utilisateur $id n' a pas de reservation.")
+       return ResponseEntity.ok(service.chercherReservationsParUtilisateur(id))
     }
 
     @Operation(
@@ -109,9 +115,10 @@ class UtilisateursController(val service: UtilisateursService) {
     ])
 
     @GetMapping("/{Id}/reservation/{reservationId}")
-    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Long): ResponseEntity<Reservation> { 
-        service.chercherUneReservationParUtilisateur(id , reservationId) ?: throw RessourceInexistanteException("La reservation $reservationId ou l'utilisateur $id n'existe pas.")
-        }
+    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Int): ResponseEntity<Réservation> {
+        val reservation = service.chercherUneReservationParUtilisateur(id, reservationId) ?: throw RuntimeException("La reservation $reservationId ou l'utilisateur $id n'existe pas.")
+        return ResponseEntity.ok(reservation)
+    }
     @Operation(
         summary = "Modifier un compte utilisateur.",
         description = "Modifie les informations du compte utilisateur.",
@@ -127,11 +134,11 @@ class UtilisateursController(val service: UtilisateursService) {
         value = ["/utilisateur/{id}"],
         consumes = ["application/json"],
         produces = ["application/json"])
-    fun modifierUtilisateur(@PathVariable id: Int@RequestBody utilisateur: Utilisateur): ResponseEntity<String> {
+    fun modifierUtilisateur(@PathVariable id: Int,@RequestBody utilisateur: Utilisateur): ResponseEntity<String> {
         try {
             service.modifier(id, utilisateur)
             return ResponseEntity.ok("Les informations de l'utilisateur ont été mises à jour.")
-        } catch (e: RessourceInexistanteException) {
+        } catch (e: RuntimeException) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
         }
     }

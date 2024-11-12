@@ -1,5 +1,6 @@
 package crosemont.firebnb.DAO
 
+import crosemont.firebnb.Modeles.Réservation
 import crosemont.firebnb.Modeles.Utilisateur
 
 interface UtilisateursDAO: DAO<Utilisateur> {
@@ -10,7 +11,7 @@ interface UtilisateursDAO: DAO<Utilisateur> {
     override fun effacer(id: Int)
 
     fun chercherParRole(role : String): Utilisateur?
-    fun chercherReservationsParUtilisateur(idUtilisateur : Int) : list<Reservation>
-    fun chercherUneReservationParUtilisateur(idUtilisateur : Int , idReservation : Int ) : Reservation?
+    fun chercherReservationsParUtilisateur(idUtilisateur : Int) : List<Réservation>
+    fun chercherUneReservationParUtilisateur(idUtilisateur : Int , idReservation : Int ) : Réservation?
 
 }
