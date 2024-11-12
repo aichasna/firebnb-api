@@ -2,6 +2,7 @@ package crosemont.firebnb.Controleurs
 
 
 import crosemont.firebnb.Modeles.Réservation
+import crosemont.firebnb.Services.ReservationService
 
 
 
@@ -10,14 +11,15 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 
 @RestController
-@RequestMapping("/réservation")
+@RequestMapping("/Reservation")
+class Reservation_controllers (private val reservationServices: ReservationService) {
 
-class Reservation_controllers {
     @GetMapping
-    fun obtenir_Réservation() =
-
+    fun obtenirReservation() : ResponseEntity<List<`Réservation`>> =
+        ResponseEntity.ok(reservationServices.obtenirReservation())
+/* 
     @GetMapping(" /Réservation/{id}")
-   // fun afficherRéservationParID(@PathVariable id: Int) {
+   fun afficherRéservationParID(@PathVariable id: Int) {
         // vide
     }
 
@@ -44,5 +46,7 @@ class Reservation_controllers {
         // vide
     }
 
+}
+    */
 }
 
