@@ -51,7 +51,7 @@ CREATE TABLE `photos` (
   `proprieteId` int NOT NULL,
   PRIMARY KEY (`id`),
   KEY `propriete_id_idx` (`proprieteId`),
-  CONSTRAINT `propriete_id` FOREIGN KEY (`proprieteId`) REFERENCES `propriete` (`id`)
+  CONSTRAINT `propriete_id` FOREIGN KEY (`proprieteId`) REFERENCES `Propriete` (`id`)
 );
 
 CREATE TABLE `datesDisponibles` (
@@ -61,7 +61,7 @@ CREATE TABLE `datesDisponibles` (
   `proprieteId` int NOT NULL,
   PRIMARY KEY (`id`),
   KEY `propriete_id_idx` (`proprieteId`),
-  CONSTRAINT `propriete_idDate` FOREIGN KEY (`proprieteId`) REFERENCES `propriete` (`id`)
+  CONSTRAINT `propriete_idDate` FOREIGN KEY (`proprieteId`) REFERENCES `Propriete` (`id`)
   );
   
   CREATE TABLE `equipements` (
@@ -70,5 +70,5 @@ CREATE TABLE `datesDisponibles` (
   `proprieteId` int NOT NULL,
   PRIMARY KEY (`id`),
   KEY `propriete_id_idx` (`proprieteId`),
-  CONSTRAINT `propriete_idEquip` FOREIGN KEY (`proprieteId`) REFERENCES `propriete` (`id`)
+  CONSTRAINT `propriete_idEquip` FOREIGN KEY (`proprieteId`) REFERENCES `Propriete` (`id`)
 );
