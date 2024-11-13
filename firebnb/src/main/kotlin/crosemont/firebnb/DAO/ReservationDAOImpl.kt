@@ -39,6 +39,26 @@ class ReservationDAOImpl(private val bd: JdbcTemplate) : ReservationDAO {
 
 
     override fun chercherParId(id: Int): Réservation? { return null}
+
+
+    override fun creerUneReservation(reservation: Réservation): Réservation {
+        val sql = """
+            INSERT INTO Reservation (utilisateurId, proprieteId, dateArrive, dateSortie, dateReservation, prix, status)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        """
+        bd.update(sql,
+            reservation.utilisateurId,
+            reservation.proprieteId,
+            reservation.dateArrive,
+            reservation.dateSortie,
+            reservation.dateReservation,
+            reservation.prix,
+            reservation.status.name
+        )
+        
+        return reservation
+    }
+
     
 
 
