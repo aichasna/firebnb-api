@@ -10,7 +10,7 @@ import crosemont.firebnb.Exceptions.ConflitAvecUneRessourceExistanteException
 
 
 @Service
-class UtilisateurService( val utilisateur_dao: UtilisateurDAO = UtilisateurDAOImpl() ) {
+class UtilisateurService( val dao: UtilisateurDAO = UtilisateurDAOImpl() ) {
 
 	fun validerDroit(utilisateur: Utilisateur, role: Utilisateur.Role): Boolean{
         return utilisateur.role == role
