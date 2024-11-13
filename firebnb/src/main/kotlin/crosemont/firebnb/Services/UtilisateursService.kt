@@ -1,7 +1,7 @@
 package crosemont.firebnb.Services
 
-import crosemont.firebnb.DAO.UtilisateurDAO
-import crosemont.firebnb.DAO.UtilisateurDAOImpl
+import crosemont.firebnb.DAO.UtilisateursDAO
+import crosemont.firebnb.DAO.UtilisateursDAOImpl
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Modeles.Réservation
 import org.springframework.stereotype.Service
@@ -10,7 +10,7 @@ import crosemont.firebnb.Exceptions.ConflitAvecUneRessourceExistanteException
 
 
 @Service
-class UtilisateurService( val utilisateur_dao: UtilisateurDAO = UtilisateurDAOImpl() ) {
+class UtilisateurService( val dao: UtilisateursDAO) {
 
 	fun validerDroit(utilisateur: Utilisateur, role: Utilisateur.Role): Boolean{
         return utilisateur.role == role
@@ -23,25 +23,25 @@ class UtilisateurService( val utilisateur_dao: UtilisateurDAO = UtilisateurDAOIm
     fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation? = dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)
 
     fun ajouter(utilisateur: Utilisateur): Utilisateur? {
-      val utilisateur = dao.chercherParId(id)
+      val utilisateur = dao.chercherParId(utilisateur.id)
       if (utilisateur != null ) {
-        throw ConflitAvecUneRessourceExistanteException("L'utilisateur $id existe déjà")
+        throw ConflitAvecUneRessourceExistanteException("L'utilisateur ${utilisateur.id}existe déjà")
 }
-        return dao.ajouter(utilisateur)
+        return utilisateur?.let { dao.ajouter(it) }
     }
 
     fun modifier(id_utilisateur: Int, utilisateur: Utilisateur): Utilisateur? {
-		val utilisateur_original = dao.chercherParId(id)
+		val utilisateur_original = dao.chercherParId(id_utilisateur)
 		if (utilisateur_original == null ) {
-            throw RessourceInexistanteException("L'utilisateur $id n'existe pas.")
+            throw RessourceInexistanteException("L'utilisateur $id_utilisateur n'existe pas.")
 		}
       return dao.modifier(id_utilisateur, utilisateur)
     }
 
     fun effacer(id_utilisateur: Int) {
-		val utilisateur_original = dao.chercherParId(id)
+		val utilisateur_original = dao.chercherParId(id_utilisateur)
 		if (utilisateur_original == null ) {
-            throw RessourceInexistanteException("L'utilisateur $id n'existe pas.")
+            throw RessourceInexistanteException("L'utilisateur $id_utilisateur n'existe pas.")
 		}
     dao.effacer(id_utilisateur)
 
