@@ -85,6 +85,11 @@ class ReservationDAOImpl(private val bd: JdbcTemplate) : ReservationDAO {
         return reservation
     }
 
+    override fun effacerUneReservation(id: Int) {
+        val sql = "DELETE FROM Reservation WHERE id = ?"
+        bd.update(sql, id)
+    }
+
 
 
     

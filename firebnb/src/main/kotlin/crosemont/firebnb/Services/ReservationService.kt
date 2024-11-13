@@ -33,5 +33,11 @@ class ReservationService( private val ReservationDAO : ReservationDAOImpl){
     }
 
 
+
+    fun supprimerReservation(id: Int) {
+        ReservationDAO.effacerUneReservation(id)
+    }
+
+
     
 }

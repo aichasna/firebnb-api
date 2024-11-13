@@ -33,7 +33,14 @@ class Reservation_controllers (private val reservationServices: ReservationServi
     fun modifierUneReservation(@PathVariable id: Int, @RequestBody reservation: Réservation): Réservation {
         return reservationServices.modifierUneReservation(id, reservation)
     }
+    
+    @DeleteMapping("/{id}")
+    fun supprimerReservation(@PathVariable id: Int) {
+        reservationServices.supprimerReservation(id)
+    }
 
+        
+    
 
     /*
 
@@ -44,20 +51,8 @@ class Reservation_controllers (private val reservationServices: ReservationServi
 
         // vide
    // }
+   */
 
     
 
-    @PutMapping("/Réservation/{id}")
-    fun modifierUneRéservation(@PathVariable id: Int) {
-        // vide
-    }
-
-    @DeleteMapping("/Réservation/{id}")
-    fun supprimerUneRéservation(@PathVariable id: Int) {
-        // vide
-    }
-
 }
-    */
-}
-
