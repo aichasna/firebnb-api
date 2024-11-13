@@ -23,4 +23,14 @@ class ReservationService( private val ReservationDAO : ReservationDAOImpl){
         return reservation
 
     }
+
+    fun ajouterUneReservation(reservation: Réservation): Réservation {
+        return ReservationDAO.creerUneReservation(reservation)
+    }
+
+    fun modifierUneReservation(id: Int, reservation: Réservation): Réservation {
+        return ReservationDAO.modifierUneReservation(id, reservation)
+    }
+
+    
 }

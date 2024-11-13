@@ -29,6 +29,12 @@ class Reservation_controllers (private val reservationServices: ReservationServi
         return reservationServices.ajouterUneReservation(reservation)
     }
 
+    @PutMapping("/{id}")
+    fun modifierUneReservation(@PathVariable id: Int, @RequestBody reservation: Réservation): Réservation {
+        return reservationServices.modifierUneReservation(id, reservation)
+    }
+
+
         
     
 

@@ -59,6 +59,34 @@ class ReservationDAOImpl(private val bd: JdbcTemplate) : ReservationDAO {
         return reservation
     }
 
+
+    override fun modifierUneReservation(id: Int, reservation: Réservation): Réservation {
+        val sql = """
+            UPDATE Reservation SET 
+                utilisateurId = ?, 
+                proprieteId = ?, 
+                dateArrive = ?, 
+                dateSortie = ?, 
+                dateReservation = ?, 
+                prix = ?, 
+                status = ? 
+            WHERE id = ?
+        """
+        bd.update(sql,
+            reservation.utilisateurId,
+            reservation.proprieteId,
+            reservation.dateArrive,
+            reservation.dateSortie,
+            reservation.dateReservation,
+            reservation.prix,
+            reservation.status.name,
+            id
+        )
+        return reservation
+    }
+
+
+
     
 
 
