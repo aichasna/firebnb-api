@@ -45,20 +45,68 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
     }
 
     override fun chercherTous(): List<Propriété> {
-        return db.query("SELECT * FROM Propriétés JOIN Utilisateurs ON Propriétés.propriétaire_id = Utilisateurs.id", propriétéMapper)
+        return db.query(
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id",
+            propriétéMapper
+        )
     }
 
     override fun chercherParId(id: Int): Propriété? {
         return db.query(
-            "SELECT * FROM Propriétés JOIN Utilisateurs ON Propriétés.propriétaire_id = Utilisateurs.id WHERE Propriétés.id = ?",
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE Propriete.id = ?",
             propriétéMapper,
             id
         ).firstOrNull()    }
 
+    override fun chercherParType(type: String): List<Propriété> {
+        return db.query(
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE type = ?",
+            propriétéMapper,
+            type
+        )
+    }
+
+    override fun chercherDisponibilitésParPropriété(idPropriété: Int): List<LocalDate> {
+        return db.query(
+            "SELECT dateDebut FROM datesDisponibles WHERE proprieteId = ?",
+            { rs, _ -> rs.getObject("dateDebut", LocalDate::class.java) },  // Use dateDebut instead of date_disponible
+            idPropriété
+        )
+    }
+
+    override fun chercherParAdresse(adresseRecherche: String): List<Propriété> {
+        return db.query(
+            "SELECT * FROM Propriete WHERE adresse LIKE ?",
+            arrayOf("%$adresseRecherche%"),
+            propriétéMapper
+        )
+    }
+
+    override fun chercherParPrix(prixParNuit: Double): List<Propriété> {
+        return db.query(
+            "SELECT * FROM Propriete WHERE prixParNuit <= ?",
+            propriétéMapper,
+            prixParNuit
+        )
+    }
+
+    override fun chercherParEquipements(equipements: String): List<Propriété> {
+        return db.query(
+            "SELECT * FROM equipements WHERE nom LIKE ?",
+            propriétéMapper,
+            "%$equipements%"
+        )
+    }
+
+    override fun obtenirPhotosPropriété(id: Int): List<ByteArray> {
+        val query = "SELECT photo FROM photos WHERE proprieteId = ?"
+        return db.query(query, { rs, _ -> rs.getBytes("photo") }, id)
+    }
+
     override fun ajouter(element: Propriété): Propriété? {
         val nbLignesAffectées  = db.update(
             """
-            INSERT INTO Propriétés (titre, description, type, adresse, nb_chambres, nb_salles_de_bain, capacité_max, prix_par_nuit, animaux_acceptes, propriétaire_id)
+            INSERT INTO Propriétés (titre, description, type, adresse, nbChambres, nbSallesDeBain, capaciteMax, prixParNuit, animauxAcceptes, utilisateurId)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             element.titre, element.description, element.type, element.adresse,
@@ -71,8 +119,8 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
     override fun modifier(id: Int, element: Propriété): Propriété? {
         val nbLignesAffectées = db.update(
             """
-            UPDATE Propriétés SET titre = ?, description = ?, type = ?, adresse = ?, 
-            nb_chambres = ?, nb_salles_de_bain = ?, capacité_max = ?, prix_par_nuit = ?, animaux_acceptes = ?, propriétaire_id = ?
+            UPDATE Propriete SET titre = ?, description = ?, type = ?, adresse = ?, 
+            nbChambres = ?, nbSallesDeBain = ?, capaciteMax = ?, prixParNuit = ?, animauxAcceptes = ?, utilisateurId  = ?
             WHERE id = ?
             """,
             element.titre, element.description, element.type, element.adresse, element.nbChambres, element.nbSallesDeBain,
@@ -82,36 +130,7 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
     }
 
     override fun effacer(id: Int) {
-        db.update("DELETE FROM Propriétés WHERE id = ?", id)
-    }
-
-    override fun chercherParType(type: String): List<Propriété> {
-        return db.query(
-            "SELECT * FROM Propriétés JOIN Utilisateurs ON Propriétés.propriétaire_id = Utilisateurs.id WHERE type = ?",
-            propriétéMapper,
-            type
-        )
-    }
-
-    override fun chercherDisponibilitésParPropriété(idPropriété: Int): List<LocalDate> {
-        return db.query(
-            "SELECT date_disponible FROM Disponibilités WHERE id_propriété = ?",
-            { rs, _ -> rs.getObject("date_disponible", LocalDate::class.java) },
-            idPropriété
-        )
-    }
-
-    override fun chercherParAdresse(adresseRecherche: String): List<Propriété> {
-        val sql = "SELECT * FROM Propriétés WHERE adresse LIKE ?"
-        return db.query(sql, arrayOf("%$adresseRecherche%"), propriétéMapper)
-    }
-
-    override fun obtenirÉquipements(idPropriété: Int): List<String> {
-        return db.query(
-            "SELECT nom FROM Équipements WHERE id_propriété = ?",
-            { rs, _ -> rs.getString("nom") },
-            idPropriété
-        )
+        db.update("DELETE FROM Propriete WHERE id = ?", id)
     }
 
 }

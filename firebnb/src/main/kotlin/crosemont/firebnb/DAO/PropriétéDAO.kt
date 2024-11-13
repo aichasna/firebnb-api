@@ -12,5 +12,7 @@ interface PropriétéDAO : DAO<Propriété> {
     fun chercherParType(type: String): List<Propriété>
     fun chercherDisponibilitésParPropriété(idPropriété: Int): List<LocalDate>
     fun chercherParAdresse(adresseRecherche: String): List<Propriété>
-    fun obtenirÉquipements(idPropriété: Int): List<String>
+    fun chercherParPrix(prixParNuit: Double): List<Propriété>
+    fun chercherParEquipements(equipements: String): List<Propriété>
+    fun obtenirPhotosPropriété(id: Int): List<ByteArray>
 }
