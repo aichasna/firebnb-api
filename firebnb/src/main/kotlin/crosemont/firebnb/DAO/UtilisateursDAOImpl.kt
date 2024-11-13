@@ -14,8 +14,6 @@ import java.time.LocalDate
 @Primary
 class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
 
-
-
     override fun chercherTous(): List<Utilisateur> = db.query("SELECT * FROM Utilisateur") { resultat, _ ->
         Utilisateur(
             id = resultat.getInt("id"),

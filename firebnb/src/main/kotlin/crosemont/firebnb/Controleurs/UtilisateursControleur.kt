@@ -42,7 +42,7 @@ class UtilisateursController(val service: UtilisateurService) {
             ApiResponse(responseCode = "409", description = "L'utilisateur est déjà inscrit au service.")
         ])
     @PostMapping(
-        value = ["/"],
+        value = ["/utilisateurs"],
         consumes = ["application/json"],
         produces = ["application/json"])
     fun creerUtilisateur(@RequestBody utilisateur: Utilisateur): ResponseEntity<Utilisateur> {
@@ -69,7 +69,7 @@ class UtilisateursController(val service: UtilisateurService) {
             ApiResponse(responseCode = "404", description = "L'utilisateur recherché n'existe pas dans le service.")
         ])
     @GetMapping(
-        value = ["/{id}"],
+        value = ["utilisateurs/{id}"],
         produces = ["application/json"])
     fun afficherUtilisateurParId(@PathVariable id: Int): Utilisateur = service.chercherParId(id) ?: throw RuntimeException("L'utilisateur $id n'existe pas.")
     
@@ -84,9 +84,7 @@ class UtilisateursController(val service: UtilisateurService) {
         value = ["/utilisateurs"],
         params = ["role"],
         produces = ["application/json"])
-    fun obtenirUtilisateursParRole() = service.chercherTousParRole("params") //a refaire
-
-
+    fun obtenirUtilisateursParRole(@RequestParam role: String) = service.chercherTousParRole(role) //a refaire
 
     @Operation(
     summary = "Obtenir une liste de réservations par ID utilisateur.",
