@@ -82,8 +82,8 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
         db.update("DELETE FROM Utilisateurs WHERE id = ?", id)
     }
 
-    override fun chercherParRole(role : String): Utilisateur?{
-      return db.query("SELECT * FROM Utilisateurs WHERE role = ?", arrayOf(role)) { resultat, _ ->
+    override fun chercherParRole(role : String): List<Utilisateur> {
+        return db.query("SELECT * FROM Utilisateurs WHERE role = ?", arrayOf(role)) { resultat, _ ->
             Utilisateur(
                 id = resultat.getInt("id"),
                 nom = resultat.getString("nom"),
@@ -97,7 +97,7 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                 sexe = Utilisateur.Sexe.valueOf(resultat.getString("sexe")),
                 dateCréation = resultat.getObject("dateCreation", LocalDate::class.java)
             )
-        }.firstOrNull()
+        }
     }
 
     override fun chercherReservationsParUtilisateur(idUtilisateur: Int): List<Réservation> {
