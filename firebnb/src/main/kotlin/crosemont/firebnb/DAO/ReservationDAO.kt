@@ -7,7 +7,7 @@ interface ReservationDAO : DAO<`Réservation`> {
     fun chercherParId(id: Int ): `Réservation`?
     override fun creerUneReservation(element: `Réservation`): `Réservation`?
     override fun modifierUneReservation(id: Int, element: Réservation): `Réservation`?
-    //fun effacer(id: Int)
+    override fun effacerUneReservation(id: Int)
 
 
 }
