@@ -16,7 +16,7 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
 
 
 
-    override fun chercherTous(): List<Utilisateur> = db.query("SELECT * FROM Utilisateurs") { resultat, _ ->
+    override fun chercherTous(): List<Utilisateur> = db.query("SELECT * FROM Utilisateur") { resultat, _ ->
         Utilisateur(
             id = resultat.getInt("id"),
             nom = resultat.getString("nom"),
@@ -33,7 +33,7 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
     }
 
     override fun chercherParId(id: Int): Utilisateur? {
-        return db.query("SELECT * FROM Utilisateurs WHERE id = ?", arrayOf(id)) { resultat, _ ->
+        return db.query("SELECT * FROM Utilisateur WHERE id = ?", arrayOf(id)) { resultat, _ ->
             Utilisateur(
                 id = resultat.getInt("id"),
                 nom = resultat.getString("nom"),
@@ -53,7 +53,7 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
     override fun ajouter(utilisateur: Utilisateur): Utilisateur? {
         val rowsAffected = db.update(
             """
-            INSERT INTO Utilisateurs (nom, prenom, email, motDePasse, telephone, role, scoreSatisfaction, anneeNaissance, sexe, dateCreation) 
+            INSERT INTO Utilisateur (nom, prenom, email, motDePasse, telephone, role, scoreSatisfaction, anneeNaissance, sexe, dateCreation) 
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             utilisateur.nom, utilisateur.prénom, utilisateur.email, utilisateur.motDePasse,
@@ -66,7 +66,7 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
     override fun modifier(id: Int, utilisateurModifié: Utilisateur): Utilisateur? {
         val rowsAffected = db.update(
             """
-            UPDATE Utilisateurs SET nom = ?, prenom = ?, email = ?, motDePasse = ?, 
+            UPDATE Utilisateur SET nom = ?, prenom = ?, email = ?, motDePasse = ?, 
             telephone = ?, role = ?, scoreSatisfaction = ?, anneeNaissance = ?, sexe = ?, dateCreation = ?
             WHERE id = ?
             """,
@@ -79,11 +79,11 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
     }
 
     override fun effacer(id: Int) {
-        db.update("DELETE FROM Utilisateurs WHERE id = ?", id)
+        db.update("DELETE FROM Utilisateur WHERE id = ?", id)
     }
 
     override fun chercherParRole(role : String): List<Utilisateur> {
-        return db.query("SELECT * FROM Utilisateurs WHERE role = ?", arrayOf(role)) { resultat, _ ->
+        return db.query("SELECT * FROM Utilisateur WHERE role = ?", arrayOf(role)) { resultat, _ ->
             Utilisateur(
                 id = resultat.getInt("id"),
                 nom = resultat.getString("nom"),
@@ -102,8 +102,8 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
 
     override fun chercherReservationsParUtilisateur(idUtilisateur: Int): List<Réservation> {
         return db.query(
-            "SELECT * FROM Reservations JOIN Utilisateur ON Reservations.idUtilisateur = Utilisateur.id " +
-                    "JOIN Propriété ON Reservations.proprieteId = Propriété.id WHERE Reservations.idUtilisateur = ?",
+            "SELECT * FROM Reservation JOIN Utilisateur ON Reservation.idUtilisateur = Utilisateur.id " +
+                    "JOIN Propriété ON Reservation.proprieteId = Propriété.id WHERE Reservation.idUtilisateur = ?",
             arrayOf(idUtilisateur)
         ) { resultat, _ ->
             Réservation(
@@ -157,7 +157,7 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
     }
 
     override fun chercherUneReservationParUtilisateur(idUtilisateur: Int, idReservation :Int ): Réservation? {
-        return db.query("SELECT * FROM Reservations WHERE idUtilisateur = ? AND idReservation = ? LIMIT 1", arrayOf(idUtilisateur,idReservation)) { resultat, _ ->
+        return db.query("SELECT * FROM Reservation WHERE idUtilisateur = ? AND idReservation = ? LIMIT 1", arrayOf(idUtilisateur,idReservation)) { resultat, _ ->
             Réservation(
                 id = resultat.getInt("id"),
                 locataire = Utilisateur(
