@@ -10,7 +10,7 @@ interface PropriétéDAO : DAO<Propriété> {
     override fun modifier(id: Int, element: Propriété): Propriété?
     override fun effacer(id: Int)
     fun chercherParType(type: String): List<Propriété>
-    fun chercherDisponibilitésParPropriété(idPropriété: Int): List<LocalDate>
+    fun chercherDisponibilitésParPropriété(dateDebutRecherche: LocalDate, dateFinRecherche: LocalDate): List<Propriété>
     fun chercherParAdresse(adresseRecherche: String): List<Propriété>
     fun chercherParPrix(prixParNuit: Double): List<Propriété>
     fun chercherParEquipements(equipements: String): List<Propriété>

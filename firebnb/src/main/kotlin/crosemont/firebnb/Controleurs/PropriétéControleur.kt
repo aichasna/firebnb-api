@@ -9,9 +9,10 @@ import org.springframework.web.bind.annotation.*
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.responses.ApiResponse
 import java.time.LocalDate
+import io.swagger.v3.oas.annotations.tags.Tag
 
 @RestController
-@RequestMapping("/propriétés")
+@RequestMapping("\${api.base-path:}")
 class PropriétéControleur(private val service: PropriétéService) {
 
     @Operation(
@@ -21,7 +22,7 @@ class PropriétéControleur(private val service: PropriétéService) {
         responses = [
             ApiResponse(responseCode = "200", description = "Une liste de propriétés a été retournée."),
         ])
-    @GetMapping(produces = ["application/json"])
+    @GetMapping(value = ["/propriétés"], produces = ["application/json"])
     fun ObtenirPropriétés(): ResponseEntity<List<Propriété>>{
         val proprietes = service.chercherToutesLesPropriétés()
         return if (proprietes.isNotEmpty()) {
@@ -39,7 +40,7 @@ class PropriétéControleur(private val service: PropriétéService) {
             ApiResponse(responseCode = "200", description = "La propriété a été trouvée."),
             ApiResponse(responseCode = "404", description = "La propriété recherchée n'existe pas.")
         ])
-    @GetMapping(value = ["/{id}"], produces = ["application/json"])
+    @GetMapping(value = ["/propriétés/{id}"], produces = ["application/json"])
     fun ObtenirPropriétéParId(@PathVariable id: Int): ResponseEntity<Propriété> {
         val propriete = service.chercherPropriétéParId(id)
         return propriete?.let {
@@ -47,6 +48,7 @@ class PropriétéControleur(private val service: PropriétéService) {
         } ?: ResponseEntity.status(HttpStatus.NOT_FOUND).body(null)
     }
 
+    /*
     @Operation(
         summary = "Obtenir des propriétés par type.",
         description = "Retourne les propriétés disponibles filtrées par type.",
@@ -63,6 +65,7 @@ class PropriétéControleur(private val service: PropriétéService) {
             ResponseEntity.status(HttpStatus.NOT_FOUND).body(emptyList())
         }
     }
+    */
 
     @Operation(
         summary = "Obtenir des propriétés par prix par nuit.",
@@ -71,7 +74,7 @@ class PropriétéControleur(private val service: PropriétéService) {
         responses = [
             ApiResponse(responseCode = "200", description = "Les propriétés ont été filtrées par prix.")
         ])
-    @GetMapping(value = ["/"], params = ["prixParNuit"], produces = ["application/json"])
+    @GetMapping(value = ["/propriétés"], params = ["prixParNuit"], produces = ["application/json"])
     fun ObtenirPropriétéParPrix(@RequestParam prixParNuit: Double): ResponseEntity<List<Propriété>> {
         val proprietes = service.chercherPropriétéParPrix(prixParNuit)
         return if (proprietes.isNotEmpty()) {
@@ -91,7 +94,7 @@ class PropriétéControleur(private val service: PropriétéService) {
             ApiResponse(responseCode = "400", description = "La requête est mal formulée.")
         ]
     )
-    @GetMapping(value = ["/proprietes"], params = ["equipements"], produces = ["application/json"])
+    @GetMapping(value = ["/propriétés"], params = ["equipements"], produces = ["application/json"])
     fun obtenirPropriétésParEquipements(@RequestParam equipements: String): ResponseEntity<List<Propriété>> {
         val proprietes = service.chercherPropriétéParÉquipements(equipements)
         return if (proprietes.isNotEmpty()) {
@@ -111,11 +114,11 @@ class PropriétéControleur(private val service: PropriétéService) {
             ApiResponse(responseCode = "400", description = "La requête est mal formulée.")
         ]
     )
-    @GetMapping( value = ["/proprietes"], params = ["disponible"], produces = ["application/json"])
-    fun obtenirDisponibilitéParPropriété(@RequestParam id: Int): ResponseEntity<List<LocalDate>> {
-        val dates = service.chercherDisponibilitésParPropriété(id)
-        return if (dates.isNotEmpty()) {
-            ResponseEntity.ok(dates)
+    @GetMapping( value = ["/propriétés"], params = ["dateDebut", "dateFin"], produces = ["application/json"])
+    fun obtenirPropriétésParDisponibilités(@RequestParam dateDebut: LocalDate, @RequestParam dateFin: LocalDate): ResponseEntity<List<Propriété>> {
+        val propriétés = service.chercherDisponibilitésParPropriété(dateDebut, dateFin)
+        return if (propriétés.isNotEmpty()) {
+            ResponseEntity.ok(propriétés)
         } else {
             ResponseEntity.status(HttpStatus.NOT_FOUND).body(emptyList())
         }
@@ -130,7 +133,7 @@ class PropriétéControleur(private val service: PropriétéService) {
             ApiResponse(responseCode = "201", description = "La propriété a été créée."),
             ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
         ])
-    @PostMapping(consumes = ["application/json"], produces = ["application/json"])
+    @PostMapping(value= ["/propriétés"], consumes = ["application/json"], produces = ["application/json"])
     fun CréerPropriété(@RequestBody propriete: Propriété): ResponseEntity<Propriété> {
         val nouvellePropriete = service.ajouterPropriété(propriete)
         return ResponseEntity.status(HttpStatus.CREATED).body(nouvellePropriete)
@@ -145,7 +148,7 @@ class PropriétéControleur(private val service: PropriétéService) {
             ApiResponse(responseCode = "404", description = "La propriété n'existe pas."),
             ApiResponse(responseCode = "400", description = "La requête est mal formulée.")
         ])
-    @PutMapping(value = ["/{id}"], consumes = ["application/json"], produces = ["application/json"])
+    @PutMapping(value = ["/propriétés/{id}"], consumes = ["application/json"], produces = ["application/json"])
     fun MajPropriété(@PathVariable id: Int, @RequestBody propriete: Propriété): ResponseEntity<Propriété> {
         val proprieteMaj = service.modifierPropriété(id, propriete)
         return if (proprieteMaj != null) {

@@ -32,11 +32,8 @@ class PropriétéService (val propriétéDao: PropriétéDAO ){
         return propriétés
     }
 
-    fun chercherDisponibilitésParPropriété(id: Int): List<LocalDate> {
-        if (id <= 0) {
-            throw ValidationException("L'ID de la propriété doit être supérieur à zéro.")
-        }
-        return propriétéDao.chercherDisponibilitésParPropriété(id)
+    fun chercherDisponibilitésParPropriété(dateDebutRecherche: LocalDate, dateFinRecherche: LocalDate): List<Propriété> {
+        return propriétéDao.chercherDisponibilitésParPropriété(dateDebutRecherche, dateFinRecherche)
     }
 
     fun chercherPropriétésParAdresse(adresse: String): List<Propriété> {
@@ -75,7 +72,7 @@ class PropriétéService (val propriétéDao: PropriétéDAO ){
         val propriétéExistante = propriétéDao.chercherParId(id)
             ?: throw RessourceInexistanteException("La propriété avec l'ID $id n'existe pas.")
 
-        return propriétéDao.modifier(id, propriétéModifiée)
+        return propriétéDao.modifier(id, propriétéExistante)
     }
 
     fun effacerPropriété(id: Int) {

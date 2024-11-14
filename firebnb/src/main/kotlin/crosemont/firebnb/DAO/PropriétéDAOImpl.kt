@@ -18,32 +18,31 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             id = resultat.getInt("id"),
             titre = resultat.getString("titre"),
             description = resultat.getString("description"),
-            type = resultat.getString("type"),
             adresse = resultat.getString("adresse"),
-            nbChambres = resultat.getInt("nb_chambres"),
-            nbSallesDeBain = resultat.getInt("nb_salles_de_bain"),
-            capacitéMax = resultat.getInt("capacite_max"),
-            prixParNuit = resultat.getDouble("prix_par_nuit"),
-            animauxAcceptes = resultat.getBoolean("animaux_acceptes"),
+            nbChambres = resultat.getInt("nbChambres"),
+            nbSallesDeBain = resultat.getInt("nbSallesDeBain"),
+            capacitéMax = resultat.getInt("capaciteMax"),
+            prixParNuit = resultat.getDouble("prixParNuit"),
+            animauxAcceptes = resultat.getBoolean("animauxAcceptes"),
             propriétaire = Utilisateur(
-                id = resultat.getInt("propriétaire_id"),
-                nom = resultat.getString("propriétaire_nom"),
-                prénom = resultat.getString("propriétaire_prenom"),
-                email = resultat.getString("propriétaire_email"),
-                motDePasse = resultat.getString("propriétaire_motDePasse"),
-                téléphone = resultat.getString("propriétaire_telephone"),
-                role = Utilisateur.Role.valueOf(resultat.getString("propriétaire_role")),
-                scoreSatisfaction = resultat.getDouble("propriétaire_scoreSatisfaction"),
-                anneNaissance = resultat.getInt("propriétaire_anneeNaissance").takeIf { !resultat.wasNull() },
-                sexe = Utilisateur.Sexe.valueOf(resultat.getString("propriétaire_sexe")),
-                dateCréation = resultat.getObject("propriétaire_dateCreation", LocalDate::class.java)
+                id = resultat.getInt("utilisateurId"),
+                nom = resultat.getString("nom"),
+                prénom = resultat.getString("prenom"),
+                email = resultat.getString("email"),
+                motDePasse = resultat.getString("motDePasse"),
+                téléphone = resultat.getString("telephone"),
+                role = Utilisateur.Role.valueOf(resultat.getString("role")),
+                scoreSatisfaction = resultat.getDouble("scoreSatisfaction"),
+                anneeNaissance = resultat.getInt("anneeNaissance").takeIf { !resultat.wasNull() },
+                sexe = resultat.getString("sexe").let { Utilisateur.Sexe.valueOf(it) },
+                dateCréation = resultat.getObject("dateCreation", LocalDate::class.java)
             ),
             photos = emptyList(),
             equipements = emptyList(),
             datesDisponibles = emptyList()
         )
     }
-
+    
     override fun chercherTous(): List<Propriété> {
         return db.query(
             "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id",
@@ -60,23 +59,31 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
 
     override fun chercherParType(type: String): List<Propriété> {
         return db.query(
-            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE type = ?",
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id WHERE type = ?",
             propriétéMapper,
             type
         )
     }
 
-    override fun chercherDisponibilitésParPropriété(idPropriété: Int): List<LocalDate> {
+    override fun chercherDisponibilitésParPropriété(dateDebutRecherche: LocalDate, dateFinRecherche: LocalDate): List<Propriété> {
         return db.query(
-            "SELECT dateDebut FROM datesDisponibles WHERE proprieteId = ?",
-            { rs, _ -> rs.getObject("dateDebut", LocalDate::class.java) },  // Use dateDebut instead of date_disponible
-            idPropriété
-        )
+        """
+        SELECT * 
+        FROM Propriete
+        JOIN datesDisponibles ON Propriete.id = datesDisponibles.proprieteId
+        JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id
+        WHERE dateDebut <= ? AND (dateFin IS NULL OR dateFin >= ?)
+        """.trimIndent(),
+        propriétéMapper,
+        dateFinRecherche,  
+        dateDebutRecherche 
+    )
+
     }
 
     override fun chercherParAdresse(adresseRecherche: String): List<Propriété> {
         return db.query(
-            "SELECT * FROM Propriete WHERE adresse LIKE ?",
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE adresse LIKE ?",
             arrayOf("%$adresseRecherche%"),
             propriétéMapper
         )
@@ -84,7 +91,7 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
 
     override fun chercherParPrix(prixParNuit: Double): List<Propriété> {
         return db.query(
-            "SELECT * FROM Propriete WHERE prixParNuit <= ?",
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE prixParNuit <= ?",
             propriétéMapper,
             prixParNuit
         )
@@ -92,38 +99,78 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
 
     override fun chercherParEquipements(equipements: String): List<Propriété> {
         return db.query(
-            "SELECT * FROM equipements WHERE nom LIKE ?",
+            "SELECT * FROM Propriete JOIN equipements ON equipements.proprieteId = Propriete.id JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id WHERE equipements.nom LIKE ?",
             propriétéMapper,
             "%$equipements%"
         )
     }
 
     override fun obtenirPhotosPropriété(id: Int): List<ByteArray> {
-        val query = "SELECT photo FROM photos WHERE proprieteId = ?"
+        val query = "SELECT photo FROM photos JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE proprieteId = ?"
         return db.query(query, { rs, _ -> rs.getBytes("photo") }, id)
     }
 
     override fun ajouter(element: Propriété): Propriété? {
-        val nbLignesAffectées  = db.update(
-            """
-            INSERT INTO Propriétés (titre, description, type, adresse, nbChambres, nbSallesDeBain, capaciteMax, prixParNuit, animauxAcceptes, utilisateurId)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            element.titre, element.description, element.type, element.adresse,
-            element.nbChambres, element.nbSallesDeBain, element.capacitéMax,
-            element.prixParNuit, element.animauxAcceptes, element.propriétaire.id
-        )
+        val nbLignesAffectées = db.update(
+        """
+        INSERT INTO Propriétés (titre, description, adresse, nbChambres, nbSallesDeBain, capaciteMax, prixParNuit, animauxAcceptes, utilisateurId)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        element.titre, element.description, element.adresse,
+        element.nbChambres, element.nbSallesDeBain, element.capacitéMax,
+        element.prixParNuit, element.animauxAcceptes, element.propriétaire.id
+    )
+    
+    /**
+     * if (nbLignesAffectées > 0) {
+        val lastInsertedId = db.lastInsertRowId()
+
+        element.equipements.forEach { equipement ->
+            db.update(
+                """
+                INSERT INTO Équipements (nom, propriété_id)
+                VALUES (?, ?)
+                """,
+                equipement, lastInsertedId
+            )
+        }
+
+        element.datesDisponibles.forEach { (dateDebut, dateFin) ->
+            db.update(
+                """
+                INSERT INTO DatesDisponibles (dateDebut, dateFin, propriété_id)
+                VALUES (?, ?, ?)
+                """,
+                dateDebut, dateFin, lastInsertedId
+            )
+        }
+        
+        element.photos.forEach { photo ->
+            val photoBlob = photo.toByteArray() 
+            db.update(
+                """
+                INSERT INTO Photos (photo, propriété_id)
+                VALUES (?, ?)
+                """,
+                photoBlob, lastInsertedId
+            )
+        }
+
+        return element
+    }
+     */
+    
         return if (nbLignesAffectées > 0) element else null
     }
 
     override fun modifier(id: Int, element: Propriété): Propriété? {
         val nbLignesAffectées = db.update(
             """
-            UPDATE Propriete SET titre = ?, description = ?, type = ?, adresse = ?, 
+            UPDATE Propriete SET titre = ?, description = ?, adresse = ?, 
             nbChambres = ?, nbSallesDeBain = ?, capaciteMax = ?, prixParNuit = ?, animauxAcceptes = ?, utilisateurId  = ?
             WHERE id = ?
             """,
-            element.titre, element.description, element.type, element.adresse, element.nbChambres, element.nbSallesDeBain,
+            element.titre, element.description, element.adresse, element.nbChambres, element.nbSallesDeBain,
             element.capacitéMax, element.prixParNuit, element.animauxAcceptes, element.propriétaire.id, id
         )
         return if (nbLignesAffectées > 0) element else null

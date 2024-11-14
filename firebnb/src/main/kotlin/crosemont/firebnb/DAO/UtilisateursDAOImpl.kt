@@ -123,7 +123,6 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                     id = 1,
                     titre = "exemple titre",
                     description = "exemple titre",
-                    type = "Apartement",
                     adresse = "exemple",
                     nbChambres = 1,
                     nbSallesDeBain = 1,
@@ -190,7 +189,6 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                     id = 1,
                     titre = "exemple titre",
                     description = "exemple titre",
-                    type = "Apartement",
                     adresse = "exemple",
                     nbChambres = 1,
                     nbSallesDeBain = 1,
@@ -216,7 +214,7 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                 dateDépart = resultat.getObject("dateFin", LocalDate::class.java),
                 dateRéservation = resultat.getObject("dateReservation", LocalDate::class.java),
                 prix = resultat.getDouble("prix"),
-                status = Réservation.Status.valueOf(resultat.getString("statut").toUpperCase())
+                status = Réservation.Status.valueOf(resultat.getString("statut").uppercase())
             )
         }.firstOrNull()
     }
