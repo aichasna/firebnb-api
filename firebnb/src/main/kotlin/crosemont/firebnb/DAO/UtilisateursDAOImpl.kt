@@ -121,11 +121,11 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                 p.id AS proprieteId,
 	            r.utilisateurId as locataireId,
                 p.utilisateurId as proprietaireId,
-                r.dateArrive AS dateArrivee,
+                r.dateArrive AS dateArrive,
                 r.dateSortie AS dateSortie,
                 r.dateReservation AS dateReservation,
                 r.prix AS prix,
-                r.statut AS statut
+                r.status AS status
                 FROM Reservation AS r
                 JOIN Utilisateur u ON r.utilisateurId = u.id 
                 JOIN Propriete p ON r.proprieteId = p.id 
@@ -153,7 +153,7 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                     dateCréation = resultat.getObject("dateCreation", LocalDate::class.java)
                 )
             }
-            val lePropriétaire  = db.queryForObject("SELECT * FROM Propriete WHERE id = ?", arrayOf(idProprietaire)) { resultat, _ ->
+            val lePropriétaire  = db.queryForObject("SELECT * FROM Utilisateur WHERE id = ?", arrayOf(idProprietaire)) { resultat, _ ->
                 Utilisateur(
                     id = resultat.getInt("id"),
                     nom = resultat.getString("nom"),
@@ -172,8 +172,8 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                 Propriété(
                     id = resultat.getInt("id"),
                     titre = resultat.getString("titre"),
-                    type = "Maison",
                     description = resultat.getString("description"),
+                    type = "Maison",
                     adresse = resultat.getString("adresse"),
                     nbChambres = resultat.getInt("nbChambres"),
                     nbSallesDeBain = resultat.getInt("nbSallesDeBain"),
@@ -190,14 +190,14 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
             if(locataire!=null && propriete!=null){
                 reservations.add(
                     Réservation(
-                        id = resultat.getInt("id"),
+                        id = resultat.getInt("reservationId"),
                         locataire,
                         propriete,
                         dateArrivée = resultat.getObject("dateArrive", LocalDate::class.java),
                         dateDépart = resultat.getObject("dateSortie", LocalDate::class.java),
                         dateRéservation = resultat.getObject("dateReservation", LocalDate::class.java),
                         prix = resultat.getDouble("prix"),
-                        status = Réservation.Status.valueOf(resultat.getString("statut").uppercase())
+                        status = Réservation.Status.valueOf(resultat.getString("status").uppercase())
                     )
                 )
             }}
@@ -266,7 +266,7 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                 dateDépart = resultat.getObject("dateFin", LocalDate::class.java),
                 dateRéservation = resultat.getObject("dateReservation", LocalDate::class.java),
                 prix = resultat.getDouble("prix"),
-                status = Réservation.Status.valueOf(resultat.getString("statut").toUpperCase())
+                status = Réservation.Status.valueOf(resultat.getString("status").toUpperCase())
             )
         }.firstOrNull()
     }
