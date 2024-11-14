@@ -32,13 +32,15 @@ class ReservationService( private val ReservationDAO : ReservationDAOImpl){
         return ReservationDAO.modifierUneReservation(id, reservation)
     }
 
+
+
     fun supprimerReservation(id: Int) {
         ReservationDAO.effacerUneReservation(id)
     }
 
     fun obtenirReservationsParStatus(status: Réservation.Status): List<Réservation> {
         return ReservationDAO.chercherParStatus(status)
-    }
+
     
 
 }
