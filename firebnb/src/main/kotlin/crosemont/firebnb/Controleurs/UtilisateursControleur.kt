@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder
 import java.time.LocalDate
 import crosemont.firebnb.Exceptions.ConflitAvecUneRessourceExistanteException
+import crosemont.firebnb.Exceptions.RessourceInexistanteException
 
 @RestController
 @RequestMapping("\${api.base-path:}")
@@ -48,16 +49,14 @@ class UtilisateursController(val service: UtilisateurService) {
         produces = ["application/json"])
     fun creerUtilisateur(@RequestBody utilisateur : Utilisateur): ResponseEntity<Any> {
         return try {
-                val nouvelUtilisateur = service.ajouter(utilisateur)
+            val nouvelUtilisateur = service.ajouter(utilisateur)
                 ResponseEntity.status(HttpStatus.CREATED).body(`nouvelUtilisateur`)
             } catch (e: ConflitAvecUneRessourceExistanteException) {
                 ResponseEntity.status(HttpStatus.CONFLICT).body(e.message)
             } catch (e: IllegalArgumentException) {
                 ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Paramètre utilisateur mal formulé.")
-        } catch(e : Exception) {
-            ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.message.toString())
+            }
         }
-    }
 
     @Operation(
         summary = "Obtenir un utilisateur par son id.",
@@ -155,11 +154,16 @@ class UtilisateursController(val service: UtilisateurService) {
     @DeleteMapping(
         value = ["/utilisateurs/{id}"]
     )
-    fun supprimerUtilisateur(@PathVariable id: Int): ResponseEntity<Void> {
-        service.effacer(id)
-        return ResponseEntity.noContent().build()
-    }
+    fun supprimerUtilisateur(@PathVariable id: Int): ResponseEntity<Any> {
+        return try {
+            service.effacer(id)
+            ResponseEntity.noContent().build()
+        }  catch (e: RessourceInexistanteException) {
+            ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
+        }
 }
+}
+
 
 
 

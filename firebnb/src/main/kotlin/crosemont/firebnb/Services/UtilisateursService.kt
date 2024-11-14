@@ -42,9 +42,8 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     fun effacer(id_utilisateur: Int) {
 		val utilisateur_original = dao.chercherParId(id_utilisateur)
 		if (utilisateur_original == null ) {
-            throw RessourceInexistanteException("L'utilisateur $id_utilisateur n'existe pas.")
+          throw RessourceInexistanteException("L'utilisateur avec l'id $id_utilisateur n'existe pas.")
 		}
     dao.effacer(id_utilisateur)
-
     }
 }
