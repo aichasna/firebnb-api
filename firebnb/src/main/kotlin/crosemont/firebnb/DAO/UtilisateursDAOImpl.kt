@@ -1,8 +1,7 @@
 package crosemont.firebnb.DAO
-
+import crosemont.firebnb.Modeles.Propriété
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Modeles.Réservation
-import crosemont.firebnb.Modeles.Propriété
 
 import crosemont.firebnb.DAO.UtilisateursDAO
 import org.springframework.jdbc.core.JdbcTemplate
@@ -115,16 +114,22 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
     }
 
     override fun chercherReservationsParUtilisateur(idUtilisateur: Int): List<Réservation> {
+        var reservations = mutableListOf<Réservation>()
         db.query(
-            "SELECT 
+            """SELECT 
                 r.id AS reservationId, 
                 p.id AS proprieteId,
 	            r.utilisateurId as locataireId,
-                p.utilisateurId as proprietaireId
+                p.utilisateurId as proprietaireId,
+                r.dateArrive,
+                r.dateSortie,
+                r.dateReservation,
+                r.prix,
+                r.statut,
                 FROM Reservation AS r
                 JOIN Utilisateur u ON r.utilisateurId = u.id 
                 JOIN Propriete p ON r.proprieteId = p.id 
-                WHERE r.utilisateurId = ?",
+                WHERE r.utilisateurId = ?""",
             arrayOf(idUtilisateur)
         ) { resultat, _ ->
 
@@ -132,10 +137,8 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
             val idProprietaire = resultat.getInt("proprietaireId")
             val idPropriete = resultat.getInt("proprieteId")
             val idReservation = resultat.getInt("reservationId")
-
-        }
         
-        val locataire = db.query("SELECT * FROM Utilisateur WHERE id = ?", arrayOf(idLocataire)) { resultat, _ ->
+        val locataire = db.queryForObject("SELECT * FROM Utilisateur WHERE id = ?", arrayOf(idLocataire)) { resultat, _ ->
                 Utilisateur(
                     id = resultat.getInt("id"),
                     nom = resultat.getString("nom"),
@@ -150,52 +153,56 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                     dateCréation = resultat.getObject("dateCreation", LocalDate::class.java)
                 )
             }
-
-            val propriétaire = db.query("SELECT * FROM Propriete WHERE id = ?", arrayOf(idPropriete)) { resultat, _ ->
-                Propriete(
+            val lePropriétaire  = db.queryForObject("SELECT * FROM Propriete WHERE id = ?", arrayOf(idProprietaire)) { resultat, _ ->
+                Utilisateur(
+                    id = resultat.getInt("id"),
+                    nom = resultat.getString("nom"),
+                    prénom = resultat.getString("prenom"),
+                    email = resultat.getString("email"),
+                    motDePasse = resultat.getString("motDePasse"),
+                    téléphone = resultat.getString("telephone"),
+                    role = Utilisateur.Role.valueOf(resultat.getString("role")),
+                    scoreSatisfaction = resultat.getDouble("scoreSatisfaction"),
+                    anneeNaissance = resultat.getInt("anneeNaissance").takeIf { !resultat.wasNull() },
+                    sexe = Utilisateur.Sexe.valueOf(resultat.getString("sexe")),
+                    dateCréation = resultat.getObject("dateCreation", LocalDate::class.java)
+                )
+            }
+            val propriete = db.queryForObject("SELECT * FROM Propriete WHERE id = ?", arrayOf(idPropriete)) { resultat, _ ->
+                if(lePropriétaire!=null){
+                Propriété(
                     id = resultat.getInt("id"),
                     titre = resultat.getString("titre"),
+                    type = "Maison",
                     description = resultat.getString("description"),
                     adresse = resultat.getString("adresse"),
                     nbChambres = resultat.getInt("nbChambres"),
                     nbSallesDeBain = resultat.getInt("nbSallesDeBain"),
-                    capaciteMax = resultat.getInt("capaciteMax"),
+                    capacitéMax = resultat.getInt("capaciteMax"),
                     prixParNuit = resultat.getDouble("prixParNuit"),
                     photos = emptyList(),
                     equipements = emptyList(),
                     datesDisponibles = emptyList(),
                     animauxAcceptes = resultat.getBoolean("animauxAcceptes"),
-                    propriétaire = propriétaire
+                    propriétaire = lePropriétaire
                 )
+                }
             }
-            
-            val propriétaire = db.query("SELECT * FROM Propriete WHERE id = ?", arrayOf(idProprietaire)) { resultat, _ ->
-                Utilisateur(
-                    id = resultat.getInt("id"),
-                    nom = resultat.getString("nom"),
-                    prénom = resultat.getString("prenom"),
-                    email = resultat.getString("email"),
-                    motDePasse = resultat.getString("motDePasse"),
-                    téléphone = resultat.getString("telephone"),
-                    role = Utilisateur.Role.valueOf(resultat.getString("role")),
-                    scoreSatisfaction = resultat.getDouble("scoreSatisfaction"),
-                    anneeNaissance = resultat.getInt("anneeNaissance").takeIf { !resultat.wasNull() },
-                    sexe = Utilisateur.Sexe.valueOf(resultat.getString("sexe")),
-                    dateCréation = resultat.getObject("dateCreation", LocalDate::class.java)
+            if(locataire!=null && propriete!=null){
+                reservations.add(
+                    Réservation(
+                        id = resultat.getInt("id"),
+                        locataire,
+                        propriete,
+                        dateArrivée = resultat.getObject("dateArrive", LocalDate::class.java),
+                        dateDépart = resultat.getObject("dateSortie", LocalDate::class.java),
+                        dateRéservation = resultat.getObject("dateReservation", LocalDate::class.java),
+                        prix = resultat.getDouble("prix"),
+                        status = Réservation.Status.valueOf(resultat.getString("statut").uppercase())
+                    )
                 )
-            }
-            val réservation = db.query("SELECT * FROM Reservation WHERE id = ?", arrayOf(idReservation)) { resultat, _ ->
-                Réservation(
-                id = resultat.getInt("id"),
-                locataire,
-                propriété,
-                dateArrivée = resultat.getObject("dateArrive", LocalDate::class.java),
-                dateDépart = resultat.getObject("dateSortie", LocalDate::class.java),
-                dateRéservation = resultat.getObject("dateReservation", LocalDate::class.java),
-                prix = resultat.getDouble("prix"),
-                status = Réservation.Status.valueOf(resultat.getString("statut").uppercase())
-            )
-        }
+            }}
+        return reservations
     }
 
     override fun chercherUneReservationParUtilisateur(idUtilisateur: Int, idReservation :Int ): Réservation? {
