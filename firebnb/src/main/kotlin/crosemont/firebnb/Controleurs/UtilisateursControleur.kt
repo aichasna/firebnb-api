@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder
 import java.time.LocalDate
+import crosemont.firebnb.Exceptions.ConflitAvecUneRessourceExistanteException
 
 @RestController
 @RequestMapping("\${api.base-path:}")
@@ -45,19 +46,17 @@ class UtilisateursController(val service: UtilisateurService) {
         value = ["/utilisateurs"],
         consumes = ["application/json"],
         produces = ["application/json"])
-    fun creerUtilisateur(@RequestBody utilisateur: Utilisateur): ResponseEntity<Any> {
-        val nouvelUtilisateur = service.ajouter(utilisateur)
-
-        if (nouvelUtilisateur != null) {
-            val uri = ServletUriComponentsBuilder
-                .fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(nouvelUtilisateur.id)
-                .toUri()
-
-            return ResponseEntity.created(uri).body(nouvelUtilisateur)
+    fun creerUtilisateur(@RequestBody utilisateur : Utilisateur): ResponseEntity<Any> {
+        return try {
+                val nouvelUtilisateur = service.ajouter(utilisateur)
+                ResponseEntity.status(HttpStatus.CREATED).body(`nouvelUtilisateur`)
+            } catch (e: ConflitAvecUneRessourceExistanteException) {
+                ResponseEntity.status(HttpStatus.CONFLICT).body(e.message)
+            } catch (e: IllegalArgumentException) {
+                ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Paramètre utilisateur mal formulé.")
+        } catch(e : Exception) {
+            ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.message.toString())
         }
-        return ResponseEntity.badRequest().build()
     }
 
     @Operation(

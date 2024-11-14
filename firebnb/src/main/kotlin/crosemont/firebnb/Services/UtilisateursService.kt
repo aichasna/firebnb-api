@@ -25,10 +25,10 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     fun ajouter(utilisateur: Utilisateur): Utilisateur? {
       val utilisateurExistant = dao.chercherParEmail(utilisateur.email)
       if (utilisateurExistant != null ) {
-        throw ConflitAvecUneRessourceExistanteException("L'email ${utilisateurExistant.email}existe déjà")
+        throw ConflitAvecUneRessourceExistanteException("L'email ${utilisateurExistant.email} existe déjà")
       }
       dao.ajouter(utilisateur)
-      return dao.chercherParEmail(utilisateur.email)
+      return dao.chercherParEmail(utilisateur.email) 
     }
 
     fun modifier(id_utilisateur: Int, utilisateur: Utilisateur): Utilisateur? {
