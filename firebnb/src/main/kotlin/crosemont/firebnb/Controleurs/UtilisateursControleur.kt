@@ -45,13 +45,13 @@ class UtilisateursController(val service: UtilisateurService) {
         value = ["/utilisateurs"],
         consumes = ["application/json"],
         produces = ["application/json"])
-    fun creerUtilisateur(@RequestBody utilisateur: Utilisateur): ResponseEntity<Utilisateur> {
+    fun creerUtilisateur(@RequestBody utilisateur: Utilisateur): ResponseEntity<Any> {
         val nouvelUtilisateur = service.ajouter(utilisateur)
 
         if (nouvelUtilisateur != null) {
             val uri = ServletUriComponentsBuilder
                 .fromCurrentRequest()
-                .path("/{code}")
+                .path("/{id}")
                 .buildAndExpand(nouvelUtilisateur.id)
                 .toUri()
 
@@ -154,7 +154,7 @@ class UtilisateursController(val service: UtilisateurService) {
         ])
 
     @DeleteMapping(
-        value = ["/utilisateur/{id}"]
+        value = ["/utilisateurs/{id}"]
     )
     fun supprimerUtilisateur(@PathVariable id: Int): ResponseEntity<Void> {
         service.effacer(id)

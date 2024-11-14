@@ -47,7 +47,23 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
             )
         }.firstOrNull()
     }
-
+    override fun chercherParEmail(email: String): Utilisateur? {
+        return db.query("SELECT * FROM Utilisateur WHERE email = ?", arrayOf(email)) { resultat, _ ->
+            Utilisateur(
+                id = resultat.getInt("id"),
+                nom = resultat.getString("nom"),
+                prénom = resultat.getString("prenom"),
+                email = resultat.getString("email"),
+                motDePasse = resultat.getString("motDePasse"),
+                téléphone = resultat.getString("telephone"),
+                role = Utilisateur.Role.valueOf(resultat.getString("role")),
+                scoreSatisfaction = resultat.getDouble("scoreSatisfaction"),
+                anneeNaissance = resultat.getInt("anneeNaissance").takeIf { !resultat.wasNull() },
+                sexe = Utilisateur.Sexe.valueOf(resultat.getString("sexe")),
+                dateCréation = resultat.getObject("dateCreation", LocalDate::class.java)
+            )
+        }.firstOrNull()
+    } 
     override fun ajouter(utilisateur: Utilisateur): Utilisateur? {
         val rowsAffected = db.update(
             """

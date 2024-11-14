@@ -13,5 +13,6 @@ interface UtilisateursDAO: DAO<Utilisateur> {
     fun chercherParRole(role : String): List<Utilisateur>
     fun chercherReservationsParUtilisateur(idUtilisateur : Int) : List<Réservation>
     fun chercherUneReservationParUtilisateur(idUtilisateur : Int , idReservation : Int ) : Réservation?
+    fun chercherParEmail(email: String): Utilisateur?
 
 }
