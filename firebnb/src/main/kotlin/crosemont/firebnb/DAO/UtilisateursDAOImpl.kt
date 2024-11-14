@@ -116,8 +116,7 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
 
     override fun chercherReservationsParUtilisateur(idUtilisateur: Int): List<Réservation> {
         return db.query(
-            "SELECT * FROM Reservation JOIN Utilisateur ON Reservation.idUtilisateur = Utilisateur.id " +
-                    "JOIN Propriété ON Reservation.proprieteId = Propriété.id WHERE Reservation.idUtilisateur = ?",
+            "SELECT * FROM Reservation JOIN Utilisateur ON Reservation.utilisateurId = Utilisateur.id JOIN Propriete ON Reservation.proprieteId = Propriete.id WHERE Reservation.utilisateurId = ?",
             arrayOf(idUtilisateur)
         ) { resultat, _ ->
             Réservation(

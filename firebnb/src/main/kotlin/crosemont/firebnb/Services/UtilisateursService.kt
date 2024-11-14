@@ -19,7 +19,15 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     fun chercherTous(): List<Utilisateur> = dao.chercherTous()
     fun chercherParId(id: Int): Utilisateur? = dao.chercherParId(id)
     fun chercherTousParRole(role: String): List<Utilisateur> = dao.chercherParRole(role)
-    fun chercherReservationsParUtilisateur(id_utilisateur: Int): List<Réservation> = dao.chercherReservationsParUtilisateur(id_utilisateur)
+    fun chercherReservationsParUtilisateur(id_utilisateur: Int): List<Réservation> {
+      val utilisateur = dao.chercherParId(id_utilisateur)
+      if (utilisateur == null ) {
+        throw RessourceInexistanteException("L'utilisateur $id_utilisateur n'existe pas.")
+          }
+        return dao.chercherReservationsParUtilisateur(id_utilisateur)
+    }
+
+
     fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation? = dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)
 
     fun ajouter(utilisateur: Utilisateur): Utilisateur? {

@@ -94,10 +94,13 @@ class UtilisateursController(val service: UtilisateurService) {
         ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
     ])
 
-    @GetMapping("/{id}/reservations")
-    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<List<Réservation>> {
-        service.chercherReservationsParUtilisateur(id) ?: throw RuntimeException("L'utilisateur $id n' a pas de reservation.")
-       return ResponseEntity.ok(service.chercherReservationsParUtilisateur(id))
+    @GetMapping("/utilisateurs/{id}/reservations")
+    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<Any> {
+        try {
+            return ResponseEntity.ok(service.chercherReservationsParUtilisateur(id))
+        } catch (e: RessourceInexistanteException) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
+        }
     }
 
     @Operation(
