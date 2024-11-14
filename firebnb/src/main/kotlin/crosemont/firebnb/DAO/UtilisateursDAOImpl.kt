@@ -121,11 +121,11 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                 p.id AS proprieteId,
 	            r.utilisateurId as locataireId,
                 p.utilisateurId as proprietaireId,
-                r.dateArrive,
-                r.dateSortie,
-                r.dateReservation,
-                r.prix,
-                r.statut,
+                r.dateArrive AS dateArrivee,
+                r.dateSortie AS dateSortie,
+                r.dateReservation AS dateReservation,
+                r.prix AS prix,
+                r.statut AS statut
                 FROM Reservation AS r
                 JOIN Utilisateur u ON r.utilisateurId = u.id 
                 JOIN Propriete p ON r.proprieteId = p.id 
@@ -169,7 +169,6 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                 )
             }
             val propriete = db.queryForObject("SELECT * FROM Propriete WHERE id = ?", arrayOf(idPropriete)) { resultat, _ ->
-                if(lePropriétaire!=null){
                 Propriété(
                     id = resultat.getInt("id"),
                     titre = resultat.getString("titre"),
@@ -184,10 +183,10 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                     equipements = emptyList(),
                     datesDisponibles = emptyList(),
                     animauxAcceptes = resultat.getBoolean("animauxAcceptes"),
-                    propriétaire = lePropriétaire
+                    propriétaire = lePropriétaire!!
                 )
                 }
-            }
+            
             if(locataire!=null && propriete!=null){
                 reservations.add(
                     Réservation(
