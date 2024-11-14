@@ -90,10 +90,32 @@ class ReservationDAOImpl(private val bd: JdbcTemplate) : ReservationDAO {
         bd.update(sql, id)
     }
 
+    fun chercherParStatus(status: Réservation.Status): List<Réservation> {
+        return bd.query(
+            "SELECT id, utilisateurId, proprieteId, dateArrive, dateSortie, dateReservation, prix, status FROM Reservation WHERE status = ?",
+            status.name
+        ) { réponse, _ ->
+            Réservation(
+                réponse.getInt("id"),
+                réponse.getInt("utilisateurId"),
+                réponse.getInt("proprieteId"),
+                réponse.getObject("dateArrive", LocalDate::class.java),
+                réponse.getObject("dateSortie", LocalDate::class.java),
+                réponse.getObject("dateReservation", LocalDate::class.java),
+                réponse.getDouble("prix"),
+                Réservation.Status.valueOf(réponse.getString("status"))
+            )
+        }
+    }
+    
+
+    
+    }
+    
 
 
     
 
 
-}
+
 

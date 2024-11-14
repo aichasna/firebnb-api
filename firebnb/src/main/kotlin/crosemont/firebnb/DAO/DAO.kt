@@ -6,4 +6,5 @@ interface DAO<T> {
     fun creerUneReservation(element: T): T?
     fun modifierUneReservation(id: Int, element: T): T?
     fun effacerUneReservation(id: Int)
+   
 }

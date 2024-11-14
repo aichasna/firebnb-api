@@ -42,17 +42,13 @@ class Reservation_controllers (private val reservationServices: ReservationServi
 
         
     
+   
+    @GetMapping("/Réservation/{status}")
+    fun afficherRéservationParStatus(@PathVariable status: Réservation.Status): ResponseEntity<List<Réservation>> {
+    val reservations = reservationServices.obtenirReservationsParStatus(status)
+    return ResponseEntity.ok(reservations)
+}
 
-    /*
-
-    @GetMapping(" /Réservation/{status}")
-    fun afficherRéservationParStatus() {
-
-   // fun afficherRéservationParStatus(@PathVariable status : Status) {
-
-        // vide
-   // }
-   */
 
     
 
