@@ -60,21 +60,6 @@ class UtilisateursController(val service: UtilisateurService) {
         return ResponseEntity.badRequest().build()
     }
 
-    /*fun creerUtilisateur(@RequestBody utilisateur : Utilisateur): ResponseEntity<Any> {
-        val produitRetourné : MProduit
-        return try {
-            if(produit != null){
-                produitRetourné = sProduit.enregistrerProduit(produit)
-                ResponseEntity.status(HttpStatus.CREATED).body(`produitRetourné`)
-            } else {
-                throw IllegalArgumentException("Aucun produit donné")
-            }
-        }
-        catch(e : Exception) {
-            ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.message.toString())
-        }
-    }*/
-
     @Operation(
         summary = "Obtenir un utilisateur par son id.",
         description = "Retourne les informations d'un utiliateur en le cherchant par son id.",
@@ -169,7 +154,7 @@ class UtilisateursController(val service: UtilisateurService) {
         ])
 
     @DeleteMapping(
-        value = ["/utilisateur/{id}"]
+        value = ["/utilisateurs/{id}"]
     )
     fun supprimerUtilisateur(@PathVariable id: Int): ResponseEntity<Void> {
         service.effacer(id)
