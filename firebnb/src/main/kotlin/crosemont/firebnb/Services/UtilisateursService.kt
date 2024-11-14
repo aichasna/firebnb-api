@@ -23,11 +23,11 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation? = dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)
 
     fun ajouter(utilisateur: Utilisateur): Utilisateur? {
-      val utilisateur = dao.chercherParEmail(utilisateur.email)
-      if (utilisateur != null ) {
-        throw ConflitAvecUneRessourceExistanteException("L'utilisateur ${utilisateur.id}existe déjà")
+      val utilisateurExistant = dao.chercherParEmail(utilisateur.email)
+      if (utilisateurExistant != null ) {
+        throw ConflitAvecUneRessourceExistanteException("L'email ${utilisateurExistant.email}existe déjà")
       }
-        return utilisateur?.let { dao.ajouter(it) }
+      return dao.ajouter(utilisateur)
     }
 
     fun modifier(id_utilisateur: Int, utilisateur: Utilisateur): Utilisateur? {
