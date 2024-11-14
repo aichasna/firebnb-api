@@ -69,7 +69,7 @@ class UtilisateursController(val service: UtilisateurService) {
     @GetMapping(
         value = ["utilisateurs/{id}"],
         produces = ["application/json"])
-    fun afficherUtilisateurParId(@PathVariable id: Int): Utilisateur = service.chercherParId(id) ?: throw RuntimeException("L'utilisateur $id n'existe pas.")
+    fun afficherUtilisateurParId(@PathVariable id: Int): Utilisateur = service.chercherParId(id) ?: throw RessourceInexistanteException("L'utilisateur $id n'existe pas.")
     
     @Operation(
         summary = "Obtenir la liste des utilisateurs par role.",
@@ -82,7 +82,7 @@ class UtilisateursController(val service: UtilisateurService) {
         value = ["/utilisateurs"],
         params = ["role"],
         produces = ["application/json"])
-    fun obtenirUtilisateursParRole(@RequestParam role: String) = service.chercherTousParRole(role) //a refaire
+    fun obtenirUtilisateursParRole(@RequestParam role: String) = service.chercherTousParRole(role)
 
     @Operation(
     summary = "Obtenir une liste de réservations par ID utilisateur.",
@@ -127,14 +127,15 @@ class UtilisateursController(val service: UtilisateurService) {
             ApiResponse(responseCode = "403", description = "L'utilisateur voulant effectuer l'opération n'a pas les droits nécessaires."),
         ])
     @PutMapping(
-        value = ["/utilisateur/{id}"],
+        value = ["/utilisateurs/{id}"],
         consumes = ["application/json"],
         produces = ["application/json"])
-    fun modifierUtilisateur(@PathVariable id: Int,@RequestBody utilisateur: Utilisateur): ResponseEntity<String> {
+    fun modifierUtilisateur(@PathVariable id: Int,@RequestBody utilisateur: Utilisateur): ResponseEntity<Any> {
         try {
             service.modifier(id, utilisateur)
-            return ResponseEntity.ok("Les informations de l'utilisateur ont été mises à jour.")
-        } catch (e: RuntimeException) {
+            val nouvelUtilisateur = service.chercherParId(id)
+            return ResponseEntity.status(HttpStatus.CREATED).body(`nouvelUtilisateur`)
+        } catch (e: RessourceInexistanteException) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
         }
     }
