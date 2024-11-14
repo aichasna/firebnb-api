@@ -1,0 +1,183 @@
+package crosemont.firebnb.DAO
+
+import crosemont.firebnb.Modeles.Utilisateur
+import crosemont.firebnb.Propriété
+import org.springframework.context.annotation.Primary
+import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.jdbc.core.RowMapper
+import org.springframework.stereotype.Repository
+import java.sql.ResultSet
+import java.time.LocalDate
+
+@Repository
+@Primary
+class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
+
+    private val propriétéMapper = RowMapper<Propriété> { resultat: ResultSet, _ ->
+        Propriété(
+            id = resultat.getInt("id"),
+            titre = resultat.getString("titre"),
+            description = resultat.getString("description"),
+            adresse = resultat.getString("adresse"),
+            nbChambres = resultat.getInt("nbChambres"),
+            nbSallesDeBain = resultat.getInt("nbSallesDeBain"),
+            capacitéMax = resultat.getInt("capaciteMax"),
+            prixParNuit = resultat.getDouble("prixParNuit"),
+            animauxAcceptes = resultat.getBoolean("animauxAcceptes"),
+            propriétaire = Utilisateur(
+                id = resultat.getInt("utilisateurId"),
+                nom = resultat.getString("nom"),
+                prénom = resultat.getString("prenom"),
+                email = resultat.getString("email"),
+                motDePasse = resultat.getString("motDePasse"),
+                téléphone = resultat.getString("telephone"),
+                role = Utilisateur.Role.valueOf(resultat.getString("role")),
+                scoreSatisfaction = resultat.getDouble("scoreSatisfaction"),
+                anneeNaissance = resultat.getInt("anneeNaissance").takeIf { !resultat.wasNull() },
+                sexe = resultat.getString("sexe").let { Utilisateur.Sexe.valueOf(it) },
+                dateCréation = resultat.getObject("dateCreation", LocalDate::class.java)
+            ),
+            photos = emptyList(),
+            equipements = emptyList(),
+            datesDisponibles = emptyList()
+        )
+    }
+    
+    override fun chercherTous(): List<Propriété> {
+        return db.query(
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id",
+            propriétéMapper
+        )
+    }
+
+    override fun chercherParId(id: Int): Propriété? {
+        return db.query(
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE Propriete.id = ?",
+            propriétéMapper,
+            id
+        ).firstOrNull()    }
+
+    override fun chercherParType(type: String): List<Propriété> {
+        return db.query(
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id WHERE type = ?",
+            propriétéMapper,
+            type
+        )
+    }
+
+    override fun chercherDisponibilitésParPropriété(dateDebutRecherche: LocalDate, dateFinRecherche: LocalDate): List<Propriété> {
+        return db.query(
+        """
+        SELECT * 
+        FROM Propriete
+        JOIN datesDisponibles ON Propriete.id = datesDisponibles.proprieteId
+        JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id
+        WHERE dateDebut <= ? AND (dateFin IS NULL OR dateFin >= ?)
+        """.trimIndent(),
+        propriétéMapper,
+        dateFinRecherche,  
+        dateDebutRecherche 
+    )
+
+    }
+
+    override fun chercherParAdresse(adresseRecherche: String): List<Propriété> {
+        return db.query(
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE adresse LIKE ?",
+            arrayOf("%$adresseRecherche%"),
+            propriétéMapper
+        )
+    }
+
+    override fun chercherParPrix(prixParNuit: Double): List<Propriété> {
+        return db.query(
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE prixParNuit <= ?",
+            propriétéMapper,
+            prixParNuit
+        )
+    }
+
+    override fun chercherParEquipements(equipements: String): List<Propriété> {
+        return db.query(
+            "SELECT * FROM Propriete JOIN equipements ON equipements.proprieteId = Propriete.id JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id WHERE equipements.nom LIKE ?",
+            propriétéMapper,
+            "%$equipements%"
+        )
+    }
+
+    override fun obtenirPhotosPropriété(id: Int): List<ByteArray> {
+        val query = "SELECT photo FROM photos JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE proprieteId = ?"
+        return db.query(query, { rs, _ -> rs.getBytes("photo") }, id)
+    }
+
+    override fun ajouter(element: Propriété): Propriété? {
+        val nbLignesAffectées = db.update(
+        """
+        INSERT INTO Propriétés (titre, description, adresse, nbChambres, nbSallesDeBain, capaciteMax, prixParNuit, animauxAcceptes, utilisateurId)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        element.titre, element.description, element.adresse,
+        element.nbChambres, element.nbSallesDeBain, element.capacitéMax,
+        element.prixParNuit, element.animauxAcceptes, element.propriétaire.id
+    )
+    
+    /**
+     * if (nbLignesAffectées > 0) {
+        val lastInsertedId = db.lastInsertRowId()
+
+        element.equipements.forEach { equipement ->
+            db.update(
+                """
+                INSERT INTO Équipements (nom, propriété_id)
+                VALUES (?, ?)
+                """,
+                equipement, lastInsertedId
+            )
+        }
+
+        element.datesDisponibles.forEach { (dateDebut, dateFin) ->
+            db.update(
+                """
+                INSERT INTO DatesDisponibles (dateDebut, dateFin, propriété_id)
+                VALUES (?, ?, ?)
+                """,
+                dateDebut, dateFin, lastInsertedId
+            )
+        }
+        
+        element.photos.forEach { photo ->
+            val photoBlob = photo.toByteArray() 
+            db.update(
+                """
+                INSERT INTO Photos (photo, propriété_id)
+                VALUES (?, ?)
+                """,
+                photoBlob, lastInsertedId
+            )
+        }
+
+        return element
+    }
+     */
+    
+        return if (nbLignesAffectées > 0) element else null
+    }
+
+    override fun modifier(id: Int, element: Propriété): Propriété? {
+        val nbLignesAffectées = db.update(
+            """
+            UPDATE Propriete SET titre = ?, description = ?, adresse = ?, 
+            nbChambres = ?, nbSallesDeBain = ?, capaciteMax = ?, prixParNuit = ?, animauxAcceptes = ?, utilisateurId  = ?
+            WHERE id = ?
+            """,
+            element.titre, element.description, element.adresse, element.nbChambres, element.nbSallesDeBain,
+            element.capacitéMax, element.prixParNuit, element.animauxAcceptes, element.propriétaire.id, id
+        )
+        return if (nbLignesAffectées > 0) element else null
+    }
+
+    override fun effacer(id: Int) {
+        db.update("DELETE FROM Propriete WHERE id = ?", id)
+    }
+
+}

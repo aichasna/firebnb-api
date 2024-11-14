@@ -7,7 +7,6 @@ import java.time.LocalDate
 data class Propriété(val id: Int,
                      val titre: String,
                      val description: String,
-                     val type: String,
                      val adresse: String,
                      val nbChambres: Int,
                      val nbSallesDeBain: Int,

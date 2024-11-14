@@ -10,7 +10,7 @@ data class Utilisateur(val id:Int,
                         val téléphone: String,
                         val role: Role,
                         val scoreSatisfaction: Double = 0.0,
-                        val anneNaissance: Int?,
+                        val anneeNaissance: Int?,
                         val sexe: Sexe,
                         val dateCréation: LocalDate
 ){

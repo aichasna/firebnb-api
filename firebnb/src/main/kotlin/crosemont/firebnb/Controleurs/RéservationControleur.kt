@@ -1,5 +1,6 @@
 package crosemont.firebnb.Controleurs
 
+
 import crosemont.firebnb.Modeles.Réservation
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Propriété
@@ -15,7 +16,6 @@ class RéservationControleur {
         id = 1,
         titre = "Appartement Moderne au Centre-Ville",
         description = "Un bel appartement avec vue sur la ville et tous les équipements modernes.",
-        type = "Appartement",
         adresse = "123 Rue Principale, Montréal, QC",
         nbChambres = 2,
         nbSallesDeBain = 1,
