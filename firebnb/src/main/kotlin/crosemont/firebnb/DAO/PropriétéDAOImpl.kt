@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.RowMapper
 import org.springframework.stereotype.Repository
 import java.sql.ResultSet
 import java.time.LocalDate
+import java.sql.PreparedStatement
 
 @Repository
 @Primary
@@ -110,58 +111,54 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
         return db.query(query, { rs, _ -> rs.getBytes("photo") }, id)
     }
 
-    override fun ajouter(element: Propriété): Propriété? {
-        val nbLignesAffectées = db.update(
+    override fun ajouter(propriete: Propriété): Propriété? {
+        val sql = """
+            INSERT INTO Propriete (
+                titre, description, adresse, nbChambres, nbSallesDeBain, capaciteMax, 
+                prixParNuit, animauxAcceptes, utilisateurId
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """
-        INSERT INTO Propriétés (titre, description, adresse, nbChambres, nbSallesDeBain, capaciteMax, prixParNuit, animauxAcceptes, utilisateurId)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """,
-        element.titre, element.description, element.adresse,
-        element.nbChambres, element.nbSallesDeBain, element.capacitéMax,
-        element.prixParNuit, element.animauxAcceptes, element.propriétaire.id
-    )
-    
-    /**
-     * if (nbLignesAffectées > 0) {
-        val lastInsertedId = db.lastInsertRowId()
 
-        element.equipements.forEach { equipement ->
+        db.update { connection: java.sql.Connection ->
+            val ps: PreparedStatement = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)
+            ps.setString(1, propriete.titre)
+            ps.setString(2, propriete.description)
+            ps.setString(3, propriete.adresse)
+            ps.setInt(4, propriete.nbChambres)
+            ps.setInt(5, propriete.nbSallesDeBain ?: 0) 
+            ps.setInt(6, propriete.capacitéMax)
+            ps.setDouble(7, propriete.prixParNuit)
+            ps.setBoolean(8, propriete.animauxAcceptes)
+            ps.setInt(9, propriete.propriétaire.id)
+            ps
+        }
+
+        val proprieteId = db.queryForObject("SELECT LAST_INSERT_ID()", Int::class.java) ?: throw RuntimeException("Échec de la récupération de l'ID")
+
+        propriete.equipements?.forEach { equipement ->
+            val sqlEquipement = "INSERT INTO equipements (nom, proprieteId) VALUES (?, ?)"
+            db.update(sqlEquipement, equipement, proprieteId)
+        }
+
+        propriete.photos?.forEach { photo ->
+            val sqlPhoto = "INSERT INTO photos (photo, proprieteId) VALUES (?, ?)"
+            db.update(sqlPhoto, photo, proprieteId)
+        }
+
+        propriete.datesDisponibles?.forEach { dateDisponible ->
+            val sqlDate = "INSERT INTO datesDisponibles (dateDebut, dateFin, proprieteId) VALUES (?, ?, ?)"
             db.update(
-                """
-                INSERT INTO Équipements (nom, propriété_id)
-                VALUES (?, ?)
-                """,
-                equipement, lastInsertedId
+                sqlDate,
+                java.sql.Date.valueOf(dateDisponible.dateDebut),
+                java.sql.Date.valueOf(dateDisponible.dateFin),
+                proprieteId
             )
         }
 
-        element.datesDisponibles.forEach { (dateDebut, dateFin) ->
-            db.update(
-                """
-                INSERT INTO DatesDisponibles (dateDebut, dateFin, propriété_id)
-                VALUES (?, ?, ?)
-                """,
-                dateDebut, dateFin, lastInsertedId
-            )
-        }
-        
-        element.photos.forEach { photo ->
-            val photoBlob = photo.toByteArray() 
-            db.update(
-                """
-                INSERT INTO Photos (photo, propriété_id)
-                VALUES (?, ?)
-                """,
-                photoBlob, lastInsertedId
-            )
-        }
-
-        return element
+        return propriete.copy(id = proprieteId)    
     }
-     */
     
-        return if (nbLignesAffectées > 0) element else null
-    }
+    
 
     override fun modifier(id: Int, element: Propriété): Propriété? {
         val nbLignesAffectées = db.update(

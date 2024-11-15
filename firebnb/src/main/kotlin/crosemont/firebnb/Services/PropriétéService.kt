@@ -62,11 +62,8 @@ class PropriétéService (val propriétéDao: PropriétéDAO ){
     }
 
     fun ajouterPropriété(nouvellePropriété: Propriété): Propriété? {
-        val propriétéExistante = propriétéDao.chercherParId(nouvellePropriété.id)
-        if (propriétéExistante != null) {
-            throw ConflitAvecUneRessourceExistanteException("La propriété avec l'ID ${nouvellePropriété.id} existe déjà.")
-        }
-        return propriétéDao.ajouter(nouvellePropriété)    }
+        return propriétéDao.ajouter(nouvellePropriété)    
+    }
 
     fun modifierPropriété(id: Int, propriétéModifiée: Propriété): Propriété? {
         val propriétéExistante = propriétéDao.chercherParId(id)
