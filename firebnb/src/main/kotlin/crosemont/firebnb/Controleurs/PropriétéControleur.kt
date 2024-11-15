@@ -166,7 +166,7 @@ class PropriétéControleur(private val service: PropriétéService) {
             ApiResponse(responseCode = "204", description = "La propriété a été supprimée."),
             ApiResponse(responseCode = "404", description = "La propriété n'existe pas.")
         ])
-    @DeleteMapping(value = ["/{id}"])
+    @DeleteMapping(value = ["/propriétés/{id}"], produces = ["application/json"])
     fun supprimerPropriété(@PathVariable id: Int): ResponseEntity<Void> {
         return try {
             service.effacerPropriété(id)

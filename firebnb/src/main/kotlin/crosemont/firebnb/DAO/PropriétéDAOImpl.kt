@@ -160,20 +160,71 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
     
     
 
-    override fun modifier(id: Int, element: Propriété): Propriété? {
+    override fun modifier(id: Int, propriete: Propriété): Propriété? {
         val nbLignesAffectées = db.update(
             """
-            UPDATE Propriete SET titre = ?, description = ?, adresse = ?, 
-            nbChambres = ?, nbSallesDeBain = ?, capaciteMax = ?, prixParNuit = ?, animauxAcceptes = ?, utilisateurId  = ?
+            UPDATE Propriete SET 
+                titre = ?, 
+                description = ?, 
+                adresse = ?, 
+                nbChambres = ?, 
+                nbSallesDeBain = ?, 
+                capaciteMax = ?, 
+                prixParNuit = ?, 
+                animauxAcceptes = ?, 
+                utilisateurId = ?
             WHERE id = ?
             """,
-            element.titre, element.description, element.adresse, element.nbChambres, element.nbSallesDeBain,
-            element.capacitéMax, element.prixParNuit, element.animauxAcceptes, element.propriétaire.id, id
+            propriete.titre,
+            propriete.description,
+            propriete.adresse,
+            propriete.nbChambres,
+            propriete.nbSallesDeBain,
+            propriete.capacitéMax,
+            propriete.prixParNuit,
+            propriete.animauxAcceptes,
+            propriete.propriétaire.id,
+            id
         )
-        return if (nbLignesAffectées > 0) element else null
+
+        println("Rows affected: $nbLignesAffectées")
+    
+        if (nbLignesAffectées <= 0) {
+            return null 
+        }
+    
+        db.update("DELETE FROM equipements WHERE proprieteId = ?", id)
+        db.update("DELETE FROM photos WHERE proprieteId = ?", id)
+        db.update("DELETE FROM datesDisponibles WHERE proprieteId = ?", id)
+    
+        propriete.equipements?.forEach { equipement ->
+            val sqlEquipement = "INSERT INTO equipements (nom, proprieteId) VALUES (?, ?)"
+            db.update(sqlEquipement, equipement, id)
+        }
+    
+        propriete.photos?.forEach { photo ->
+            val sqlPhoto = "INSERT INTO photos (photo, proprieteId) VALUES (?, ?)"
+            db.update(sqlPhoto, photo, id)
+        }
+    
+        propriete.datesDisponibles?.forEach { dateDisponible ->
+            val sqlDate = "INSERT INTO datesDisponibles (dateDebut, dateFin, proprieteId) VALUES (?, ?, ?)"
+            db.update(
+                sqlDate,
+                java.sql.Date.valueOf(dateDisponible.dateDebut),
+                java.sql.Date.valueOf(dateDisponible.dateFin),
+                id
+            )
+        }
+    
+        return propriete.copy(id = id)
     }
+    
 
     override fun effacer(id: Int) {
+        db.update("DELETE FROM equipements WHERE proprieteId = ?", id)
+        db.update("DELETE FROM photos WHERE proprieteId = ?", id)
+        db.update("DELETE FROM datesDisponibles WHERE proprieteId = ?", id)
         db.update("DELETE FROM Propriete WHERE id = ?", id)
     }
 

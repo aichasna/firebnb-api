@@ -66,10 +66,8 @@ class PropriétéService (val propriétéDao: PropriétéDAO ){
     }
 
     fun modifierPropriété(id: Int, propriétéModifiée: Propriété): Propriété? {
-        val propriétéExistante = propriétéDao.chercherParId(id)
-            ?: throw RessourceInexistanteException("La propriété avec l'ID $id n'existe pas.")
-
-        return propriétéDao.modifier(id, propriétéExistante)
+        val propriétéMAJ = propriétéDao.modifier(id, propriétéModifiée)
+        return propriétéMAJ?.let { propriétéDao.chercherParId(id) }
     }
 
     fun effacerPropriété(id: Int) {
