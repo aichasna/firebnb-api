@@ -97,8 +97,12 @@ class UtilisateursController(val service: UtilisateurService) {
     @GetMapping(
          value = ["/utilisateurs/{id}/reservations"],
          produces = ["application/json"])
-    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<List<`Réservation`>>{
+    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<Any>{
+        try {     
             return ResponseEntity.ok(service.chercherReservationsParUtilisateur(id))
+        } catch (e: RessourceInexistanteException) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
+        }
     }
 
     @Operation(
@@ -111,10 +115,13 @@ class UtilisateursController(val service: UtilisateurService) {
         ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
     ])
 
-    @GetMapping("/{Id}/reservation/{reservationId}")
-    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Int): ResponseEntity<Réservation> {
-        val reservation = service.chercherUneReservationParUtilisateur(id, reservationId) ?: throw RuntimeException("La reservation $reservationId ou l'utilisateur $id n'existe pas.")
-        return ResponseEntity.ok(reservation)
+    @GetMapping("/utilisateurs/{id}/reservations/{reservationId}")
+    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Int): ResponseEntity<Any> {        
+        try {     
+            return ResponseEntity.ok(service.chercherUneReservationParUtilisateur(id, reservationId))
+        } catch (e: RessourceInexistanteException) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
+        }
     }
     @Operation(
         summary = "Modifier un compte utilisateur.",

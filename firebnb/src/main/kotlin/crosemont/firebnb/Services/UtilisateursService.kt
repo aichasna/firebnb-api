@@ -28,7 +28,17 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     }
 
 
-    fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation? = dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)
+    fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation?{
+      val utilisateur = dao.chercherParId(id_utilisateur)
+      if (utilisateur == null ) {
+        throw RessourceInexistanteException("L'utilisateur $id_utilisateur n'existe pas.")
+        }
+      val reservation : Réservation?
+        reservation = dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)
+        if(reservation!=null){
+          return reservation
+      } else throw RessourceInexistanteException("La réservation $id_reservation n'existe pas.")
+    }
 
     fun ajouter(utilisateur: Utilisateur): Utilisateur? {
       val utilisateurExistant = dao.chercherParEmail(utilisateur.email)
