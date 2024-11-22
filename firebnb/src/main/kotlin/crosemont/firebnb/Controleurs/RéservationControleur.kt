@@ -10,7 +10,7 @@ import java.time.LocalDate
 @RestController
 @RequestMapping("/réservations")
 class RéservationControleur {
-
+/* 
     val utilisateur1 = Utilisateur(1, "Doe", "John", "johndoe@gmail.com", "mdp123", "1234567890", Utilisateur.Role.LOCATAIRE, 4.5, 1985,Utilisateur.Sexe.AUTRE, LocalDate.of(2023,11,4))
     val propriété1 = Propriété(
         id = 1,
@@ -42,7 +42,7 @@ class RéservationControleur {
         )
 
     )
-
+*/
     @GetMapping("/{id}")
     fun afficherRéservationParID(@PathVariable id: Int) {
         // vide
