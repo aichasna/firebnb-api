@@ -1,5 +1,5 @@
 package crosemont.firebnb.DAO
-import crosemont.firebnb.Modeles.Propriété
+import crosemont.firebnb.Propriété
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Modeles.Réservation
 
@@ -173,7 +173,6 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                     id = resultat.getInt("id"),
                     titre = resultat.getString("titre"),
                     description = resultat.getString("description"),
-                    type = "Maison",
                     adresse = resultat.getString("adresse"),
                     nbChambres = resultat.getInt("nbChambres"),
                     nbSallesDeBain = resultat.getInt("nbSallesDeBain"),
@@ -263,7 +262,6 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                     id = resultat.getInt("id"),
                     titre = resultat.getString("titre"),
                     description = resultat.getString("description"),
-                    type = "Maison",
                     adresse = resultat.getString("adresse"),
                     nbChambres = resultat.getInt("nbChambres"),
                     nbSallesDeBain = resultat.getInt("nbSallesDeBain"),
