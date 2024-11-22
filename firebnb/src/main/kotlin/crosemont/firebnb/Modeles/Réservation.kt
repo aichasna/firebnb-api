@@ -1,17 +1,19 @@
 package crosemont.firebnb.Modeles
 
-import crosemont.firebnb.Propriété
+
+import crosemont.firebnb.Modeles.Utilisateur
+import crosemont.firebnb.Modeles.Propriété
 import java.time.LocalDate
 
 data class Réservation (val id: Int,
-                        val locataire_id: Utilisateur,
-                        val propriété_id: Propriété,
-                        val dateArrivée: LocalDate,
-                        val dateDépart: LocalDate,
-                        val dateRéservation: LocalDate,
+                       val utilisateurId: Utilisateur,
+                       val proprieteId: Propriété,
+                        val dateArrive: LocalDate,
+                        val dateSortie: LocalDate,
+                        val dateReservation: LocalDate,
                         val prix: Double,
                         val status: Status
     ){
-    enum class Status { EN_ATTENTE, ACCEPTE, REFUSE, COMPLETE, ANNULE }
+    enum class Status { EN_ATTENTE, ACCEPTÉ, REFUSÉ, COMPLETÉ, ANNULÉ }
 
 }
