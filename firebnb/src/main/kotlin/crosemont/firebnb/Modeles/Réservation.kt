@@ -2,7 +2,7 @@ package crosemont.firebnb.Modeles
 
 
 import crosemont.firebnb.Modeles.Utilisateur
-import crosemont.firebnb.Modeles.Propriété
+import crosemont.firebnb.Propriété
 import java.time.LocalDate
 
 data class Réservation (val id: Int,

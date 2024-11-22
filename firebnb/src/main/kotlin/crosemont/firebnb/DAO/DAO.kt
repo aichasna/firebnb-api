@@ -1,11 +1,9 @@
 package crosemont.firebnb.DAO
 
 interface DAO<T> {
-    fun chercherTous() : List<T>
-    fun chercherParID(id: Int): T?
-    fun creerUneReservation(element: T): T?
-    fun modifierUneReservation(id: Int, element: T): T?
-    fun effacerUneReservation(id: Int)
-
-
+    fun chercherTous(): List<T>
+    fun chercherParId(id: Int): T?
+    fun ajouter(element: T): T?
+    fun modifier(id: Int, element: T): T?
+    fun effacer(id: Int)
 }

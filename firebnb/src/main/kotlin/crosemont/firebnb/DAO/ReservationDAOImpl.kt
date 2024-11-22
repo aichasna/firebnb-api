@@ -2,7 +2,7 @@ package crosemont.firebnb.DAO
 
 import crosemont.firebnb.Modeles.Réservation
 import crosemont.firebnb.Modeles.Utilisateur
-import crosemont.firebnb.Modeles.Propriété
+import crosemont.firebnb.Propriété
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.stereotype.Repository
 import org.springframework.jdbc.core.query
@@ -84,7 +84,7 @@ class ReservationDAOImpl(private val bd: JdbcTemplate) : ReservationDAO {
     
         }
 
-    override fun chercherParID(id: Int): Réservation? {
+     fun chercherParID(id: Int): Réservation? {
         return bd.query( """
             SELECT
                 id, utilisateurId, proprieteId,
@@ -165,6 +165,16 @@ class ReservationDAOImpl(private val bd: JdbcTemplate) : ReservationDAO {
         fun chercherParStatus(status: Réservation.Status): `Réservation`?{ return null}
 
     override fun chercherParId(id: Int): Réservation? { return null}
+
+   
+
+    
+
+    override fun ajouter(element: Réservation): Réservation? { return null}
+
+    override fun modifier(id: Int, element: Réservation): Réservation? { return null}
+
+    override fun effacer(id: Int) { }
 
 
 /* 

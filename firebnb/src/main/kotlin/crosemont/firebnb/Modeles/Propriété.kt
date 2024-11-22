@@ -1,4 +1,4 @@
-package crosemont.firebnb.Modeles
+package crosemont.firebnb
 
 import crosemont.firebnb.Modeles.Utilisateur
 import java.sql.Blob
@@ -21,20 +21,9 @@ data class Propriété(val id: Int,
                      val propriétaire: Utilisateur,
 )
 
-
-
 data class DateDisponible(
     @JsonFormat(pattern = "yyyy-MM-dd")
     val dateDebut: LocalDate,
     @JsonFormat(pattern = "yyyy-MM-dd")
     val dateFin: LocalDate
 )
-
-
-
-
-
-
-
-
-
