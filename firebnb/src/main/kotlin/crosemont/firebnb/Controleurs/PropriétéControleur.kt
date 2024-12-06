@@ -48,25 +48,6 @@ class PropriétéControleur(private val service: PropriétéService) {
         } ?: ResponseEntity.status(HttpStatus.NOT_FOUND).body(null)
     }
 
-    /*
-    @Operation(
-        summary = "Obtenir des propriétés par type.",
-        description = "Retourne les propriétés disponibles filtrées par type.",
-        operationId = "obtenirProprietesParType",
-        responses = [
-            ApiResponse(responseCode = "200", description = "Une liste de propriétés a été retournée."),
-        ])
-    @GetMapping(value = ["/"], params = ["type"], produces = ["application/json"])
-    fun ObtenirPropriétéParType(@RequestParam type: String): ResponseEntity<List<Propriété>> {
-        val proprietes = service.chercherPropriétésParType(type)
-        return if (proprietes.isNotEmpty()) {
-            ResponseEntity.ok(proprietes)
-        } else {
-            ResponseEntity.status(HttpStatus.NOT_FOUND).body(emptyList())
-        }
-    }
-    */
-
     @Operation(
         summary = "Obtenir des propriétés par prix par nuit.",
         description = "Retourne des propriétés filtrées par prix par nuit.",
@@ -166,7 +147,7 @@ class PropriétéControleur(private val service: PropriétéService) {
             ApiResponse(responseCode = "204", description = "La propriété a été supprimée."),
             ApiResponse(responseCode = "404", description = "La propriété n'existe pas.")
         ])
-    @DeleteMapping(value = ["/{id}"])
+    @DeleteMapping(value = ["/propriétés/{id}"], produces = ["application/json"])
     fun supprimerPropriété(@PathVariable id: Int): ResponseEntity<Void> {
         return try {
             service.effacerPropriété(id)

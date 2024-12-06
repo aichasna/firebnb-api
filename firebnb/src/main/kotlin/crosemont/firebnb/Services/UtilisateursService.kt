@@ -19,15 +19,34 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     fun chercherTous(): List<Utilisateur> = dao.chercherTous()
     fun chercherParId(id: Int): Utilisateur? = dao.chercherParId(id)
     fun chercherTousParRole(role: String): List<Utilisateur> = dao.chercherParRole(role)
-    fun chercherReservationsParUtilisateur(id_utilisateur: Int): List<Réservation> = dao.chercherReservationsParUtilisateur(id_utilisateur)
-    fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation? = dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)
+    fun chercherReservationsParUtilisateur(id_utilisateur: Int): List<Réservation> {
+      val utilisateur = dao.chercherParId(id_utilisateur)
+      if (utilisateur == null ) {
+        throw RessourceInexistanteException("L'utilisateur $id_utilisateur n'existe pas.")
+          }
+        return dao.chercherReservationsParUtilisateur(id_utilisateur)
+    }
+
+
+    fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation?{
+      val utilisateur = dao.chercherParId(id_utilisateur)
+      if (utilisateur == null ) {
+        throw RessourceInexistanteException("L'utilisateur $id_utilisateur n'existe pas.")
+        }
+      val reservation : Réservation?
+        reservation = dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)
+        if(reservation!=null){
+          return reservation
+      } else throw RessourceInexistanteException("La réservation $id_reservation n'existe pas.")
+    }
 
     fun ajouter(utilisateur: Utilisateur): Utilisateur? {
-      val utilisateur = dao.chercherParId(utilisateur.id)
-      if (utilisateur != null ) {
-        throw ConflitAvecUneRessourceExistanteException("L'utilisateur ${utilisateur.id}existe déjà")
-}
-        return utilisateur?.let { dao.ajouter(it) }
+      val utilisateurExistant = dao.chercherParEmail(utilisateur.email)
+      if (utilisateurExistant != null ) {
+        throw ConflitAvecUneRessourceExistanteException("L'email ${utilisateurExistant.email} existe déjà")
+      }
+      dao.ajouter(utilisateur)
+      return dao.chercherParEmail(utilisateur.email) 
     }
 
     fun modifier(id_utilisateur: Int, utilisateur: Utilisateur): Utilisateur? {
@@ -41,9 +60,8 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     fun effacer(id_utilisateur: Int) {
 		val utilisateur_original = dao.chercherParId(id_utilisateur)
 		if (utilisateur_original == null ) {
-            throw RessourceInexistanteException("L'utilisateur $id_utilisateur n'existe pas.")
+          throw RessourceInexistanteException("L'utilisateur avec l'id $id_utilisateur n'existe pas.")
 		}
     dao.effacer(id_utilisateur)
-
     }
 }
