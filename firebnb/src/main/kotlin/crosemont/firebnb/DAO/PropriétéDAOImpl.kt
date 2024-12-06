@@ -2,6 +2,7 @@ package crosemont.firebnb.DAO
 
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Propriété
+import crosemont.firebnb.DateDisponible
 import org.springframework.context.annotation.Primary
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.jdbc.core.RowMapper
@@ -9,10 +10,15 @@ import org.springframework.stereotype.Repository
 import java.sql.ResultSet
 import java.time.LocalDate
 import java.sql.PreparedStatement
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource
+import java.util.Base64
 
 @Repository
 @Primary
 class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
+    
+    private val namedDb = NamedParameterJdbcTemplate(db)
 
     private val propriétéMapper = RowMapper<Propriété> { resultat: ResultSet, _ ->
         Propriété(
@@ -45,58 +51,89 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
     }
     
     override fun chercherTous(): List<Propriété> {
-        return db.query(
-            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id",
+        val propriétés = db.query(
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id",
             propriétéMapper
         )
+
+        assignerDonnéesLiéesAuxPropriétés(propriétés)
+
+        return propriétés
     }
+    
 
     override fun chercherParId(id: Int): Propriété? {
-        return db.query(
-            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE Propriete.id = ?",
+        val propriété = db.query(
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id WHERE Propriete.id = ?",
             propriétéMapper,
             id
-        ).firstOrNull()    }
+        ).firstOrNull()
+
+        if (propriété != null) {
+            assignerDonnéesLiéesAuxPropriétés(listOf(propriété))
+        }
+
+        return propriété    
+    }
 
     override fun chercherParType(type: String): List<Propriété> {
-        return db.query(
+        val propriétés = db.query(
             "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id WHERE type = ?",
             propriétéMapper,
             type
         )
+    
+        assignerDonnéesLiéesAuxPropriétés(propriétés)
+    
+        return propriétés
     }
+    
 
     override fun chercherDisponibilitésParPropriété(dateDebutRecherche: LocalDate, dateFinRecherche: LocalDate): List<Propriété> {
-        return db.query(
-        """
-        SELECT * 
-        FROM Propriete
-        JOIN datesDisponibles ON Propriete.id = datesDisponibles.proprieteId
-        JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id
-        WHERE dateDebut <= ? AND (dateFin IS NULL OR dateFin >= ?)
-        """.trimIndent(),
-        propriétéMapper,
-        dateFinRecherche,  
-        dateDebutRecherche 
-    )
-
+        val propriétés = db.query(
+            """
+            SELECT DISTINCT Propriete.*, Utilisateur.*
+            FROM Propriete
+            JOIN datesDisponibles ON Propriete.id = datesDisponibles.proprieteId
+            JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id
+            WHERE dateDebut <= ? AND (dateFin IS NULL OR dateFin >= ?)
+            """.trimIndent(),
+            propriétéMapper,
+            dateFinRecherche,
+            dateDebutRecherche
+        )
+    
+        assignerDonnéesLiéesAuxPropriétés(propriétés)
+    
+        return propriétés
     }
+    
 
     override fun chercherParAdresse(adresseRecherche: String): List<Propriété> {
-        return db.query(
-            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE adresse LIKE ?",
-            arrayOf("%$adresseRecherche%"),
-            propriétéMapper
+        val propriétés = db.query(
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id WHERE adresse LIKE ?",
+            propriétéMapper,
+            "%$adresseRecherche%"
         )
+    
+        assignerDonnéesLiéesAuxPropriétés(propriétés)
+    
+        return propriétés
     }
+    
 
     override fun chercherParPrix(prixParNuit: Double): List<Propriété> {
-        return db.query(
-            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE prixParNuit <= ?",
+        val propriétés = db.query(
+            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id WHERE prixParNuit <= ?",
             propriétéMapper,
             prixParNuit
         )
+    
+        assignerDonnéesLiéesAuxPropriétés(propriétés)
+    
+        return propriétés
     }
+    
 
     override fun chercherParEquipements(equipements: String): List<Propriété> {
         return db.query(
@@ -227,5 +264,57 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
         db.update("DELETE FROM datesDisponibles WHERE proprieteId = ?", id)
         db.update("DELETE FROM Propriete WHERE id = ?", id)
     }
+
+    /**
+     * Assigne les données liées (équipements, photos, dates disponibles) aux propriétés fournies.
+     *
+     * Cette fonction récupère les équipements, les photos et les dates disponibles associés à chaque propriété
+     * dans la liste fournie, puis les assigne aux propriétés correspondantes. Elle utilise des requêtes batch
+     * pour améliorer l'efficacité en récupérant toutes les données liées en une seule fois au lieu de faire
+     * une requête par propriété.
+     *
+     * @param propriétés La liste des propriétés auxquelles assigner les données liées.
+     */
+    private fun assignerDonnéesLiéesAuxPropriétés(propriétés: List<Propriété>) {
+        val ids = propriétés.map { it.id }
+        if (ids.isEmpty()) {
+            return
+        }
+    
+        val params = MapSqlParameterSource("ids", ids)
+    
+        val equipementsMap = namedDb.query(
+            "SELECT proprieteId, nom FROM equipements WHERE proprieteId IN (:ids)",
+            params,
+            RowMapper { rs, _ -> Pair(rs.getInt("proprieteId"), rs.getString("nom")) }
+        ).groupBy({ pair -> pair.first }, { pair -> pair.second })
+    
+        val photosMap = namedDb.query(
+            "SELECT proprieteId, photo FROM photos WHERE proprieteId IN (:ids)",
+            params,
+            RowMapper { rs, _ -> Pair(rs.getInt("proprieteId"), rs.getBytes("photo")) }
+        ).groupBy({ pair -> pair.first }, { pair -> pair.second })
+    
+        val datesDisponiblesMap = namedDb.query(
+            "SELECT proprieteId, dateDebut, dateFin FROM datesDisponibles WHERE proprieteId IN (:ids)",
+            params,
+            RowMapper { rs, _ ->
+                Pair(
+                    rs.getInt("proprieteId"),
+                    DateDisponible(
+                        dateDebut = rs.getDate("dateDebut").toLocalDate(),
+                        dateFin = rs.getDate("dateFin").toLocalDate()
+                    )
+                )
+            }
+        ).groupBy({ pair -> pair.first }, { pair -> pair.second })
+    
+        propriétés.forEach { propriété ->
+            propriété.equipements = equipementsMap[propriété.id] ?: emptyList()
+            propriété.photos = photosMap[propriété.id]?.map { Base64.getEncoder().encodeToString(it) } ?: emptyList()
+            propriété.datesDisponibles = datesDisponiblesMap[propriété.id] ?: emptyList()
+        }
+    }
+    
 
 }

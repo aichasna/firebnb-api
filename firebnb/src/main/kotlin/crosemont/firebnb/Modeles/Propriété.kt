@@ -13,10 +13,10 @@ data class Propriété(val id: Int,
                      val nbSallesDeBain: Int,
                      val capacitéMax: Int,
                      val prixParNuit: Double,
-                     val photos: List<String>?,
-                     val equipements: List<String> = emptyList(),
+                     var photos: List<String>?,
+                     var equipements: List<String> = emptyList(),
                      @JsonFormat(pattern = "yyyy-MM-dd")
-                     val datesDisponibles: List<DateDisponible>? = emptyList(),
+                     var datesDisponibles: List<DateDisponible>? = emptyList(),
                      val animauxAcceptes: Boolean,
                      val propriétaire: Utilisateur,
 )

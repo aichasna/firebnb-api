@@ -14,9 +14,6 @@ class PropriétéService (val propriétéDao: PropriétéDAO ){
     fun chercherToutesLesPropriétés(): List<Propriété> = propriétéDao.chercherTous()
 
     fun chercherPropriétéParId(id: Int): Propriété? {
-        if (id <= 0) {
-            throw ValidationException("L'ID de la propriété doit être supérieur à zéro.")
-        }
         return propriétéDao.chercherParId(id)
             ?: throw RessourceInexistanteException("La propriété avec l'ID $id n'existe pas.")
     }
@@ -62,21 +59,19 @@ class PropriétéService (val propriétéDao: PropriétéDAO ){
     }
 
     fun ajouterPropriété(nouvellePropriété: Propriété): Propriété? {
-        return propriétéDao.ajouter(nouvellePropriété)    
+        return propriétéDao.ajouter(nouvellePropriété)
+        ?: throw ValidationException("Échec de la création de la propriété.")    
     }
 
     fun modifierPropriété(id: Int, propriétéModifiée: Propriété): Propriété? {
-        val propriétéMAJ = propriétéDao.modifier(id, propriétéModifiée)
-        return propriétéMAJ?.let { propriétéDao.chercherParId(id) }
+        return propriétéDao.modifier(id, propriétéModifiée)
+            ?.let { propriétéDao.chercherParId(id) }
+            ?: throw RessourceInexistanteException("Échec de la mise à jour de la propriété avec l'ID $id.")
     }
 
     fun effacerPropriété(id: Int) {
-        if (id <= 0) {
-            throw ValidationException("L'ID de la propriété doit être supérieur à zéro.")
-        }
         val propriétéExistante = propriétéDao.chercherParId(id)
             ?: throw RessourceInexistanteException("La propriété avec l'ID $id n'existe pas.")
-
         propriétéDao.effacer(id)
     }
 }

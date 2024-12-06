@@ -24,12 +24,7 @@ class PropriétéControleur(private val service: PropriétéService) {
         ])
     @GetMapping(value = ["/propriétés"], produces = ["application/json"])
     fun ObtenirPropriétés(): ResponseEntity<List<Propriété>>{
-        val proprietes = service.chercherToutesLesPropriétés()
-        return if (proprietes.isNotEmpty()) {
-            ResponseEntity.ok(proprietes)
-        } else {
-            ResponseEntity.status(HttpStatus.NOT_FOUND).body(emptyList())
-        }
+        return ResponseEntity.ok(service.chercherToutesLesPropriétés())
     }
 
     @Operation(
@@ -42,10 +37,7 @@ class PropriétéControleur(private val service: PropriétéService) {
         ])
     @GetMapping(value = ["/propriétés/{id}"], produces = ["application/json"])
     fun ObtenirPropriétéParId(@PathVariable id: Int): ResponseEntity<Propriété> {
-        val propriete = service.chercherPropriétéParId(id)
-        return propriete?.let {
-            ResponseEntity.ok(it)
-        } ?: ResponseEntity.status(HttpStatus.NOT_FOUND).body(null)
+        return ResponseEntity.ok(service.chercherPropriétéParId(id))
     }
 
     @Operation(
@@ -58,11 +50,7 @@ class PropriétéControleur(private val service: PropriétéService) {
     @GetMapping(value = ["/propriétés"], params = ["prixParNuit"], produces = ["application/json"])
     fun ObtenirPropriétéParPrix(@RequestParam prixParNuit: Double): ResponseEntity<List<Propriété>> {
         val proprietes = service.chercherPropriétéParPrix(prixParNuit)
-        return if (proprietes.isNotEmpty()) {
-            ResponseEntity.ok(proprietes)
-        } else {
-            ResponseEntity.status(HttpStatus.NOT_FOUND).body(emptyList())
-        }
+        return ResponseEntity.ok(proprietes)
     }
 
     @Operation(
@@ -78,11 +66,7 @@ class PropriétéControleur(private val service: PropriétéService) {
     @GetMapping(value = ["/propriétés"], params = ["equipements"], produces = ["application/json"])
     fun obtenirPropriétésParEquipements(@RequestParam equipements: String): ResponseEntity<List<Propriété>> {
         val proprietes = service.chercherPropriétéParÉquipements(equipements)
-        return if (proprietes.isNotEmpty()) {
-            ResponseEntity.ok(proprietes)
-        } else {
-            ResponseEntity.status(HttpStatus.NOT_FOUND).body(emptyList())
-        }
+        return ResponseEntity.ok(proprietes)
     }
 
     @Operation(
@@ -98,11 +82,7 @@ class PropriétéControleur(private val service: PropriétéService) {
     @GetMapping( value = ["/propriétés"], params = ["dateDebut", "dateFin"], produces = ["application/json"])
     fun obtenirPropriétésParDisponibilités(@RequestParam dateDebut: LocalDate, @RequestParam dateFin: LocalDate): ResponseEntity<List<Propriété>> {
         val propriétés = service.chercherDisponibilitésParPropriété(dateDebut, dateFin)
-        return if (propriétés.isNotEmpty()) {
-            ResponseEntity.ok(propriétés)
-        } else {
-            ResponseEntity.status(HttpStatus.NOT_FOUND).body(emptyList())
-        }
+        return ResponseEntity.ok(propriétés)
     }
 
 
@@ -131,12 +111,7 @@ class PropriétéControleur(private val service: PropriétéService) {
         ])
     @PutMapping(value = ["/propriétés/{id}"], consumes = ["application/json"], produces = ["application/json"])
     fun MajPropriété(@PathVariable id: Int, @RequestBody propriete: Propriété): ResponseEntity<Propriété> {
-        val proprieteMaj = service.modifierPropriété(id, propriete)
-        return if (proprieteMaj != null) {
-            ResponseEntity.ok(proprieteMaj)
-        } else {
-            ResponseEntity.status(HttpStatus.NOT_FOUND).build()
-        }
+        return ResponseEntity.ok(service.modifierPropriété(id, propriete))
     }
 
     @Operation(
@@ -149,12 +124,8 @@ class PropriétéControleur(private val service: PropriétéService) {
         ])
     @DeleteMapping(value = ["/propriétés/{id}"], produces = ["application/json"])
     fun supprimerPropriété(@PathVariable id: Int): ResponseEntity<Void> {
-        return try {
-            service.effacerPropriété(id)
-            ResponseEntity.noContent().build()
-        } catch (e: RessourceInexistanteException) {
-            ResponseEntity.status(HttpStatus.NOT_FOUND).build()
-        }
+        service.effacerPropriété(id)
+        return ResponseEntity.noContent().build()
     }
 
 }
