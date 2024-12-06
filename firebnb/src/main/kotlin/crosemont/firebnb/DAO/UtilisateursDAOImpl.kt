@@ -1,5 +1,5 @@
 package crosemont.firebnb.DAO
-import crosemont.firebnb.Modeles.Propriété
+import crosemont.firebnb.Propriété
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Modeles.Réservation
 
@@ -173,7 +173,6 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                     id = resultat.getInt("id"),
                     titre = resultat.getString("titre"),
                     description = resultat.getString("description"),
-                    type = "Maison",
                     adresse = resultat.getString("adresse"),
                     nbChambres = resultat.getInt("nbChambres"),
                     nbSallesDeBain = resultat.getInt("nbSallesDeBain"),
@@ -193,9 +192,9 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                         id = resultat.getInt("reservationId"),
                         locataire,
                         propriete,
-                        dateArrivée = resultat.getObject("dateArrive", LocalDate::class.java),
-                        dateDépart = resultat.getObject("dateSortie", LocalDate::class.java),
-                        dateRéservation = resultat.getObject("dateReservation", LocalDate::class.java),
+                        dateArrive = resultat.getObject("dateArrive", LocalDate::class.java),
+                        dateSortie = resultat.getObject("dateSortie", LocalDate::class.java),
+                        dateReservation = resultat.getObject("dateReservation", LocalDate::class.java),
                         prix = resultat.getDouble("prix"),
                         status = Réservation.Status.valueOf(resultat.getString("status").uppercase())
                     )
@@ -263,7 +262,6 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                     id = resultat.getInt("id"),
                     titre = resultat.getString("titre"),
                     description = resultat.getString("description"),
-                    type = "Maison",
                     adresse = resultat.getString("adresse"),
                     nbChambres = resultat.getInt("nbChambres"),
                     nbSallesDeBain = resultat.getInt("nbSallesDeBain"),
@@ -283,9 +281,9 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                             id = resultat.getInt("reservationId"),
                             locataire,
                             propriete,
-                            dateArrivée = resultat.getObject("dateArrive", LocalDate::class.java),
-                            dateDépart = resultat.getObject("dateSortie", LocalDate::class.java),
-                            dateRéservation = resultat.getObject("dateReservation", LocalDate::class.java),
+                            dateArrive = resultat.getObject("dateArrive", LocalDate::class.java),
+                            dateSortie = resultat.getObject("dateSortie", LocalDate::class.java),
+                            dateReservation = resultat.getObject("dateReservation", LocalDate::class.java),
                             prix = resultat.getDouble("prix"),
                             status = Réservation.Status.valueOf(resultat.getString("status").uppercase())
                         )

@@ -18,3 +18,6 @@ data class Utilisateur(val id:Int,
     enum class Role{ LOCATAIRE, PROPRIÉTAIRE }
     enum class Sexe{ HOMME, FEMME, AUTRE}
 }
+
+
+
