@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.responses.ApiResponse
 import java.time.LocalDate
 import io.swagger.v3.oas.annotations.tags.Tag
+import org.springframework.security.access.prepost.PreAuthorize
 
 @RestController
 @RequestMapping("\${api.base-path:}")
@@ -23,6 +24,7 @@ class PropriétéControleur(private val service: PropriétéService) {
             ApiResponse(responseCode = "200", description = "Une liste de propriétés a été retournée."),
         ])
     @GetMapping(value = ["/propriétés"], produces = ["application/json"])
+    @PreAuthorize("hasAuthority('read:proprietes')")
     fun ObtenirPropriétés(): ResponseEntity<List<Propriété>>{
         return ResponseEntity.ok(service.chercherToutesLesPropriétés())
     }
@@ -36,6 +38,7 @@ class PropriétéControleur(private val service: PropriétéService) {
             ApiResponse(responseCode = "404", description = "La propriété recherchée n'existe pas.")
         ])
     @GetMapping(value = ["/propriétés/{id}"], produces = ["application/json"])
+    @PreAuthorize("hasAuthority('read:propriete')")
     fun ObtenirPropriétéParId(@PathVariable id: Int): ResponseEntity<Propriété> {
         return ResponseEntity.ok(service.chercherPropriétéParId(id))
     }
@@ -95,6 +98,7 @@ class PropriétéControleur(private val service: PropriétéService) {
             ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
         ])
     @PostMapping(value= ["/propriétés"], consumes = ["application/json"], produces = ["application/json"])
+    @PreAuthorize("hasAuthority('create:propriete')")
     fun CréerPropriété(@RequestBody propriete: Propriété): ResponseEntity<Propriété> {
         val nouvellePropriete = service.ajouterPropriété(propriete)
         return ResponseEntity.status(HttpStatus.CREATED).body(nouvellePropriete)
@@ -110,6 +114,7 @@ class PropriétéControleur(private val service: PropriétéService) {
             ApiResponse(responseCode = "400", description = "La requête est mal formulée.")
         ])
     @PutMapping(value = ["/propriétés/{id}"], consumes = ["application/json"], produces = ["application/json"])
+    @PreAuthorize("hasAuthority('update:propriete')")
     fun MajPropriété(@PathVariable id: Int, @RequestBody propriete: Propriété): ResponseEntity<Propriété> {
         return ResponseEntity.ok(service.modifierPropriété(id, propriete))
     }
@@ -123,6 +128,7 @@ class PropriétéControleur(private val service: PropriétéService) {
             ApiResponse(responseCode = "404", description = "La propriété n'existe pas.")
         ])
     @DeleteMapping(value = ["/propriétés/{id}"], produces = ["application/json"])
+    @PreAuthorize("hasAuthority('delete:propriete')")
     fun supprimerPropriété(@PathVariable id: Int): ResponseEntity<Void> {
         service.effacerPropriété(id)
         return ResponseEntity.noContent().build()
