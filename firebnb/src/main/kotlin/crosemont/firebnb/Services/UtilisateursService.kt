@@ -1,5 +1,8 @@
 package crosemont.firebnb.Services
 
+import org.springframework.security.access.prepost.PreAuthorize
+import org.springframework.security.access.prepost.PostAuthorize
+
 import crosemont.firebnb.DAO.UtilisateursDAO
 import crosemont.firebnb.DAO.UtilisateursDAOImpl
 import crosemont.firebnb.Modeles.Utilisateur
@@ -16,7 +19,10 @@ class UtilisateurService( val dao: UtilisateursDAO) {
         return utilisateur.role == role
     }
 
+
+    @PreAuthorize("hasAuthority('chercher:joueurs')")
     fun chercherTous(): List<Utilisateur> = dao.chercherTous()
+
     fun chercherParId(id: Int): Utilisateur? = dao.chercherParId(id)
     fun chercherTousParRole(role: String): List<Utilisateur> = dao.chercherParRole(role)
     fun chercherReservationsParUtilisateur(id_utilisateur: Int): List<Réservation> {
