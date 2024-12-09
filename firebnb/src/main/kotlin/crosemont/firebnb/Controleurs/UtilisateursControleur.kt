@@ -12,8 +12,8 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder
 import java.time.LocalDate
-import crosemont.firebnb.Exceptions.ConflitAvecUneRessourceExistanteException
-import crosemont.firebnb.Exceptions.RessourceInexistanteException
+import crosemont.firebnb.Controleurs.Exceptions.ConflitAvecUneRessourceExistanteException
+import crosemont.firebnb.Controleurs.Exceptions.RessourceInexistanteException
 
 @RestController
 @RequestMapping("\${api.base-path:}")
@@ -69,7 +69,7 @@ class UtilisateursController(val service: UtilisateurService) {
     @GetMapping(
         value = ["utilisateurs/{id}"],
         produces = ["application/json"])
-    fun afficherUtilisateurParId(@PathVariable id: Int): Utilisateur = service.chercherParId(id) ?: throw RessourceInexistanteException("L'utilisateur $id n'existe pas.")
+    fun afficherUtilisateurParId(@PathVariable id: Int): ResponseEntity<Utilisateur> = ResponseEntity.ok(service.chercherParId(id))
     
     @Operation(
         summary = "Obtenir la liste des utilisateurs par role.",

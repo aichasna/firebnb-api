@@ -8,22 +8,21 @@ import crosemont.firebnb.DAO.UtilisateursDAOImpl
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Modeles.Réservation
 import org.springframework.stereotype.Service
-import crosemont.firebnb.Exceptions.RessourceInexistanteException
-import crosemont.firebnb.Exceptions.ConflitAvecUneRessourceExistanteException
+import crosemont.firebnb.Controleurs.Exceptions.RessourceInexistanteException
+import crosemont.firebnb.Controleurs.Exceptions.ConflitAvecUneRessourceExistanteException
 
 
 @Service
 class UtilisateurService( val dao: UtilisateursDAO) {
 
-	fun validerDroit(utilisateur: Utilisateur, role: Utilisateur.Role): Boolean{
-        return utilisateur.role == role
-    }
-
-
     @PreAuthorize("hasAuthority('chercher:joueurs')")
     fun chercherTous(): List<Utilisateur> = dao.chercherTous()
 
-    fun chercherParId(id: Int): Utilisateur? = dao.chercherParId(id)
+    fun chercherParId(id: Int): Utilisateur {
+      val utilisateur = dao.chercherParId(id)
+      if ( utilisateur == null ) throw RessourceInexistanteException("L'utilisateur $id n'est pas inscrit au service.")
+        return utilisateur
+    }
     fun chercherTousParRole(role: String): List<Utilisateur> = dao.chercherParRole(role)
     fun chercherReservationsParUtilisateur(id_utilisateur: Int): List<Réservation> {
       val utilisateur = dao.chercherParId(id_utilisateur)
