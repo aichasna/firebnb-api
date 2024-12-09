@@ -1,8 +1,8 @@
 package crosemont.firebnb.Services
 
 import crosemont.firebnb.DAO.PropriétéDAO
-import crosemont.firebnb.Exceptions.ConflitAvecUneRessourceExistanteException
-import crosemont.firebnb.Exceptions.RessourceInexistanteException
+import crosemont.firebnb.Controleurs.Exceptions.ConflitAvecUneRessourceExistanteException
+import crosemont.firebnb.Controleurs.Exceptions.RessourceInexistanteException
 import crosemont.firebnb.Exceptions.ValidationException
 import crosemont.firebnb.Propriété
 import org.springframework.stereotype.Service

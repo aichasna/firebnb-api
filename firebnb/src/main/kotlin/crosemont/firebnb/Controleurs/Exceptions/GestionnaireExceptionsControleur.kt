@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus
 import java.time.LocalDateTime
 import crosemont.firebnb.Controleurs.Exceptions.RessourceInexistanteException
 import crosemont.firebnb.Controleurs.Exceptions.RequeteMalFormuleException
+import crosemont.firebnb.Controleurs.Exceptions.ConflitAvecUneRessourceExistanteException
 import MessageErreur
 
 @RestControllerAdvice
@@ -24,8 +25,9 @@ class GestionnaireExceptionsControleur() {
             MessageErreur(HttpStatus.BAD_REQUEST.value(), LocalDateTime.now(), exception.message, requête.getDescription(false))
 
     @ExceptionHandler(ConflitAvecUneRessourceExistanteException::class)
-     @ResponseStatus(code = HttpStatus.CONFLICT)
-    fun gérerRessourceExistanteException(exception: ConflitAvecUneRessourceExistanteException, requête: WebRequest): MessageErreur =
-            MessageErreur(HttpStatus.CONFLICT.value(), LocalDateTime.now(), exception.message, requête.getDescription(false))
+    @ResponseStatus(code = HttpStatus.CONFLICT)
+    fun gérerConflitAvecUneRessourceExistanteException(exception: ConflitAvecUneRessourceExistanteException, requête: WebRequest): MessageErreur =
+                MessageErreur(HttpStatus.CONFLICT.value(), LocalDateTime.now(), exception.message, requête.getDescription(false))
+
 
 }
