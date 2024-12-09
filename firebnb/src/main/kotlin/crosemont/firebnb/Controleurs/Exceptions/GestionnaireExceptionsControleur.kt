@@ -22,4 +22,10 @@ class GestionnaireExceptionsControleur() {
     @ResponseStatus(code = HttpStatus.BAD_REQUEST)
     fun gérerRequêteMalFormuléeException(exception: RequeteMalFormuleException, requête: WebRequest): MessageErreur =
             MessageErreur(HttpStatus.BAD_REQUEST.value(), LocalDateTime.now(), exception.message, requête.getDescription(false))
+
+    @ExceptionHandler(ConflitAvecUneRessourceExistanteException::class)
+     @ResponseStatus(code = HttpStatus.CONFLICT)
+    fun gérerRessourceExistanteException(exception: ConflitAvecUneRessourceExistanteException, requête: WebRequest): MessageErreur =
+            MessageErreur(HttpStatus.CONFLICT.value(), LocalDateTime.now(), exception.message, requête.getDescription(false))
+
 }
