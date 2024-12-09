@@ -230,28 +230,62 @@ class ReservationDAOImpl(private val bd: JdbcTemplate) : ReservationDAO {
         bd.update(sql, id)
     }
 
-/* 
-    fun chercherParStatus(status: Réservation.Status): List<Réservation> {
+    override fun chercherParStatus(status: String): List<Réservation>? {
         val sql = """
             SELECT 
-                id, utilisateurId, proprieteId, 
-                dateArrive, dateSortie, dateReservation, 
-                prix, status 
-            FROM Reservation 
-            WHERE status = ?
-        """.trimIndent()
-    
-        return bd.query(sql, reservationRowMapper, status.name)
+                r.id AS reservationId,
+                r.dateArrive AS dateArrive,
+                r.dateSortie AS dateSortie,
+                r.dateReservation AS dateReservation,
+                r.prix AS prix,
+                r.status AS status,
+                u.id AS utilisateurId,
+                u.nom AS nomUtilisateur,
+                u.prenom AS prenomUtilisateur,
+                u.email AS emailUtilisateur,
+                u.motDePasse AS motDePasseUtilisateur,
+                u.telephone AS telephoneUtilisateur,
+                u.role AS roleUtilisateur,
+                u.scoreSatisfaction AS scoreSatisfactionUtilisateur,
+                u.anneeNaissance AS anneeNaissanceUtilisateur,
+                u.sexe AS sexeUtilisateur,
+                u.dateCreation AS dateCreationUtilisateur,
+                p.id AS proprieteId,
+                p.titre AS titrePropriete,
+                p.description AS descriptionPropriete,
+                p.adresse AS adressePropriete,
+                p.nbChambres AS nbChambresPropriete,
+                p.nbSallesDeBain AS nbSallesDeBainPropriete,
+                p.capaciteMax AS capaciteMaxPropriete,
+                p.prixParNuit AS prixParNuitPropriete,
+                p.animauxAcceptes AS animauxAcceptesPropriete,
+                pr.id AS proprietaireId,
+                pr.nom AS nomProprietaire,
+                pr.prenom AS prenomProprietaire,
+                pr.email AS emailProprietaire,
+                pr.motDePasse AS motDePasseProprietaire,
+                pr.telephone AS telephoneProprietaire,
+                pr.role AS roleProprietaire,
+                pr.scoreSatisfaction AS scoreSatisfactionProprietaire,
+                pr.anneeNaissance AS anneeNaissanceProprietaire,
+                pr.sexe AS sexeProprietaire,
+                pr.dateCreation AS dateCreationProprietaire
+            FROM 
+                Reservation r
+            JOIN 
+                Utilisateur u ON r.utilisateurId = u.id
+            JOIN 
+                Propriete p ON r.proprieteId = p.id
+            JOIN 
+                Utilisateur pr ON p.utilisateurId = pr.id
+            WHERE 
+                r.status = ?
+        """
+        return bd.query(sql, reservationRowMapper, status)
     }
-        */
 
-        fun chercherParStatus(status: Réservation.Status): `Réservation`?{ return null}
 
- override fun chercherParId(id: Int): Réservation? { return null}
-
-   
-
-    
+    override fun chercherParId(id: Int): Réservation? { return null}
 
     override fun ajouter(element: Réservation): Réservation? { return null}
 
@@ -260,27 +294,6 @@ class ReservationDAOImpl(private val bd: JdbcTemplate) : ReservationDAO {
     override fun effacer(id: Int) { }
 
 
-/* 
-
-    fun chercherParStatus(status: Réservation.Status): List<Réservation> {
-        return bd.query(
-            "SELECT id, utilisateurId, proprieteId, dateArrive, dateSortie, dateReservation, prix, status FROM Reservation WHERE status = ?",
-            status.name
-        ) { réponse, _ ->
-            Réservation(
-                réponse.getInt("id"),
-                réponse.getInt("utilisateurId"),
-                réponse.getInt("proprieteId"),
-                réponse.getObject("dateArrive", LocalDate::class.java),
-                réponse.getObject("dateSortie", LocalDate::class.java),
-                réponse.getObject("dateReservation", LocalDate::class.java),
-                réponse.getDouble("prix"),
-                Réservation.Status.valueOf(réponse.getString("status"))
-            )
-        }
-    }
-        */
-    
 
     
     }
