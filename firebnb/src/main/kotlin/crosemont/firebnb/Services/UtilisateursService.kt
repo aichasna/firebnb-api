@@ -10,12 +10,14 @@ import crosemont.firebnb.Modeles.Réservation
 import org.springframework.stereotype.Service
 import crosemont.firebnb.Controleurs.Exceptions.RessourceInexistanteException
 import crosemont.firebnb.Controleurs.Exceptions.ConflitAvecUneRessourceExistanteException
+import crosemont.firebnb.Controleurs.Exceptions.RequeteMalFormuleException
+
 
 
 @Service
 class UtilisateurService( val dao: UtilisateursDAO) {
 
-    @PreAuthorize("hasAuthority('chercher:joueurs')")
+    @PreAuthorize("hasAuthority('chercher:utilisateur')")
     fun chercherTous(): List<Utilisateur> = dao.chercherTous()
 
     fun chercherParId(id: Int): Utilisateur {
@@ -45,13 +47,13 @@ class UtilisateurService( val dao: UtilisateursDAO) {
       } else throw RessourceInexistanteException("La réservation $id_reservation n'existe pas.")
     }
 
-    fun ajouter(utilisateur: Utilisateur): Utilisateur? {
+    fun ajouter(utilisateur: Utilisateur): Utilisateur {
       val utilisateurExistant = dao.chercherParEmail(utilisateur.email)
       if (utilisateurExistant != null ) {
         throw ConflitAvecUneRessourceExistanteException("L'email ${utilisateurExistant.email} existe déjà")
       }
-      dao.ajouter(utilisateur)
-      return dao.chercherParEmail(utilisateur.email) 
+      var utilisateurCree = dao.ajouter(utilisateur) ?: throw RequeteMalFormuleException("Impossible de créer l'utilisateur")
+      return utilisateurCree
     }
 
     fun modifier(id_utilisateur: Int, utilisateur: Utilisateur): Utilisateur? {

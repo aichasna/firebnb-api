@@ -32,11 +32,11 @@ class UtilisateursController(val service: UtilisateurService) {
     @GetMapping(
         value = ["/utilisateurs"],
         produces = ["application/json"])
-    fun obtenirUtilisateurs() = service.chercherTous()
+    fun obtenirUtilisateurs()  =  ResponseEntity.ok(service.chercherTous())
 
     @Operation(
         summary = "Inscrire un utilisateur.",
-        description = "Inscrit un utilisateur au service.",
+        description = "Inscrit un utilisateur au se: ResponseEntity<List<`Utilisateur`>>rvice.",
         operationId = "creerUtilisateur",
         responses = [
             ApiResponse(responseCode = "201", description = "L'utilisateur a été ajouté."),
@@ -47,16 +47,8 @@ class UtilisateursController(val service: UtilisateurService) {
         value = ["/utilisateurs"],
         consumes = ["application/json"],
         produces = ["application/json"])
-    fun creerUtilisateur(@RequestBody utilisateur : Utilisateur): ResponseEntity<Any> {
-        return try {
-            val nouvelUtilisateur = service.ajouter(utilisateur)
-                ResponseEntity.status(HttpStatus.CREATED).body(`nouvelUtilisateur`)
-            } catch (e: ConflitAvecUneRessourceExistanteException) {
-                ResponseEntity.status(HttpStatus.CONFLICT).body(e.message)
-            } catch (e: IllegalArgumentException) {
-                ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Paramètre utilisateur mal formulé.")
-            }
-        }
+    fun creerUtilisateur(@RequestBody utilisateur : Utilisateur): ResponseEntity<Utilisateur> = ResponseEntity.ok(service.ajouter(utilisateur))
+        
 
     @Operation(
         summary = "Obtenir un utilisateur par son id.",
@@ -82,7 +74,7 @@ class UtilisateursController(val service: UtilisateurService) {
         value = ["/utilisateurs"],
         params = ["role"],
         produces = ["application/json"])
-    fun obtenirUtilisateursParRole(@RequestParam role: String) = service.chercherTousParRole(role)
+    fun obtenirUtilisateursParRole(@RequestParam role: String): ResponseEntity<List<`Utilisateur`>> = ResponseEntity.ok(service.chercherTousParRole(role))
 
     @Operation(
     summary = "Obtenir une liste de réservations par ID utilisateur.",
