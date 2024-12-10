@@ -89,13 +89,7 @@ class UtilisateursController(val service: UtilisateurService) {
     @GetMapping(
          value = ["/utilisateurs/{id}/reservations"],
          produces = ["application/json"])
-    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<Any>{
-        try {     
-            return ResponseEntity.ok(service.chercherReservationsParUtilisateur(id))
-        } catch (e: RessourceInexistanteException) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
-        }
-    }
+    fun afficherReservationsParUtilisateurId(@PathVariable id: Int):  ResponseEntity<List<`Réservation`>> = ResponseEntity.ok(service.chercherReservationsParUtilisateur(id))
 
     @Operation(
     summary = "Obtenir une réservation spécifique par ID pour un utilisateur.",
@@ -108,13 +102,8 @@ class UtilisateursController(val service: UtilisateurService) {
     ])
 
     @GetMapping("/utilisateurs/{id}/reservations/{reservationId}")
-    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Int): ResponseEntity<Any> {        
-        try {     
-            return ResponseEntity.ok(service.chercherUneReservationParUtilisateur(id, reservationId))
-        } catch (e: RessourceInexistanteException) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
-        }
-    }
+    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Int): ResponseEntity<Réservation> = ResponseEntity.ok(service.chercherUneReservationParUtilisateur(id,reservationId))
+
     @Operation(
         summary = "Modifier un compte utilisateur.",
         description = "Modifie les informations du compte utilisateur.",
@@ -130,15 +119,7 @@ class UtilisateursController(val service: UtilisateurService) {
         value = ["/utilisateurs/{id}"],
         consumes = ["application/json"],
         produces = ["application/json"])
-    fun modifierUtilisateur(@PathVariable id: Int,@RequestBody utilisateur: Utilisateur): ResponseEntity<Any> {
-        try {
-            service.modifier(id, utilisateur)
-            val nouvelUtilisateur = service.chercherParId(id)
-            return ResponseEntity.status(HttpStatus.CREATED).body(`nouvelUtilisateur`)
-        } catch (e: RessourceInexistanteException) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
-        }
-    }
+    fun modifierUtilisateur(@PathVariable id: Int,@RequestBody utilisateur: Utilisateur): ResponseEntity<Utilisateur> = ResponseEntity.ok(service.modifier(id,utilisateur))
 
     @Operation(
         summary = "supprimer un utilisateur.",
