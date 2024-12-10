@@ -89,13 +89,7 @@ class UtilisateursController(val service: UtilisateurService) {
     @GetMapping(
          value = ["/utilisateurs/{id}/reservations"],
          produces = ["application/json"])
-    fun afficherReservationsParUtilisateurId(@PathVariable id: Int): ResponseEntity<Any>{
-        try {     
-            return ResponseEntity.ok(service.chercherReservationsParUtilisateur(id))
-        } catch (e: RessourceInexistanteException) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
-        }
-    }
+    fun afficherReservationsParUtilisateurId(@PathVariable id: Int):  ResponseEntity<List<`Réservation`>> = ResponseEntity.ok(service.chercherReservationsParUtilisateur(id))
 
     @Operation(
     summary = "Obtenir une réservation spécifique par ID pour un utilisateur.",
@@ -108,13 +102,8 @@ class UtilisateursController(val service: UtilisateurService) {
     ])
 
     @GetMapping("/utilisateurs/{id}/reservations/{reservationId}")
-    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Int): ResponseEntity<Any> {        
-        try {     
-            return ResponseEntity.ok(service.chercherUneReservationParUtilisateur(id, reservationId))
-        } catch (e: RessourceInexistanteException) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
-        }
-    }
+    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Int): ResponseEntity<Réservation> = ResponseEntity.ok(service.chercherUneReservationParUtilisateur(id,reservationId))
+
     @Operation(
         summary = "Modifier un compte utilisateur.",
         description = "Modifie les informations du compte utilisateur.",
@@ -148,8 +137,8 @@ class UtilisateursController(val service: UtilisateurService) {
         value = ["/utilisateurs/{id}"]
     )
     fun supprimerUtilisateur(@PathVariable id: Int)= ResponseEntity.ok(service.effacer(id))
-}
 
+}
 
 
 
