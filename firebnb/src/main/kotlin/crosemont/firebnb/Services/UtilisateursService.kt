@@ -25,7 +25,9 @@ class UtilisateurService( val dao: UtilisateursDAO) {
       if ( utilisateur == null ) throw RessourceInexistanteException("L'utilisateur $id n'est pas inscrit au service.")
         return utilisateur
     }
+   //@PreAuthorize("hasAuthority('chercher:role')") //admin
     fun chercherTousParRole(role: String): List<Utilisateur> = dao.chercherParRole(role)
+   // @PreAuthorize("hasAuthority('chercher:reservations')") //admin, utilisateur en utilisant son jeton 
     fun chercherReservationsParUtilisateur(id_utilisateur: Int): List<Réservation> {
       val utilisateur = dao.chercherParId(id_utilisateur)
       if (utilisateur == null ) {
@@ -34,7 +36,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
         return dao.chercherReservationsParUtilisateur(id_utilisateur)
     }
 
-
+   // @PreAuthorize("hasAuthority('chercher:reservation')") //admin, utilisateur en utilisant son jeton 
     fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation?{
       val utilisateur = dao.chercherParId(id_utilisateur)
       if (utilisateur == null ) {
@@ -46,8 +48,8 @@ class UtilisateurService( val dao: UtilisateursDAO) {
           return reservation
       } else throw RessourceInexistanteException("La réservation $id_reservation n'existe pas.")
     }
-
-    fun ajouter(utilisateur: Utilisateur): Utilisateur {
+//àvoir avec la prof
+    fun ajouter(utilisateur: Utilisateur): Utilisateur? {
       val utilisateurExistant = dao.chercherParEmail(utilisateur.email)
       if (utilisateurExistant != null ) {
         throw ConflitAvecUneRessourceExistanteException("L'email ${utilisateurExistant.email} existe déjà")
@@ -55,7 +57,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
       var utilisateurCree = dao.ajouter(utilisateur) ?: throw RequeteMalFormuleException("Impossible de créer l'utilisateur")
       return utilisateurCree
     }
-
+    //@PreAuthorize("hasAuthority('modifier:profil')") //admin, utilisateur en utilisant son jeton
     fun modifier(id_utilisateur: Int, utilisateur: Utilisateur): Utilisateur? {
 		val utilisateur_original = dao.chercherParId(id_utilisateur)
 		if (utilisateur_original == null ) {
@@ -63,7 +65,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
 		}
       return dao.modifier(id_utilisateur, utilisateur)
     }
-
+   // @PreAuthorize("hasAuthority('effacer:profil')") //admin, utilisateur en utilisant son jeton
     fun effacer(id_utilisateur: Int) {
 		val utilisateur_original = dao.chercherParId(id_utilisateur)
 		if (utilisateur_original == null ) {
