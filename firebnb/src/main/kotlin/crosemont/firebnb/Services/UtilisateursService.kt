@@ -49,7 +49,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
       } else throw RessourceInexistanteException("La réservation $id_reservation n'existe pas.")
     }
 //àvoir avec la prof
-    fun ajouter(utilisateur: Utilisateur): Utilisateur? {
+    fun ajouter(utilisateur: Utilisateur): Utilisateur {
       val utilisateurExistant = dao.chercherParEmail(utilisateur.email)
       if (utilisateurExistant != null ) {
         throw ConflitAvecUneRessourceExistanteException("L'email ${utilisateurExistant.email} existe déjà")
