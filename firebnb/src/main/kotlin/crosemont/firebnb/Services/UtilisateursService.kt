@@ -21,32 +21,20 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     fun chercherTous(): List<Utilisateur> = dao.chercherTous()
 
     fun chercherParId(id: Int): Utilisateur {
-      val utilisateur = dao.chercherParId(id)
-      if ( utilisateur == null ) throw RessourceInexistanteException("L'utilisateur $id n'est pas inscrit au service.")
-        return utilisateur
+      return dao.chercherParId(id)?:  throw RessourceInexistanteException("L'utilisateur $id n'est pas inscrit au service.")  
     }
    //@PreAuthorize("hasAuthority('chercher:role')") //admin
     fun chercherTousParRole(role: String): List<Utilisateur> = dao.chercherParRole(role)
    // @PreAuthorize("hasAuthority('chercher:reservations')") //admin, utilisateur en utilisant son jeton 
     fun chercherReservationsParUtilisateur(id_utilisateur: Int): List<Réservation> {
-      val utilisateur = dao.chercherParId(id_utilisateur)
-      if (utilisateur == null ) {
-        throw RessourceInexistanteException("L'utilisateur $id_utilisateur n'existe pas.")
-          }
+        chercherParId(id_utilisateur)
         return dao.chercherReservationsParUtilisateur(id_utilisateur)
     }
 
    // @PreAuthorize("hasAuthority('chercher:reservation')") //admin, utilisateur en utilisant son jeton 
-    fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation?{
-      val utilisateur = dao.chercherParId(id_utilisateur)
-      if (utilisateur == null ) {
-        throw RessourceInexistanteException("L'utilisateur $id_utilisateur n'existe pas.")
-        }
-      val reservation : Réservation?
-        reservation = dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)
-        if(reservation!=null){
-          return reservation
-      } else throw RessourceInexistanteException("La réservation $id_reservation n'existe pas.")
+    fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation{
+       chercherParId(id_utilisateur)
+       return dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)?:  throw RessourceInexistanteException("La réservation $id_reservation n'existe pas.")
     }
 //àvoir avec la prof
     fun ajouter(utilisateur: Utilisateur): Utilisateur {
