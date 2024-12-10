@@ -47,10 +47,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     }
     //@PreAuthorize("hasAuthority('modifier:profil')") //admin, utilisateur en utilisant son jeton
     fun modifier(id_utilisateur: Int, utilisateur: Utilisateur): Utilisateur {
-		val utilisateur_original = dao.chercherParId(id_utilisateur)
-		if (utilisateur_original == null ) {
-            throw RessourceInexistanteException("L'utilisateur $id_utilisateur n'existe pas.")
-		}
+		chercherParId(id_utilisateur)
       return dao.modifier(id_utilisateur, utilisateur)?: throw RequeteMalFormuleException("Impossible de modifier l'utilisateur")
     }
    // @PreAuthorize("hasAuthority('effacer:profil')") //admin, utilisateur en utilisant son jeton
