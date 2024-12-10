@@ -17,3 +17,4 @@ data class Réservation (val id: Int,
     enum class Status { EN_ATTENTE, ACCEPTÉ, REFUSÉ, COMPLÉTÉ, ANNULÉ }
 
 }
+
