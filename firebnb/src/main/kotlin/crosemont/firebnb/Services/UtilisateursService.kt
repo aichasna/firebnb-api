@@ -36,14 +36,13 @@ class UtilisateurService( val dao: UtilisateursDAO) {
        chercherParId(id_utilisateur)
        return dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)?:  throw RessourceInexistanteException("La réservation $id_reservation n'existe pas.")
     }
-//àvoir avec la prof
+    //àvoir avec la prof
     fun ajouter(utilisateur: Utilisateur): Utilisateur {
       val utilisateurExistant = dao.chercherParEmail(utilisateur.email)
       if (utilisateurExistant != null ) {
         throw ConflitAvecUneRessourceExistanteException("L'email ${utilisateurExistant.email} existe déjà")
       }
-      var utilisateurCree = dao.ajouter(utilisateur) ?: throw RequeteMalFormuleException("Impossible de créer l'utilisateur")
-      return utilisateurCree
+      return dao.ajouter(utilisateur) ?: throw RequeteMalFormuleException("Impossible de créer l'utilisateur")
     }
     //@PreAuthorize("hasAuthority('modifier:profil')") //admin, utilisateur en utilisant son jeton
     fun modifier(id_utilisateur: Int, utilisateur: Utilisateur): Utilisateur {
@@ -52,10 +51,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     }
    // @PreAuthorize("hasAuthority('effacer:profil')") //admin, utilisateur en utilisant son jeton
     fun effacer(id_utilisateur: Int) {
-		val utilisateur_original = dao.chercherParId(id_utilisateur)
-		if (utilisateur_original == null ) {
-          throw RessourceInexistanteException("L'utilisateur avec l'id $id_utilisateur n'existe pas.")
-		}
+		chercherParId(id_utilisateur)
     dao.effacer(id_utilisateur)
     }
 }

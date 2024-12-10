@@ -47,9 +47,8 @@ class UtilisateursController(val service: UtilisateurService) {
         value = ["/utilisateurs"],
         consumes = ["application/json"],
         produces = ["application/json"])
-    fun creerUtilisateur(@RequestBody utilisateur : Utilisateur): ResponseEntity<Utilisateur> = ResponseEntity.ok(service.ajouter(utilisateur))
+    fun creerUtilisateur(@RequestBody utilisateur : Utilisateur): ResponseEntity<Utilisateur> = ResponseEntity.status(HttpStatus.CREATED).body(service.ajouter(utilisateur))
         
-
     @Operation(
         summary = "Obtenir un utilisateur par son id.",
         description = "Retourne les informations d'un utiliateur en le cherchant par son id.",
