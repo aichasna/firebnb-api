@@ -19,9 +19,8 @@ class Reservation_controllers (private val reservationServices: ReservationServi
         ResponseEntity.ok(reservationServices.obtenirReservation())
 
 
-    @GetMapping("/{id}")
-    fun afficherRéservationParID(@PathVariable id: Int): ResponseEntity<`Réservation`> = ResponseEntity.ok(reservationServices.obtenirReservationParId(id))
-
+        @GetMapping("/{id}")
+        fun afficherRéservationParID(@PathVariable id: Int): ResponseEntity<`Réservation`>  =ResponseEntity.ok(reservationServices.obtenirReservationParId(id))
 
     @PostMapping
     fun creerUneRéservation(@RequestBody reservation: Réservation): Réservation {
@@ -39,14 +38,16 @@ class Reservation_controllers (private val reservationServices: ReservationServi
     }
 
         
-    /*
+    
    
-    @GetMapping("/Réservation/{status}")
-    fun afficherRéservationParStatus(@PathVariable status: Réservation.Status): ResponseEntity<List<Réservation>> {
+    @GetMapping("/status/{status}")
+fun afficherRéservationParStatus(@PathVariable status: String): ResponseEntity<List<Réservation>> {
     val reservations = reservationServices.obtenirReservationsParStatus(status)
     return ResponseEntity.ok(reservations)
 }
-    */
+
+
+    
 
 
 }
