@@ -130,15 +130,7 @@ class UtilisateursController(val service: UtilisateurService) {
         value = ["/utilisateurs/{id}"],
         consumes = ["application/json"],
         produces = ["application/json"])
-    fun modifierUtilisateur(@PathVariable id: Int,@RequestBody utilisateur: Utilisateur): ResponseEntity<Any> {
-        try {
-            service.modifier(id, utilisateur)
-            val nouvelUtilisateur = service.chercherParId(id)
-            return ResponseEntity.status(HttpStatus.CREATED).body(`nouvelUtilisateur`)
-        } catch (e: RessourceInexistanteException) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
-        }
-    }
+    fun modifierUtilisateur(@PathVariable id: Int,@RequestBody utilisateur: Utilisateur): ResponseEntity<Utilisateur> = ResponseEntity.ok(service.modifier(id,utilisateur))
 
     @Operation(
         summary = "supprimer un utilisateur.",
@@ -155,14 +147,7 @@ class UtilisateursController(val service: UtilisateurService) {
     @DeleteMapping(
         value = ["/utilisateurs/{id}"]
     )
-    fun supprimerUtilisateur(@PathVariable id: Int): ResponseEntity<Any> {
-        return try {
-            service.effacer(id)
-            ResponseEntity.noContent().build()
-        }  catch (e: RessourceInexistanteException) {
-            ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
-        }
-}
+    fun supprimerUtilisateur(@PathVariable id: Int)= ResponseEntity.ok(service.effacer(id))
 }
 
 
