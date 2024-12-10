@@ -155,13 +155,9 @@ class UtilisateursController(val service: UtilisateurService) {
     @DeleteMapping(
         value = ["/utilisateurs/{id}"]
     )
-    fun supprimerUtilisateur(@PathVariable id: Int): ResponseEntity<Any> {
-        return try {
+    fun supprimerUtilisateur(@PathVariable id: Int): ResponseEntity<Void> {
             service.effacer(id)
-            ResponseEntity.noContent().build()
-        }  catch (e: RessourceInexistanteException) {
-            ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.message)
-        }
+            return  ResponseEntity.noContent().build()
 }
 }
 
