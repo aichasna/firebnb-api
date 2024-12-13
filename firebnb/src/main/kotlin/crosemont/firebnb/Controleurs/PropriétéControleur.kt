@@ -1,6 +1,6 @@
 package crosemont.firebnb.Controleurs
 
-import crosemont.firebnb.Exceptions.RessourceInexistanteException
+import crosemont.firebnb.Controleurs.Exceptions.RessourceInexistanteException
 import crosemont.firebnb.Propriété
 import crosemont.firebnb.Services.PropriétéService
 import org.springframework.http.HttpStatus
@@ -14,6 +14,10 @@ import org.springframework.security.access.prepost.PreAuthorize
 
 @RestController
 @RequestMapping("\${api.base-path:}")
+@Tag(
+    name = "Propriété",
+    description = "Points d'accès aux ressources liées aux propriétés du service."
+)
 class PropriétéControleur(private val service: PropriétéService) {
 
     @Operation(

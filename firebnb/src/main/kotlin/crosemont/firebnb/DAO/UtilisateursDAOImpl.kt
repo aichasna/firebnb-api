@@ -73,7 +73,10 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
             utilisateur.téléphone, utilisateur.role.name, utilisateur.scoreSatisfaction,
             utilisateur.anneeNaissance, utilisateur.sexe.name, utilisateur.dateCréation
         )
-        return if (rowsAffected > 0) utilisateur else null
+        val utilisateurId = db.queryForObject("SELECT LAST_INSERT_ID()", Int::class.java) ?: throw RuntimeException("Échec de la récupération de l'ID")
+
+
+        return utilisateur.copy(id = utilisateurId)
     }
 
     override fun modifier(id: Int, utilisateurModifié: Utilisateur): Utilisateur? {

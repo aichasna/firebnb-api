@@ -16,8 +16,32 @@ data class Utilisateur(val id:Int,
 ){
 
     enum class Role{ LOCATAIRE, PROPRIÉTAIRE }
-    enum class Sexe{ HOMME, FEMME, AUTRE}
-}
+  enum class Sexe{ HOMME, FEMME, AUTRE}
+    init {
+        if (email.isBlank()) {
+            throw IllegalArgumentException("L'email ne peut pas être vide.")
+        }
 
+        if (prénom.length < 3) {
+            throw IllegalArgumentException("Le prénom doit contenir au moins 3 caractères.")
+        }
+
+        if (anneeNaissance != null && LocalDate.now().year < anneeNaissance) {
+            throw IllegalArgumentException("La date de naissance ne peut pas être dans le futur.")
+        }
+
+        if (dateCréation.isAfter(LocalDate.now())) {
+            throw IllegalArgumentException("La date de création ne peut pas être dans le futur.")
+        }
+
+        if (scoreSatisfaction < 0 || scoreSatisfaction > 5) {
+            throw IllegalArgumentException("Le score de satisfaction doit être compris entre 0 et 5.")
+        }
+        
+        if (!Sexe.values().contains(sexe)) {
+            throw IllegalArgumentException("Le sexe spécifié n'est pas valide.")
+        }
+    }
+}
 
 
