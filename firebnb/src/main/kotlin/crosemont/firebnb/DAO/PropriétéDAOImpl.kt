@@ -1,5 +1,5 @@
 package crosemont.firebnb.DAO
-
+import crosemont.firebnb.DateDisponible
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Propriété
 import org.springframework.context.annotation.Primary
@@ -9,7 +9,6 @@ import org.springframework.stereotype.Repository
 import java.sql.ResultSet
 import java.time.LocalDate
 import java.sql.PreparedStatement
-import crosemont.firebnb.DateDisponible
 
 @Repository
 @Primary
@@ -51,19 +50,19 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             FROM Propriete
             JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id
         """
-
+        
         val properties = db.query(propertiesQuery, propriétéMapper)
-
+        
         properties.forEach { property ->
             // Récupérer les photos
             val photosQuery = "SELECT photo FROM photos WHERE proprieteId = ?"
             val photos = db.query(
                 photosQuery,
-                { rs,  -> rs.getString("photo") },
+                { rs, _ -> rs.getString("photo") },
                 property.id
             )
             property.photos = photos
-
+            
             // Récupérer les dates disponibles
             val datesQuery = """
                 SELECT dateDebut, dateFin 
@@ -72,12 +71,12 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             """
             val dates = db.query(
                 datesQuery,
-                { rs,  -> DateDisponible(rs.getDate("dateDebut").toLocalDate(), rs.getDate("dateFin").toLocalDate()) },
+                { rs, _ -> DateDisponible(rs.getDate("dateDebut").toLocalDate(), rs.getDate("dateFin").toLocalDate()) },
                 property.id
             )
             property.datesDisponibles = dates
         }
-
+        
         return properties
     }
 
@@ -88,9 +87,9 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id
             WHERE Propriete.id = ?
         """
-
+    
         val property = db.query(propertyQuery, propriétéMapper, id).firstOrNull()
-
+    
         property?.let {
             val photosQuery = "SELECT photo FROM photos WHERE proprieteId = ?"
             val photos = db.query(
@@ -100,7 +99,7 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             )
             it.photos = photos
         }
-
+    
         return property
     }
 
