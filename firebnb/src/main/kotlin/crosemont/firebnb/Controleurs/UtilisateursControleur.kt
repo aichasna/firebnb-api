@@ -103,7 +103,7 @@ class UtilisateursController(val service: UtilisateurService) {
     ])
 
     @GetMapping("/utilisateurs/{id}/reservations/{reservationId}")
-    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Int): ResponseEntity<Réservation> = ResponseEntity.ok(service.chercherUneReservationParUtilisateur(id,reservationId))
+    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Int,  @AuthenticationPrincipal jeton: Jwt): ResponseEntity<Réservation> = ResponseEntity.ok(service.chercherUneReservationParUtilisateur(id,reservationId,jeton))
 
     @Operation(
         summary = "Modifier un compte utilisateur.",

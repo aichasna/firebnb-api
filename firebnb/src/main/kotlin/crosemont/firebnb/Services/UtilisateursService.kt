@@ -32,36 +32,51 @@ class UtilisateurService( val dao: UtilisateursDAO) {
   
     fun chercherReservationsParUtilisateur(id_utilisateur: Int, jeton: Jwt): List<Réservation> {  
       val utilisateur = dao.chercherParId(id_utilisateur)
-      if (utilisateur == null) {
-          throw RessourceInexistanteException("Utilisateur avec l'ID $id_utilisateur n'existe pas.")
-      }
+      ?: throw RessourceInexistanteException("Utilisateur avec l'ID $id_utilisateur n'existe pas.")
       val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
-      if (courrielAuthentification == null) {
-          throw OpérationNonAutoriséeException("Votre jeton d'accès n'est pas autorisé.")
-      }
+      ?: throw OpérationNonAutoriséeException("Votre jeton d'accès n'est pas autorisé.")
       val utilisateurConnecté = dao.chercherParEmail(courrielAuthentification)
-      if (utilisateurConnecté == null) {
-          throw RessourceInexistanteException("Utilisateur avec le courriel $courrielAuthentification n'existe pas.")
-      }
+      ?: throw RessourceInexistanteException("Utilisateur avec le courriel $courrielAuthentification n'existe pas.")
       if (utilisateur.id != utilisateurConnecté.id) {
         throw OpérationNonAutoriséeException("Vous n'êtes pas autorisé à accéder aux réservations de cet utilisateur.")
     }
       if (utilisateurConnecté.email != courrielAuthentification) {
           throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation pour accéder aux réservations de cet utilisateur.")
       }
-      val reservations = dao.chercherReservationsParUtilisateur(utilisateurConnecté.id)
-      if (reservations.isNullOrEmpty()) {
-          throw RessourceInexistanteException("Erreur lors de la récupération des réservations.")
-      }
+      val reservations = dao.chercherReservationsParUtilisateur(utilisateurConnecté.id) 
+      ?: throw RessourceInexistanteException("Erreur lors de la récupération des réservations.")
   
       return reservations
   }
 
    // @PreAuthorize("hasAuthority('chercher:reservation')") //admin, utilisateur en utilisant son jeton 
-    fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int): Réservation{
-       chercherParId(id_utilisateur)
-       return dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)?:  throw RessourceInexistanteException("La réservation $id_reservation n'existe pas.")
+   fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int, jeton: Jwt): Réservation {
+    // Étape 1 : Chercher l'utilisateur par ID
+    val utilisateur = dao.chercherParId(id_utilisateur)
+        ?: throw RessourceInexistanteException("Utilisateur avec l'ID $id_utilisateur n'existe pas.")
+
+    // Étape 2 : Récupérer le courriel depuis le JWT
+    val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
+        ?: throw OpérationNonAutoriséeException("Votre jeton d'accès n'est pas autorisé.")
+
+    // Étape 3 : Chercher l'utilisateur connecté par courriel
+    val utilisateurConnecté = dao.chercherParEmail(courrielAuthentification)
+        ?: throw RessourceInexistanteException("Utilisateur avec le courriel $courrielAuthentification n'existe pas.")
+
+    // Étape 4 : Vérification des permissions
+    if (utilisateur.id != utilisateurConnecté.id) {
+        throw OpérationNonAutoriséeException("Vous n'êtes pas autorisé à accéder aux réservations de cet utilisateur.")
     }
+    if (utilisateurConnecté.email != courrielAuthentification) {
+        throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation pour accéder aux réservations de cet utilisateur.")
+    }
+
+    // Étape 5 : Chercher la réservation par ID
+    val reservation = dao.chercherUneReservationParUtilisateur(utilisateurConnecté.id, id_reservation)
+        ?: throw RessourceInexistanteException("Réservation avec l'ID $id_reservation n'existe pas pour l'utilisateur avec l'ID ${utilisateurConnecté.id}.")
+
+    return reservation
+}
     //à voir avec la prof
     fun ajouter(utilisateur: Utilisateur): Utilisateur {
       val utilisateurExistant = dao.chercherParEmail(utilisateur.email)
