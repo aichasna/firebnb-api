@@ -1,7 +1,9 @@
 package crosemont.firebnb.Controleurs
 
 import crosemont.firebnb.Modeles.Utilisateur
-
+import org.springframework.security.core.AuthenticatedPrincipal
+import org.springframework.security.core.annotation.AuthenticationPrincipal
+import org.springframework.security.oauth2.jwt.Jwt
 import crosemont.firebnb.Modeles.Réservation
 import crosemont.firebnb.Services.UtilisateurService
 import io.swagger.v3.oas.annotations.Operation
@@ -88,9 +90,9 @@ class UtilisateursController(val service: UtilisateurService) {
     @GetMapping(
          value = ["/utilisateurs/{id}/reservations"],
          produces = ["application/json"])
-    fun afficherReservationsParUtilisateurId(@PathVariable id: Int):  ResponseEntity<List<`Réservation`>> = ResponseEntity.ok(service.chercherReservationsParUtilisateur(id))
+    fun afficherReservationsParUtilisateurId(@PathVariable id: Int, @AuthenticationPrincipal jeton: Jwt):  ResponseEntity<List<`Réservation`>> = ResponseEntity.ok(service.chercherReservationsParUtilisateur(id,jeton))
 
-    @Operation(
+    @Operation( 
     summary = "Obtenir une réservation spécifique par ID pour un utilisateur.",
     description = "Retourne une réservation spécifique en utilisant l'ID de l'utilisateur et l'ID de la réservation.",
     operationId = "obtenirReservationParUtilisateur",
