@@ -28,21 +28,7 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
             dateCréation = resultat.getObject("dateCreation", LocalDate::class.java)
         )
     }
-    override fun chercherTous(): List<Utilisateur> = db.query("SELECT * FROM Utilisateur") { resultat, _ ->
-        Utilisateur(
-            id = resultat.getInt("id"),
-            nom = resultat.getString("nom"),
-            prénom = resultat.getString("prenom"),
-            email = resultat.getString("email"),
-            motDePasse = resultat.getString("motDePasse"),
-            téléphone = resultat.getString("telephone"),
-            role = Utilisateur.Role.valueOf(resultat.getString("role")),
-            scoreSatisfaction = resultat.getDouble("scoreSatisfaction"),
-            anneeNaissance = resultat.getInt("anneeNaissance").takeIf { !resultat.wasNull() },
-            sexe = Utilisateur.Sexe.valueOf(resultat.getString("sexe")),
-            dateCréation = resultat.getObject("dateCreation", LocalDate::class.java)
-        )
-    }
+    override fun chercherTous(): List<Utilisateur> = db.query("SELECT * FROM Utilisateur",utilisateurMapper)
 
     override fun chercherParId(id: Int): Utilisateur? {
         return db.query("SELECT * FROM Utilisateur WHERE id = ?", arrayOf(id)) { resultat, _ ->

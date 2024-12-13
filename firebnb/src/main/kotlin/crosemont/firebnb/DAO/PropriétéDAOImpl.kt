@@ -99,6 +99,15 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             )
             it.photos = photos
         }
+        property?.let {
+            val datesQuery = "SELECT dateDebut, dateFin FROM datesDisponibles WHERE proprieteId = ?"
+            val dates = db.query(
+                datesQuery,
+                { rs, _ ->  DateDisponible(rs.getDate("dateDebut").toLocalDate(), rs.getDate("dateFin").toLocalDate()) },
+                id
+            )
+            it.datesDisponibles = dates
+        }
     
         return property
     }
