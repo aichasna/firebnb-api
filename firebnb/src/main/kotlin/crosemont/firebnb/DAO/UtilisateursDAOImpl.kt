@@ -2,9 +2,10 @@ package crosemont.firebnb.DAO
 import crosemont.firebnb.Propriété
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Modeles.Réservation
-
+import java.sql.ResultSet
 import crosemont.firebnb.DAO.UtilisateursDAO
 import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.jdbc.core.RowMapper
 import org.springframework.stereotype.Repository
 import org.springframework.context.annotation.Primary
 import java.time.LocalDate
