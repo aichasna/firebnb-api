@@ -9,6 +9,7 @@ import java.time.LocalDateTime
 import crosemont.firebnb.Controleurs.Exceptions.RessourceInexistanteException
 import crosemont.firebnb.Controleurs.Exceptions.RequeteMalFormuleException
 import crosemont.firebnb.Controleurs.Exceptions.ConflitAvecUneRessourceExistanteException
+import crosemont.firebnb.Controleurs.Exceptions.OpérationNonAutoriséeException
 import MessageErreur
 
 @RestControllerAdvice
@@ -29,5 +30,9 @@ class GestionnaireExceptionsControleur() {
     fun gérerConflitAvecUneRessourceExistanteException(exception: ConflitAvecUneRessourceExistanteException, requête: WebRequest): MessageErreur =
                 MessageErreur(HttpStatus.CONFLICT.value(), LocalDateTime.now(), exception.message, requête.getDescription(false))
 
+    @ExceptionHandler(OpérationNonAutoriséeException::class)
+    @ResponseStatus(code = HttpStatus.FORBIDDEN)
+    fun OpérationNonAutoriséeException(exception: OpérationNonAutoriséeException, requête: WebRequest): MessageErreur =
+                MessageErreur(HttpStatus.FORBIDDEN.value(), LocalDateTime.now(), exception.message, requête.getDescription(false))
 
 }
