@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service
 import crosemont.firebnb.Controleurs.Exceptions.RessourceInexistanteException
 import crosemont.firebnb.Controleurs.Exceptions.ConflitAvecUneRessourceExistanteException
 import crosemont.firebnb.Controleurs.Exceptions.RequeteMalFormuleException
+import crosemont.firebnb.Controleurs.Exceptions.OpérationNonAutoriséeException
 
 
 
@@ -29,23 +30,31 @@ class UtilisateurService( val dao: UtilisateursDAO) {
    @PreAuthorize("hasRole('ROLE_Admin')")
     fun chercherTousParRole(role: String): List<Utilisateur> = dao.chercherParRole(role)
   
-    fun chercherReservationsParUtilisateur(id_utilisateur: Int, jeton: Jwt): List<Réservation> {
-
+    fun chercherReservationsParUtilisateur(id_utilisateur: Int, jeton: Jwt): List<Réservation> {  
       val utilisateur = dao.chercherParId(id_utilisateur)
-          ?: throw RessourceInexistanteException("Utilisateur avec l'ID $id_utilisateur n'existe pas.")
-  
-      val courrielAuthentification = jeton.claims["email"] as? String
-          ?: throw RuntimeException("Votre jeton d'accès n'est pas autorisé.")
-  
+      if (utilisateur == null) {
+          throw RessourceInexistanteException("Utilisateur avec l'ID $id_utilisateur n'existe pas.")
+      }
+      val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
+      if (courrielAuthentification == null) {
+          throw OpérationNonAutoriséeException("Votre jeton d'accès n'est pas autorisé.")
+      }
       val utilisateurConnecté = dao.chercherParEmail(courrielAuthentification)
-          ?: throw RessourceInexistanteException("Utilisateur avec le courriel $courrielAuthentification n'existe pas.")
-
-      if (utilisateurConnecté.email == courrielAuthentification) {
-          return dao.chercherReservationsParUtilisateur(id_utilisateur)
-              ?: throw RessourceInexistanteException("Erreur lors de la récupération des réservations.")
+      if (utilisateurConnecté == null) {
+          throw RessourceInexistanteException("Utilisateur avec le courriel $courrielAuthentification n'existe pas.")
+      }
+      if (utilisateur.id != utilisateurConnecté.id) {
+        throw OpérationNonAutoriséeException("Vous n'êtes pas autorisé à accéder aux réservations de cet utilisateur.")
+    }
+      if (utilisateurConnecté.email != courrielAuthentification) {
+          throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation pour accéder aux réservations de cet utilisateur.")
+      }
+      val reservations = dao.chercherReservationsParUtilisateur(utilisateurConnecté.id)
+      if (reservations.isNullOrEmpty()) {
+          throw RessourceInexistanteException("Erreur lors de la récupération des réservations.")
       }
   
-      throw RuntimeException("Vous n'avez pas l'autorisation pour accéder aux réservations de cet utilisateur.")
+      return reservations
   }
 
    // @PreAuthorize("hasAuthority('chercher:reservation')") //admin, utilisateur en utilisant son jeton 
