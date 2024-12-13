@@ -6,8 +6,11 @@ import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.responses.ApiResponse
 import io.swagger.v3.oas.annotations.tags.Tag
 import org.springframework.web.bind.annotation.*
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
+import org.springframework.security.core.annotation.AuthenticationPrincipal
+import org.springframework.security.oauth2.jwt.Jwt
 
 @RestController
 @RequestMapping("/Reservation")
@@ -26,8 +29,12 @@ class Reservation_controllers(private val reservationServices: ReservationServic
         ]
     )
     @GetMapping
-    fun obtenirReservation(): ResponseEntity<List<`Réservation`>> =
-        ResponseEntity.ok(reservationServices.obtenirReservation())
+fun obtenirReservations(@AuthenticationPrincipal jeton: Jwt): ResponseEntity<List<Réservation>> {
+    // Déléguer au service pour gérer la logique métier et l'autorisation
+    val reservations = reservationServices.obtenirReservations(jeton)
+    return ResponseEntity.ok(reservations)
+}
+
 
     @Operation(
         summary = "Obtenir une réservation par ID.",
@@ -39,8 +46,13 @@ class Reservation_controllers(private val reservationServices: ReservationServic
         ]
     )
     @GetMapping("/{id}")
-    fun afficherRéservationParID(@PathVariable id: Int): ResponseEntity<`Réservation`> =
-        ResponseEntity.ok(reservationServices.obtenirReservationParId(id))
+    fun afficherRéservationParID(
+        @PathVariable id: Int,
+        @AuthenticationPrincipal jeton: Jwt
+    ): ResponseEntity<Réservation> {
+        val reservation = reservationServices.obtenirReservationParId(id, jeton)
+        return ResponseEntity.ok(reservation)
+    }
 
     @Operation(
         summary = "Créer une nouvelle réservation.",
@@ -52,9 +64,19 @@ class Reservation_controllers(private val reservationServices: ReservationServic
         ]
     )
     @PostMapping
-    fun creerUneRéservation(@RequestBody reservation: Réservation): Réservation {
-        return reservationServices.ajouterUneReservation(reservation)
-    }
+    fun ajouterUneReservation(
+    @RequestBody reservation: Réservation,
+    @AuthenticationPrincipal jeton: Jwt
+): ResponseEntity<Réservation> {
+    val nouvelleReservation = reservationServices.ajouterUneReservation(reservation, jeton)
+    val uri = ServletUriComponentsBuilder
+        .fromCurrentRequest()
+        .path("/{id}")
+        .buildAndExpand(nouvelleReservation.id)
+        .toUri()
+
+    return ResponseEntity.created(uri).body(nouvelleReservation)
+}
 
     @Operation(
         summary = "Modifier une réservation existante.",
@@ -66,9 +88,14 @@ class Reservation_controllers(private val reservationServices: ReservationServic
         ]
     )
     @PutMapping("/{id}")
-    fun modifierUneReservation(@PathVariable id: Int, @RequestBody reservation: Réservation): Réservation {
-        return reservationServices.modifierUneReservation(id, reservation)
-    }
+    fun modifierUneReservation(
+    @PathVariable id: Int,
+    @RequestBody reservation: Réservation,
+    @AuthenticationPrincipal jeton: Jwt
+): ResponseEntity<Réservation> {
+    val reservationModifiee = reservationServices.modifierUneReservation(id, reservation, jeton)
+    return ResponseEntity.ok(reservationModifiee)
+}
 
     @Operation(
         summary = "Supprimer une réservation.",
@@ -80,9 +107,13 @@ class Reservation_controllers(private val reservationServices: ReservationServic
         ]
     )
     @DeleteMapping("/{id}")
-    fun supprimerReservation(@PathVariable id: Int) {
-        reservationServices.supprimerReservation(id)
-    }
+    fun supprimerReservation(
+    @PathVariable id: Int,
+    @AuthenticationPrincipal jeton: Jwt
+): ResponseEntity<Void> {
+    reservationServices.supprimerReservation(id, jeton)
+    return ResponseEntity.noContent().build()
+}
 
     @Operation(
         summary = "Obtenir des réservations par statut.",
@@ -94,8 +125,11 @@ class Reservation_controllers(private val reservationServices: ReservationServic
         ]
     )
     @GetMapping("/status/{status}")
-    fun afficherRéservationParStatus(@PathVariable status: String): ResponseEntity<List<Réservation>> {
-        val reservations = reservationServices.obtenirReservationsParStatus(status)
+    fun afficherRéservationParStatus(
+        @PathVariable status: String,
+        @AuthenticationPrincipal jeton: Jwt
+    ): ResponseEntity<List<Réservation>> {
+        val reservations = reservationServices.obtenirReservationsParStatus(status, jeton)
         return ResponseEntity.ok(reservations)
     }
 }
