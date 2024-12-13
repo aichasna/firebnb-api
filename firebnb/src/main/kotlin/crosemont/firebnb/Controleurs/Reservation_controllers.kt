@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity
 import org.springframework.security.core.annotation.AuthenticationPrincipal
 import org.springframework.security.oauth2.jwt.Jwt
 
+
 @RestController
 @RequestMapping("/Reservation")
 @Tag(
@@ -30,7 +31,7 @@ class Reservation_controllers(private val reservationServices: ReservationServic
     )
     @GetMapping
 fun obtenirReservations(@AuthenticationPrincipal jeton: Jwt): ResponseEntity<List<Réservation>> {
-    // Déléguer au service pour gérer la logique métier et l'autorisation
+    
     val reservations = reservationServices.obtenirReservations(jeton)
     return ResponseEntity.ok(reservations)
 }
