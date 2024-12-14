@@ -97,7 +97,15 @@ class UtilisateurService( val dao: UtilisateursDAO) {
 
    // @PreAuthorize("hasAuthority('effacer:profil')") //admin, utilisateur en utilisant son jeton
     fun effacer(id_utilisateur: Int,jeton: Jwt) {
-		chercherParId(id_utilisateur)
+		val utilisateur = chercherParId(id_utilisateur)
+
+    val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
+    ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
+
+    if (utilisateur.email != courrielAuthentification) {
+        throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation de supprimer cet utilisateur.")
+    }
+
     dao.effacer(id_utilisateur)
     }
 }
