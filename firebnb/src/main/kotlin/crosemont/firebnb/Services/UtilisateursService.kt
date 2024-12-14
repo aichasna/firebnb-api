@@ -31,13 +31,15 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     fun chercherTousParRole(role: String): List<Utilisateur> = dao.chercherParRole(role)
   
     fun chercherReservationsParUtilisateur(id_utilisateur: Int, jeton: Jwt): List<Réservation> {  
-      val utilisateur = dao.chercherParId(id_utilisateur)
-      ?: throw RessourceInexistanteException("Utilisateur avec l'ID $id_utilisateur n'existe pas.")
+      chercherParId(id_utilisateur)
+
       val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
       ?: throw OpérationNonAutoriséeException("Votre jeton d'accès n'est pas autorisé.")
+
       val utilisateurConnecté = dao.chercherParEmail(courrielAuthentification)
       ?: throw RessourceInexistanteException("Utilisateur avec le courriel $courrielAuthentification n'existe pas.")
-      if (utilisateur.id != utilisateurConnecté.id) {
+      
+      if (id_utilisateur != utilisateurConnecté.id) {
         throw OpérationNonAutoriséeException("Vous n'êtes pas autorisé à accéder aux réservations de cet utilisateur.")
     }
       if (utilisateurConnecté.email != courrielAuthentification) {
@@ -78,20 +80,22 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     return reservation
 }
     //à voir avec la prof
-    fun ajouter(utilisateur: Utilisateur): Utilisateur {
-      val utilisateurExistant = dao.chercherParEmail(utilisateur.email)
-      if (utilisateurExistant != null ) {
-        throw ConflitAvecUneRessourceExistanteException("L'email ${utilisateurExistant.email} existe déjà")
-      }
-      return dao.ajouter(utilisateur) ?: throw RequeteMalFormuleException("Impossible de créer l'utilisateur")
+    fun ajouter(utilisateur: Utilisateur, jeton: Jwt): Utilisateur {
+      val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
+        ?: throw OpérationNonAutoriséeException("Votre jeton ne contient pas d'email.")
+        
+      if(utilisateur.email != null && utilisateur.email != courrielAuthentification) throw RequeteMalFormuleException("Vous devez créer votre profil avec la même adresse courriel que celle que vous utilisez pour l'authentification.")
+      if(dao.chercherParEmail(courrielAuthentification) != null) throw ConflitAvecUneRessourceExistanteException("L'email $courrielAuthentification existe déjà")
+      
+      return dao.ajouter(utilisateur) ?: throw RequeteMalFormuleException("Le joueur ${utilisateur.prénom} n'a pas pu être créé.")
     }
     //@PreAuthorize("hasAuthority('modifier:profil')") //admin, utilisateur en utilisant son jeton
-    fun modifier(id_utilisateur: Int, utilisateur: Utilisateur): Utilisateur {
+    fun modifier(id_utilisateur: Int, utilisateur: Utilisateur,jeton: Jwt): Utilisateur {
 		chercherParId(id_utilisateur)
       return dao.modifier(id_utilisateur, utilisateur)?: throw RequeteMalFormuleException("Impossible de modifier l'utilisateur")
     }
    // @PreAuthorize("hasAuthority('effacer:profil')") //admin, utilisateur en utilisant son jeton
-    fun effacer(id_utilisateur: Int) {
+    fun effacer(id_utilisateur: Int,jeton: Jwt) {
 		chercherParId(id_utilisateur)
     dao.effacer(id_utilisateur)
     }
