@@ -14,7 +14,7 @@ data class Propriété(val id: Int,
                      val capacitéMax: Int,
                      val prixParNuit: Double,
                      var photos: List<String>?,
-                     val equipements: List<String> = emptyList(),
+                     var equipements: List<String> = emptyList(),
                      @JsonFormat(pattern = "yyyy-MM-dd")
                      var datesDisponibles: List<DateDisponible>? = emptyList(),
                      val animauxAcceptes: Boolean,
