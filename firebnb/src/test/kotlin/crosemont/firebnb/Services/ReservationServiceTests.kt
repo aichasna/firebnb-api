@@ -23,48 +23,40 @@ class ReservationServiceTests {
     @Mock
     lateinit var mockReservationDAOImpl: ReservationDAOImpl
 
-    val reservation = Réservation(
+    private fun créerUtilisateurTest(): Utilisateur = Utilisateur(
         id = 1,
-        locataire = Utilisateur(
-            id = 1, 
-            nom = "Test", 
-            prénom = "User", 
-            email = "test@example.com", 
-            motDePasse = "password", 
-            téléphone = "1234567890", 
-            role = Role.LOCATAIRE,  
-            scoreSatisfaction = 5.0, 
-            anneeNaissance = 1990, 
-            sexe = Sexe.HOMME,  
-            dateCréation = LocalDate.now()
-        ),
-        propriété = Propriété(
-            id = 1, 
-            titre = "Propriété Test", 
-            description = "Description Test", 
-            adresse = "123 Test St.", 
-            nbChambres = 2, 
-            nbSallesDeBain = 1, 
-            capacitéMax = 4, 
-            prixParNuit = 100.0, 
-            animauxAcceptes = true, 
-            photos = emptyList(), 
-            equipements = emptyList(), 
-            datesDisponibles = emptyList(), 
-            propriétaire = Utilisateur(
-                id = 2, 
-                nom = "Propriétaire", 
-                prénom = "Test", 
-                email = "proprietaire@test.com", 
-                motDePasse = "password", 
-                téléphone = "9876543210", 
-                role = Role.PROPRIÉTAIRE,  
-                scoreSatisfaction = 5.0, 
-                anneeNaissance = 1980, 
-                sexe = Sexe.HOMME,
-                dateCréation = LocalDate.now()
-            )
-        ),
+        nom = "Test",
+        prénom = "User",
+        email = "test@example.com",
+        motDePasse = "password",
+        téléphone = "1234567890",
+        role = Role.LOCATAIRE,
+        scoreSatisfaction = 5.0,
+        anneeNaissance = 1990,
+        sexe = Sexe.HOMME,
+        dateCréation = LocalDate.now()
+    )
+
+    private fun créerPropriétéTest(propriétaire: Utilisateur): Propriété = Propriété(
+        id = 1,
+        titre = "Propriété Test",
+        description = "Description Test",
+        adresse = "123 Test St.",
+        nbChambres = 2,
+        nbSallesDeBain = 1,
+        capacitéMax = 4,
+        prixParNuit = 100.0,
+        animauxAcceptes = true,
+        photos = emptyList(),
+        equipements = emptyList(),
+        datesDisponibles = emptyList(),
+        propriétaire = propriétaire
+    )
+
+    private val reservation = Réservation(
+        id = 1,
+        locataire = créerUtilisateurTest(),
+        propriété = créerPropriétéTest(créerUtilisateurTest().copy(id = 2, nom = "Propriétaire")),
         dateArrive = LocalDate.now(),
         dateSortie = LocalDate.now().plusDays(3),
         dateReservation = LocalDate.now(),
@@ -73,66 +65,112 @@ class ReservationServiceTests {
     )
 
     @Test
-    fun `étant donné une réservation existante, lorsque l'on cherche la réservation par ID, on obtient la réservation`() {
-        
-        Mockito.`when`(mockReservationDAOImpl.chercherParId(1)).thenReturn(reservation)
-
-        val reservationService = ReservationService(mockReservationDAOImpl) 
-     
-        val resultat = reservationService.obtenirReservationParId(1)
-
-        
-        assertEquals(reservation, resultat)
-        Mockito.verify(mockReservationDAOImpl).chercherParId(1)
+    fun `étant donné une réservation avec une date d'arrivée après la date de sortie, lorsque l'on instancie la réservation, on obtient une exception`() {
+        assertFailsWith<IllegalArgumentException> {
+            Réservation(
+                id = 1,
+                locataire = créerUtilisateurTest(),
+                propriété = créerPropriétéTest(créerUtilisateurTest()),
+                dateArrive = LocalDate.now().plusDays(3), // Date après dateSortie
+                dateSortie = LocalDate.now(),
+                dateReservation = LocalDate.now(),
+                prix = 300.0,
+                status = Réservation.Status.EN_ATTENTE
+            )
+        }
     }
-
-   /* @Test
-    fun `étant donné une réservation inexistante, lorsque l'on cherche la réservation par ID, on obtient une exception RessourceInexistanteException`() {
-    val nonExistentId = 999
-
-
-    Mockito.`when`(mockReservationDAOImpl.chercherParId(nonExistentId)).thenReturn(null)
-
-    val reservationService = ReservationService(mockReservationDAOImpl)
-
-    
-    val exception = assertFailsWith<RessourceInexistanteException> {
-        reservationService.obtenirReservationParId(nonExistentId)
-    }
-
-    assertEquals("Réservation introuvable pour l'ID : $nonExistentId", exception.message)
-    Mockito.verify(mockReservationDAOImpl).chercherParId(nonExistentId)
-    }   */
 
     @Test
-fun `étant donné qu'une réservation est ajoutée, lorsque l'on ajoute une réservation, on obtient la réservation correctement ajoutée`() {
-    Mockito.`when`(mockReservationDAOImpl.creerUneReservation(reservation)).thenReturn(reservation)
-    val reservationService = ReservationService(mockReservationDAOImpl)
+    fun `étant donné une réservation avec un prix négatif, lorsque l'on instancie la réservation, on obtient une exception`() {
+        assertFailsWith<IllegalArgumentException> {
+            Réservation(
+                id = 2,
+                locataire = créerUtilisateurTest(),
+                propriété = créerPropriétéTest(créerUtilisateurTest()),
+                dateArrive = LocalDate.now(),
+                dateSortie = LocalDate.now().plusDays(2),
+                dateReservation = LocalDate.now(),
+                prix = -200.0, // Prix négatif
+                status = Réservation.Status.EN_ATTENTE
+            )
+        }
+    }
 
-    val resultat = reservationService.ajouterUneReservation(reservation)
+    @Test
+    fun `étant donné une réservation avec des dates valides, lorsque l'on instancie la réservation, on obtient une réservation correctement créée`() {
+        val reservation = Réservation(
+            id = 3,
+            locataire = créerUtilisateurTest(),
+            propriété = créerPropriétéTest(créerUtilisateurTest().copy(id = 2, nom = "Propriétaire")),
+            dateArrive = LocalDate.now(),
+            dateSortie = LocalDate.now().plusDays(3),
+            dateReservation = LocalDate.now(),
+            prix = 300.0,
+            status = Réservation.Status.EN_ATTENTE
+        )
 
-    assertEquals(reservation, resultat)
-    Mockito.verify(mockReservationDAOImpl).creerUneReservation(reservation)
-}
+        assertEquals(3, reservation.id)
+        assertEquals("Test", reservation.locataire.nom)
+        assertEquals("Propriété Test", reservation.propriété.titre)
+        assertEquals(300.0, reservation.prix)
+        assertEquals(Réservation.Status.EN_ATTENTE, reservation.status)
+    }
 
-@Test
-fun `étant donné une réservation existante, lorsque l'on modifie une réservation, on obtient la réservation correctement modifiée`() {
-    Mockito.`when`(mockReservationDAOImpl.modifierUneReservation(1, reservation)).thenReturn(reservation)
-    val reservationService = ReservationService(mockReservationDAOImpl)
+    @Test
+    fun `étant donné une réservation avec un statut, lorsque validerstatus est appelé, on obtient true si les statuts correspondent`() {
+        val service = ReservationService(mockReservationDAOImpl)
+        val statusValid = service.validerstatus(reservation, Réservation.Status.EN_ATTENTE)
+        Assertions.assertTrue(statusValid, "Le statut doit être valide")
+    }
 
-    val resultat = reservationService.modifierUneReservation(1, reservation)
+    @Test
+    fun `étant donné une base de données vide, lorsque l'on appelle obtenirReservation, on obtient une liste vide`() {
+        Mockito.`when`(mockReservationDAOImpl.chercherTous()).thenReturn(emptyList())
 
-    assertEquals(reservation, resultat)
-    Mockito.verify(mockReservationDAOImpl).modifierUneReservation(1, reservation)
-}
+        val service = ReservationService(mockReservationDAOImpl)
+        val reservations = service.obtenirReservation()
 
-@Test
-fun `étant donné une réservation existante, lorsque l'on supprime une réservation, on obtient la réservation correctement supprimée`() {
-    Mockito.doNothing().`when`(mockReservationDAOImpl).effacerUneReservation(1)
-    val reservationService = ReservationService(mockReservationDAOImpl)
-    reservationService.supprimerReservation(1)
+        Assertions.assertTrue(reservations.isEmpty(), "La liste des réservations doit être vide")
+    }
 
-    Mockito.verify(mockReservationDAOImpl).effacerUneReservation(1)
-}
+    @Test
+    fun `étant donné une réservation inexistante, lorsque l'on appelle obtenirReservationParId, on obtient une exception`() {
+        Mockito.`when`(mockReservationDAOImpl.chercherParID(99)).thenReturn(null)
 
+        val service = ReservationService(mockReservationDAOImpl)
+        assertFailsWith<RessourceInexistanteException> {
+            service.obtenirReservationParId(99)
+        }
+    }
+
+    @Test
+    fun `étant donné une réservation valide, lorsque l'on appelle ajouterUneReservation, on obtient la réservation ajoutée`() {
+        Mockito.`when`(mockReservationDAOImpl.creerUneReservation(reservation)).thenReturn(reservation)
+
+        val service = ReservationService(mockReservationDAOImpl)
+        val resultat = service.ajouterUneReservation(reservation)
+
+        assertEquals(reservation, resultat, "La réservation retournée doit correspondre à celle ajoutée")
+        Mockito.verify(mockReservationDAOImpl).creerUneReservation(reservation)
+    }
+
+    @Test
+    fun `étant donné un ID de réservation valide, lorsque l'on appelle supprimerReservation, on obtient une confirmation`() {
+        val service = ReservationService(mockReservationDAOImpl)
+
+        service.supprimerReservation(1)
+
+        Mockito.verify(mockReservationDAOImpl).effacerUneReservation(1)
+    }
+
+    @Test
+    fun `étant donné un statut valide, lorsque l'on appelle obtenirReservationsParStatus, on obtient une liste de réservations`() {
+        val reservations = listOf(reservation)
+        Mockito.`when`(mockReservationDAOImpl.chercherParStatus("EN_ATTENTE")).thenReturn(reservations)
+
+        val service = ReservationService(mockReservationDAOImpl)
+        val resultat = service.obtenirReservationsParStatus("EN_ATTENTE")
+
+        assertEquals(reservations, resultat, "Les réservations retournées doivent correspondre au statut fourni")
+    }
 }
