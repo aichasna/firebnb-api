@@ -1,5 +1,5 @@
 package crosemont.firebnb.DAO
-
+import crosemont.firebnb.DateDisponible
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Propriété
 import org.springframework.context.annotation.Primary
@@ -9,6 +9,9 @@ import org.springframework.stereotype.Repository
 import java.sql.ResultSet
 import java.time.LocalDate
 import java.sql.PreparedStatement
+import java.time.Instant
+import java.sql.Date
+import java.time.ZoneId
 
 @Repository
 @Primary
@@ -50,21 +53,41 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             FROM Propriete
             JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id
         """
-    
+        
         val properties = db.query(propertiesQuery, propriétéMapper)
-    
-
+        
         properties.forEach { property ->
+
             val photosQuery = "SELECT photo FROM photos WHERE proprieteId = ?"
             val photos = db.query(
                 photosQuery,
                 { rs, _ -> rs.getString("photo") },
                 property.id
             )
-
             property.photos = photos
+            
+            val datesQuery = """
+                SELECT dateDebut, dateFin 
+                FROM datesDisponibles 
+                WHERE proprieteId = ?
+            """
+            val dates = db.query(
+                datesQuery,
+                { rs, _ ->
+                    val dateDebut = Instant.ofEpochMilli(rs.getLong("dateDebut"))
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate()
+                    val dateFin = Instant.ofEpochMilli(rs.getLong("dateFin"))
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate()
+            
+                    DateDisponible(dateDebut, dateFin)
+                },
+                property.id
+            )
+            property.datesDisponibles = dates
         }
-    
+        
         return properties
     }
 
@@ -86,10 +109,31 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
                 id
             )
             it.photos = photos
-        }
-    
+
+        val datesQuery = """
+        SELECT dateDebut, dateFin 
+        FROM datesDisponibles 
+        WHERE proprieteId = ?
+        """
+        val dates = db.query(
+        datesQuery,
+        { rs, _ ->
+            val dateDebut = Instant.ofEpochMilli(rs.getLong("dateDebut"))
+                .atZone(ZoneId.systemDefault())
+                .toLocalDate()
+            val dateFin = Instant.ofEpochMilli(rs.getLong("dateFin"))
+                .atZone(ZoneId.systemDefault())
+                .toLocalDate()
+
+            DateDisponible(dateDebut, dateFin)
+        },
+        property.id
+        )
+        property.datesDisponibles = dates
+     }
+
         return property
-    }
+ }
 
     override fun chercherParType(type: String): List<Propriété> {
         return db.query(
