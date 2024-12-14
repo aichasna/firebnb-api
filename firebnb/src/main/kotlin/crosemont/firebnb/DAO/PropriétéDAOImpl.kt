@@ -9,6 +9,10 @@ import org.springframework.stereotype.Repository
 import java.sql.ResultSet
 import java.time.LocalDate
 import java.sql.PreparedStatement
+import java.time.Instant
+import java.sql.Date
+import java.time.ZoneId
+
 @Repository
 @Primary
 class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
@@ -43,7 +47,7 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
         )
     }
     
-  override fun chercherTous(): List<Propriété> {
+    override fun chercherTous(): List<Propriété> {
         val propertiesQuery = """
             SELECT * 
             FROM Propriete
@@ -53,7 +57,7 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
         val properties = db.query(propertiesQuery, propriétéMapper)
         
         properties.forEach { property ->
-            // Récupérer les photos
+
             val photosQuery = "SELECT photo FROM photos WHERE proprieteId = ?"
             val photos = db.query(
                 photosQuery,
@@ -62,7 +66,6 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             )
             property.photos = photos
             
-            // Récupérer les dates disponibles
             val datesQuery = """
                 SELECT dateDebut, dateFin 
                 FROM datesDisponibles 
@@ -70,7 +73,16 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             """
             val dates = db.query(
                 datesQuery,
-                { rs, _ -> DateDisponible(rs.getDate("dateDebut").toLocalDate(), rs.getDate("dateFin").toLocalDate()) },
+                { rs, _ ->
+                    val dateDebut = Instant.ofEpochMilli(rs.getLong("dateDebut"))
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate()
+                    val dateFin = Instant.ofEpochMilli(rs.getLong("dateFin"))
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate()
+            
+                    DateDisponible(dateDebut, dateFin)
+                },
                 property.id
             )
             property.datesDisponibles = dates
@@ -97,20 +109,31 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
                 id
             )
             it.photos = photos
-        }
 
-        property?.let {
-            val datesQuery = "SELECT dateDebut, dateFin FROM datesDisponibles WHERE proprieteId = ?"
-            val dates = db.query(
-                datesQuery,
-                { rs, _ ->  DateDisponible(rs.getDate("dateDebut").toLocalDate(), rs.getDate("dateFin").toLocalDate()) },
-                id
-            )
-            it.datesDisponibles = dates
-        }
-    
+        val datesQuery = """
+        SELECT dateDebut, dateFin 
+        FROM datesDisponibles 
+        WHERE proprieteId = ?
+        """
+        val dates = db.query(
+        datesQuery,
+        { rs, _ ->
+            val dateDebut = Instant.ofEpochMilli(rs.getLong("dateDebut"))
+                .atZone(ZoneId.systemDefault())
+                .toLocalDate()
+            val dateFin = Instant.ofEpochMilli(rs.getLong("dateFin"))
+                .atZone(ZoneId.systemDefault())
+                .toLocalDate()
+
+            DateDisponible(dateDebut, dateFin)
+        },
+        property.id
+        )
+        property.datesDisponibles = dates
+     }
+
         return property
-    }
+ }
 
     override fun chercherParType(type: String): List<Propriété> {
         return db.query(
