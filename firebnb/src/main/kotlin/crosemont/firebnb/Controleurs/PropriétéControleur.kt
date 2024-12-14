@@ -107,6 +107,31 @@ class PropriétéControleur(private val service: PropriétéService) {
     }
 
     @Operation(
+        summary = "Rechercher des propriétés par critères",
+        description = "Permet de rechercher des propriétés en fonction de la capacité maximale, du prix, de l'adresse et des dates de disponibilités.",
+        operationId = "chercherPropriétésParCritères",
+        responses = [
+            ApiResponse(responseCode = "200", description = "Les propriétés correspondant aux critères ont été retournées."),
+            ApiResponse(responseCode = "404", description = "Aucune propriété trouvée avec les critères spécifiés."),
+            ApiResponse(responseCode = "400", description = "Les critères de recherche sont invalides."),
+            ApiResponse(responseCode = "401", description = "Non authentifié."),
+            ApiResponse(responseCode = "403", description = "Non autorisé à accéder à cette ressource.")
+        ]
+    )
+    @GetMapping(value = ["/propriétés/recherche"], produces = ["application/json"])
+    fun chercherPropriétésParCritères(
+        @RequestParam(required = false) capacitéMax: Int?,
+        @RequestParam(required = false) prixParNuit: Double?,
+        @RequestParam(required = false) adresse: String?,
+        @RequestParam(required = false) dateDebut: LocalDate?,
+        @RequestParam(required = false) dateFin: LocalDate?
+    ): ResponseEntity<List<Propriété>> {
+        val résultats = service.chercherPropriétésParCritères(capacitéMax, prixParNuit, adresse, dateDebut, dateFin)
+        return ResponseEntity.ok(résultats)
+    }
+
+
+    @Operation(
         summary = "Créer une nouvelle propriété.",
         description = "Ajoute une nouvelle propriété dans le système.",
         operationId = "creerPropriete",

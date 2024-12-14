@@ -142,6 +142,53 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
         return db.query(query, { rs, _ -> rs.getString("photo") }, id)
     }
 
+    override fun chercherParCritères(
+        capacitéMax: Int?,
+        prixParNuit: Double?,
+        adresse: String?,
+        dateDebut: LocalDate?,
+        dateFin: LocalDate?
+    ): List<Propriété> {
+        val sql = StringBuilder(
+            """
+            SELECT DISTINCT Propriete.*, Utilisateur.*
+            FROM Propriete
+            JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id
+            LEFT JOIN datesDisponibles ON Propriete.id = datesDisponibles.proprieteId
+            WHERE 1=1
+            """
+        )
+        val paramètres = mutableListOf<Any>()
+
+        capacitéMax?.let {
+            sql.append(" AND capaciteMax >= ?")
+            paramètres.add(it)
+        }
+
+        prixParNuit?.let {
+            sql.append(" AND prixParNuit <= ?")
+            paramètres.add(it)
+        }
+
+        adresse?.let {
+            sql.append(" AND adresse LIKE ?")
+            paramètres.add("%$it%")
+        }
+
+        if (dateDebut != null && dateFin != null) {
+            sql.append(" AND (datesDisponibles.dateDebut <= ? AND (datesDisponibles.dateFin >= ? OR datesDisponibles.dateFin IS NULL))")
+            paramètres.add(dateFin)
+            paramètres.add(dateDebut)
+        }
+
+        val propriétés = db.query(sql.toString(), propriétéMapper, *paramètres.toTypedArray())
+
+        assignerDonnéesLiéesAuxPropriétés(propriétés)
+
+        return propriétés
+    }
+
+
     override fun ajouter(propriete: Propriété): Propriété? {
         val sql = """
             INSERT INTO Propriete (
