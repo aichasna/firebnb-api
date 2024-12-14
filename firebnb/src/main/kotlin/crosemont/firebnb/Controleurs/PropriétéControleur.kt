@@ -1,6 +1,6 @@
 package crosemont.firebnb.Controleurs
 
-import crosemont.firebnb.Exceptions.RessourceInexistanteException
+import crosemont.firebnb.Controleurs.Exceptions.RessourceInexistanteException
 import crosemont.firebnb.Propriété
 import crosemont.firebnb.Services.PropriétéService
 import org.springframework.http.HttpStatus

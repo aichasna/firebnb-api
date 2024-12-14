@@ -9,7 +9,6 @@ import org.springframework.stereotype.Repository
 import java.sql.ResultSet
 import java.time.LocalDate
 import java.sql.PreparedStatement
-
 @Repository
 @Primary
 class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
@@ -44,7 +43,7 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
         )
     }
     
-    override fun chercherTous(): List<Propriété> {
+  override fun chercherTous(): List<Propriété> {
         val propertiesQuery = """
             SELECT * 
             FROM Propriete
@@ -99,6 +98,7 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             )
             it.photos = photos
         }
+
         property?.let {
             val datesQuery = "SELECT dateDebut, dateFin FROM datesDisponibles WHERE proprieteId = ?"
             val dates = db.query(
