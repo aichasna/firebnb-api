@@ -14,8 +14,7 @@ import crosemont.firebnb.Controleurs.Exceptions.RessourceInexistanteException
 import crosemont.firebnb.Controleurs.Exceptions.ConflitAvecUneRessourceExistanteException
 import crosemont.firebnb.Controleurs.Exceptions.RequeteMalFormuleException
 import crosemont.firebnb.Controleurs.Exceptions.OpérationNonAutoriséeException
-
-
+import crosemont.firebnb.Controleurs.Exceptions.JetonNonValideException
 
 @Service
 class UtilisateurService( val dao: UtilisateursDAO) {
@@ -34,14 +33,14 @@ class UtilisateurService( val dao: UtilisateursDAO) {
       val utilisateur = dao.chercherParId(id_utilisateur)
       ?: throw RessourceInexistanteException("Utilisateur avec l'ID $id_utilisateur n'existe pas.")
 
-      val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
-      ?: throw OpérationNonAutoriséeException("Votre jeton d'accès n'est pas autorisé.")
+      val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
+      ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
       if (utilisateur.email != courrielAuthentification) {
           throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation pour accéder aux réservations de cet utilisateur.")
       }
 
-      val reservations = dao.chercherReservationsParUtilisateur(utilisateurConnecté.id) 
+      val reservations = dao.chercherReservationsParUtilisateur(id_utilisateur) 
       ?: throw RessourceInexistanteException("Erreur lors de la récupération des réservations.")
   
       return reservations
@@ -54,31 +53,23 @@ class UtilisateurService( val dao: UtilisateursDAO) {
         ?: throw RessourceInexistanteException("Utilisateur avec l'ID $id_utilisateur n'existe pas.")
 
     // Étape 2 : Récupérer le courriel depuis le JWT
-    val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
-        ?: throw OpérationNonAutoriséeException("Votre jeton d'accès n'est pas autorisé.")
+    val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
+        ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
-    // Étape 3 : Chercher l'utilisateur connecté par courriel
-    val utilisateurConnecté = dao.chercherParEmail(courrielAuthentification)
-        ?: throw RessourceInexistanteException("Utilisateur avec le courriel $courrielAuthentification n'existe pas.")
-
-    // Étape 4 : Vérification des permissions
-    if (utilisateur.id != utilisateurConnecté.id) {
-        throw OpérationNonAutoriséeException("Vous n'êtes pas autorisé à accéder aux réservations de cet utilisateur.")
-    }
     if (utilisateur.email != courrielAuthentification) {
         throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation pour accéder aux réservations de cet utilisateur.")
     }
 
     // Étape 5 : Chercher la réservation par ID
-    val reservation = dao.chercherUneReservationParUtilisateur(utilisateurConnecté.id, id_reservation)
-        ?: throw RessourceInexistanteException("Réservation avec l'ID $id_reservation n'existe pas pour l'utilisateur avec l'ID ${utilisateurConnecté.id}.")
+    val reservation = dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)
+        ?: throw RessourceInexistanteException("Réservation avec l'ID $id_reservation n'existe pas pour l'utilisateur avec l'ID ${id_utilisateur}.")
 
     return reservation
 }
     //à voir avec la prof
     fun ajouter(utilisateur: Utilisateur, jeton: Jwt): Utilisateur {
       val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
-        ?: throw OpérationNonAutoriséeException("Votre jeton d'accès n'est pas autorisé.")
+        ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
         
       if(utilisateur.email != null && utilisateur.email != courrielAuthentification) throw RequeteMalFormuleException("Vous devez créer votre profil avec la même adresse courriel que celle que vous utilisez pour l'authentification.")
       if(dao.chercherParEmail(courrielAuthentification) != null) throw ConflitAvecUneRessourceExistanteException("L'email $courrielAuthentification existe déjà")
@@ -88,14 +79,18 @@ class UtilisateurService( val dao: UtilisateursDAO) {
 
     //@PreAuthorize("hasAuthority('modifier:profil')") //admin, utilisateur en utilisant son jeton
     fun modifier(id_utilisateur: Int, utilisateur: Utilisateur,jeton: Jwt): Utilisateur {
-
+      chercherParId(id_utilisateur)
       val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
-      ?: throw OpérationNonAutoriséeException("Votre jeton d'accès n'est pas autorisé.")
+      ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
-      if(dao.chercherParEmail(courrielAuthentification)==null) throw RessourceInexistanteException("Utilisateur avec le courriel $courrielAuthentification n'existe pas.")
+      val utilisateurConnecté = dao.chercherParEmail(courrielAuthentification)?:throw RessourceInexistanteException("Utilisateur avec le courriel $courrielAuthentification n'est pas enregistré dans le service.")
       
-      if (utilisateur.email != courrielAuthentification) {
+      if (utilisateurConnecté.id != id_utilisateur) {
         throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation ne modifier cet utilisateur.")
+    }
+
+      if (utilisateur.email != courrielAuthentification ) {
+        throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation ne modifier votre email.")
     }
       return dao.modifier(id_utilisateur, utilisateur)?: throw RequeteMalFormuleException("Impossible de modifier l'utilisateur")
     }
