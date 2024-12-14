@@ -22,6 +22,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
   @PreAuthorize("hasRole('ROLE_Admin')")
     fun chercherTous(): List<Utilisateur> = dao.chercherTous()
 
+    @PreAuthorize("hasAnyRole('ROLE_Admin', 'ROLE_Proprietaire', 'ROLE_Locataire')")
     fun chercherParId(id: Int): Utilisateur {
       return dao.chercherParId(id)?:  throw RessourceInexistanteException("L'utilisateur $id n'est pas inscrit au service.")  
     }
@@ -46,7 +47,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
       return reservations
   }
 
-   // @PreAuthorize("hasAuthority('chercher:reservation')") //admin, utilisateur en utilisant son jeton 
+  @PreAuthorize("hasAnyRole('ROLE_Admin', 'ROLE_Proprietaire', 'ROLE_Locataire')")
    fun chercherUneReservationParUtilisateur(id_utilisateur: Int, id_reservation: Int, jeton: Jwt): Réservation {
     // Étape 1 : Chercher l'utilisateur par ID
     val utilisateur = dao.chercherParId(id_utilisateur)
@@ -66,7 +67,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
 
     return reservation
 }
-    //à voir avec la prof
+    
     fun ajouter(utilisateur: Utilisateur, jeton: Jwt): Utilisateur {
       val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
         ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
@@ -77,8 +78,8 @@ class UtilisateurService( val dao: UtilisateursDAO) {
       return dao.ajouter(utilisateur) ?: throw RequeteMalFormuleException("Le joueur ${utilisateur.prénom} n'a pas pu être créé.")
     }
 
-    //@PreAuthorize("hasAuthority('modifier:profil')") //admin, utilisateur en utilisant son jeton
-    fun modifier(id_utilisateur: Int, utilisateur: Utilisateur,jeton: Jwt): Utilisateur {
+    @PreAuthorize("hasAnyRole('ROLE_Admin', 'ROLE_Proprietaire', 'ROLE_Locataire')")
+      fun modifier(id_utilisateur: Int, utilisateur: Utilisateur,jeton: Jwt): Utilisateur {
       chercherParId(id_utilisateur)
       val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
       ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
@@ -95,7 +96,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
       return dao.modifier(id_utilisateur, utilisateur)?: throw RequeteMalFormuleException("Impossible de modifier l'utilisateur")
     }
 
-   // @PreAuthorize("hasAuthority('effacer:profil')") //admin, utilisateur en utilisant son jeton
+    @PreAuthorize("hasAnyRole('ROLE_Admin', 'ROLE_Proprietaire', 'ROLE_Locataire')")
     fun effacer(id_utilisateur: Int,jeton: Jwt) {
 		val utilisateur = chercherParId(id_utilisateur)
 
