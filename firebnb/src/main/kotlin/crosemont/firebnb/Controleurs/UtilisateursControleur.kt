@@ -49,7 +49,7 @@ class UtilisateursController(val service: UtilisateurService) {
         value = ["/utilisateurs"],
         consumes = ["application/json"],
         produces = ["application/json"])
-    fun creerUtilisateur(@RequestBody utilisateur : Utilisateur): ResponseEntity<Utilisateur> = ResponseEntity.status(HttpStatus.CREATED).body(service.ajouter(utilisateur))
+    fun creerUtilisateur(@RequestBody utilisateur : Utilisateur, @AuthenticationPrincipal jeton: Jwt): ResponseEntity<Utilisateur> = ResponseEntity.status(HttpStatus.CREATED).body(service.ajouter(utilisateur,jeton))
         
     @Operation(
         summary = "Obtenir un utilisateur par son id.",
@@ -120,7 +120,7 @@ class UtilisateursController(val service: UtilisateurService) {
         value = ["/utilisateurs/{id}"],
         consumes = ["application/json"],
         produces = ["application/json"])
-    fun modifierUtilisateur(@PathVariable id: Int,@RequestBody utilisateur: Utilisateur): ResponseEntity<Utilisateur> = ResponseEntity.ok(service.modifier(id,utilisateur))
+    fun modifierUtilisateur(@PathVariable id: Int,@RequestBody utilisateur: Utilisateur, @AuthenticationPrincipal jeton: Jwt): ResponseEntity<Utilisateur> = ResponseEntity.ok(service.modifier(id,utilisateur,jeton))
 
     @Operation(
         summary = "supprimer un utilisateur.",
@@ -137,8 +137,8 @@ class UtilisateursController(val service: UtilisateurService) {
     @DeleteMapping(
         value = ["/utilisateurs/{id}"]
     )
-    fun supprimerUtilisateur(@PathVariable id: Int): ResponseEntity<Void> {
-            service.effacer(id)
+    fun supprimerUtilisateur(@PathVariable id: Int, @AuthenticationPrincipal jeton: Jwt): ResponseEntity<Void> {
+            service.effacer(id,jeton)
             return  ResponseEntity.noContent().build()
 }
 }

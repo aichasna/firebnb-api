@@ -10,6 +10,7 @@ import crosemont.firebnb.Controleurs.Exceptions.RessourceInexistanteException
 import crosemont.firebnb.Controleurs.Exceptions.RequeteMalFormuleException
 import crosemont.firebnb.Controleurs.Exceptions.ConflitAvecUneRessourceExistanteException
 import crosemont.firebnb.Controleurs.Exceptions.OpérationNonAutoriséeException
+import crosemont.firebnb.Controleurs.Exceptions.JetonNonValideException
 import MessageErreur
 
 @RestControllerAdvice
@@ -34,5 +35,10 @@ class GestionnaireExceptionsControleur() {
     @ResponseStatus(code = HttpStatus.FORBIDDEN)
     fun OpérationNonAutoriséeException(exception: OpérationNonAutoriséeException, requête: WebRequest): MessageErreur =
                 MessageErreur(HttpStatus.FORBIDDEN.value(), LocalDateTime.now(), exception.message, requête.getDescription(false))
+
+    @ExceptionHandler(JetonNonValideException::class)
+    @ResponseStatus(code = HttpStatus.UNAUTHORIZED)
+    fun OpérationNonAutoriséeException(exception: JetonNonValideException, requête: WebRequest): MessageErreur =
+                MessageErreur(HttpStatus.UNAUTHORIZED.value(), LocalDateTime.now(), exception.message, requête.getDescription(false))
 
 }

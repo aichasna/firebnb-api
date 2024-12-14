@@ -2,9 +2,10 @@ package crosemont.firebnb.DAO
 import crosemont.firebnb.Propriété
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Modeles.Réservation
-
+import java.sql.ResultSet
 import crosemont.firebnb.DAO.UtilisateursDAO
 import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.jdbc.core.RowMapper
 import org.springframework.stereotype.Repository
 import org.springframework.context.annotation.Primary
 import java.time.LocalDate
@@ -12,8 +13,7 @@ import java.time.LocalDate
 @Repository
 @Primary
 class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
-
-    override fun chercherTous(): List<Utilisateur> = db.query("SELECT * FROM Utilisateur") { resultat, _ ->
+    private val utilisateurMapper = RowMapper<Utilisateur> { resultat: ResultSet, _ ->
         Utilisateur(
             id = resultat.getInt("id"),
             nom = resultat.getString("nom"),
@@ -28,6 +28,7 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
             dateCréation = resultat.getObject("dateCreation", LocalDate::class.java)
         )
     }
+    override fun chercherTous(): List<Utilisateur> = db.query("SELECT * FROM Utilisateur",utilisateurMapper)
 
     override fun chercherParId(id: Int): Utilisateur? {
         return db.query("SELECT * FROM Utilisateur WHERE id = ?", arrayOf(id)) { resultat, _ ->
