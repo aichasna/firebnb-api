@@ -1,5 +1,4 @@
 package crosemont.firebnb.DAO
-import crosemont.firebnb.DateDisponible
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Propriété
 import crosemont.firebnb.DateDisponible
