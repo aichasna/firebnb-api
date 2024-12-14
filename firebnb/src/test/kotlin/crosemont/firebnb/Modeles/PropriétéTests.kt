@@ -1,7 +1,14 @@
 package crosemont.firebnb.Modeles
 
-import org.junit.jupiter.api.Test
 import org.springframework.boot.test.context.SpringBootTest
+import java.time.LocalDate
+import org.junit.jupiter.api.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlin.test.assertFalse
+import crosemont.firebnb.DateDisponible
+import crosemont.firebnb.Propriété
 
 @SpringBootTest
 class PropriétéTests {
@@ -11,15 +18,15 @@ class PropriétéTests {
         val propriétaire = Utilisateur(
             id = 1,
             nom = "John",
-            prenom = "Doe",
+            prénom = "Doe",
             email = "johndoe@example.com",
             motDePasse = "securepassword",
-            telephone = "1234567890",
+            téléphone = "1234567890",
             role = Utilisateur.Role.PROPRIÉTAIRE,
             scoreSatisfaction = 4.5,
             anneeNaissance = 1985,
             sexe = Utilisateur.Sexe.HOMME,
-            dateCreation = LocalDate.of(2022, 1, 1)
+            dateCréation = LocalDate.of(2022, 1, 1)
         )
 
         val propriété = Propriété(
@@ -57,15 +64,15 @@ class PropriétéTests {
         val propriétaire = Utilisateur(
             id = 2,
             nom = "Alice",
-            prenom = "Smith",
+            prénom = "Smith",
             email = "alicesmith@example.com",
             motDePasse = "securepassword",
-            telephone = "9876543210",
+            téléphone = "9876543210",
             role = Utilisateur.Role.PROPRIÉTAIRE,
             scoreSatisfaction = 5.0,
             anneeNaissance = 1990,
             sexe = Utilisateur.Sexe.FEMME,
-            dateCreation = LocalDate.of(2023, 5, 1)
+            dateCréation = LocalDate.of(2023, 5, 1)
         )
 
         val propriété = Propriété(
@@ -120,15 +127,15 @@ class PropriétéTests {
             propriétaire = Utilisateur(
                 id = 3,
                 nom = "Bob",
-                prenom = "Marley",
+                prénom = "Marley",
                 email = "bobmarley@example.com",
                 motDePasse = "securepassword",
-                telephone = "5551234567",
+                téléphone = "5551234567",
                 role = Utilisateur.Role.PROPRIÉTAIRE,
                 scoreSatisfaction = 4.9,
                 anneeNaissance = 1980,
                 sexe = Utilisateur.Sexe.HOMME,
-                dateCreation = LocalDate.of(2021, 6, 1)
+                dateCréation = LocalDate.of(2021, 6, 1)
             )
         )
 
@@ -155,15 +162,15 @@ class PropriétéTests {
             propriétaire = Utilisateur(
                 id = 4,
                 nom = "Sophia",
-                prenom = "Loren",
+                prénom = "Loren",
                 email = "sophialoren@example.com",
                 motDePasse = "securepassword",
-                telephone = "1239876543",
+                téléphone = "1239876543",
                 role = Utilisateur.Role.PROPRIÉTAIRE,
                 scoreSatisfaction = 4.7,
                 anneeNaissance = 1975,
                 sexe = Utilisateur.Sexe.FEMME,
-                dateCreation = LocalDate.of(2020, 8, 1)
+                dateCréation = LocalDate.of(2020, 8, 1)
             )
         )
 

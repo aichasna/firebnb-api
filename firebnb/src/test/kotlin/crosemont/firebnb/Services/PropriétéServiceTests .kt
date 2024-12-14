@@ -1,12 +1,15 @@
 package crosemont.firebnb.Services
 
 import crosemont.firebnb.DAO.PropriétéDAO
-import crosemont.firebnb.Exceptions.ConflitAvecUneRessourceExistanteException
 import crosemont.firebnb.Exceptions.RessourceInexistanteException
 import crosemont.firebnb.Exceptions.ValidationException
 import crosemont.firebnb.Propriété
+import crosemont.firebnb.Modeles.Utilisateur
+import crosemont.firebnb.DateDisponible
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 import org.mockito.Mock
+import org.mockito.InjectMocks
 import org.mockito.Mockito
 import org.mockito.kotlin.any
 import org.mockito.kotlin.eq
@@ -16,22 +19,49 @@ import java.time.LocalDate
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
+
 @ExtendWith(MockitoExtension::class)
 class PropriétéServiceTests {
 
     @Mock
     lateinit var mockPropriétéDAO: PropriétéDAO
 
-    val service = PropriétéService(mockPropriétéDAO)
+    @InjectMocks
+    lateinit var service: PropriétéService
 
     val propriétéTest = Propriété(
         id = 1,
         titre = "Appartement",
+        description = "Spacious apartment",
         adresse = "123 Rue Exemple",
+        nbChambres = 2,
+        nbSallesDeBain = 1,
+        capacitéMax = 4,
         prixParNuit = 100.0,
-        équipements = listOf("WiFi", "Télévision"),
-        datesDisponibles = listOf(DateDisponible(LocalDate.now(), LocalDate.now().plusDays(1)))
+        photos = listOf("photo1.jpg", "photo2.jpg"),
+        equipements = listOf("WiFi", "Télévision"),
+        datesDisponibles = listOf(
+            DateDisponible(
+                dateDebut = LocalDate.now(),
+                dateFin = LocalDate.now().plusDays(1)
+            )
+        ),
+        animauxAcceptes = true,
+        propriétaire = Utilisateur(
+            id = 1,
+            nom = "John",
+            prénom = "Doe",
+            email = "johndoe@example.com",
+            motDePasse = "securepassword",
+            téléphone = "1234567890",
+            role = Utilisateur.Role.PROPRIÉTAIRE,
+            scoreSatisfaction = 4.5,
+            anneeNaissance = 1985,
+            sexe = Utilisateur.Sexe.HOMME,
+            dateCréation = LocalDate.of(2022, 1, 1)
+        )
     )
+
 
     @Test
     fun `Étant donné qu'une propriété existe, lorsque je cherche la propriété par ID, alors j'obtiens la propriété correspondante`() {
@@ -51,9 +81,13 @@ class PropriétéServiceTests {
         Mockito.doReturn(null).`when`(mockPropriétéDAO).chercherParId(2)
 
         // Lorsque
-        assertFailsWith<RessourceInexistanteException> {
+        val exception = assertThrows<RessourceInexistanteException> {
             service.chercherPropriétéParId(2)
         }
+
+        // Alors
+        assertEquals("La propriété avec l'ID 2 n'existe pas.", exception.message)
+    }
     }
 
     @Test
@@ -182,4 +216,5 @@ class PropriétéServiceTests {
             service.effacerPropriété(1)
         }
     }
+
 }

@@ -16,44 +16,52 @@ import org.springframework.security.access.prepost.PreAuthorize
 @RequestMapping("\${api.base-path:}")
 @Tag(
     name = "Propriété",
-    description = "Points d'accès aux ressources liées aux propriétés du service."
+    description = "Points d'accès pour gérer les propriétés dans le service."
 )
 class PropriétéControleur(private val service: PropriétéService) {
 
     @Operation(
         summary = "Obtenir la liste des propriétés.",
-        description = "Retourne la liste de toutes les propriétés disponibles à la location.",
+        description = "Retourne toutes les propriétés disponibles à la location.",
         operationId = "obtenirProprietes",
         responses = [
-            ApiResponse(responseCode = "200", description = "Une liste de propriétés a été retournée."),
-        ])
+            ApiResponse(responseCode = "200", description = "Liste des propriétés retournée."),
+            ApiResponse(responseCode = "401", description = "Non authentifié."),
+            ApiResponse(responseCode = "403", description = "Non autorisé à accéder à cette ressource.")
+        ]
+    )
     @GetMapping(value = ["/propriétés"], produces = ["application/json"])
-    @PreAuthorize("hasAuthority('read:proprietes')")
-    fun ObtenirPropriétés(): ResponseEntity<List<Propriété>>{
+    fun ObtenirPropriétés(): ResponseEntity<List<Propriété>> {
         return ResponseEntity.ok(service.chercherToutesLesPropriétés())
     }
 
     @Operation(
-        summary = "Obtenir une propriété par son ID.",
-        description = "Retourne les informations d'une propriété en la cherchant par son ID.",
-        operationId = "afficherProprieteParId",
+        summary = "Obtenir une propriété par ID.",
+        description = "Retourne les informations d'une propriété spécifique par son ID.",
+        operationId = "obtenirProprieteParId",
         responses = [
             ApiResponse(responseCode = "200", description = "La propriété a été trouvée."),
-            ApiResponse(responseCode = "404", description = "La propriété recherchée n'existe pas.")
-        ])
+            ApiResponse(responseCode = "404", description = "La propriété n'existe pas."),
+            ApiResponse(responseCode = "401", description = "Non authentifié."),
+            ApiResponse(responseCode = "403", description = "Non autorisé à accéder à cette ressource.")
+        ]
+    )
     @GetMapping(value = ["/propriétés/{id}"], produces = ["application/json"])
-    @PreAuthorize("hasAuthority('read:propriete')")
     fun ObtenirPropriétéParId(@PathVariable id: Int): ResponseEntity<Propriété> {
         return ResponseEntity.ok(service.chercherPropriétéParId(id))
     }
 
     @Operation(
-        summary = "Obtenir des propriétés par prix par nuit.",
-        description = "Retourne des propriétés filtrées par prix par nuit.",
+        summary = "Filtrer les propriétés par prix par nuit.",
+        description = "Retourne les propriétés dont le prix par nuit est inférieur ou égal à la valeur spécifiée.",
         operationId = "obtenirProprietesParPrix",
         responses = [
-            ApiResponse(responseCode = "200", description = "Les propriétés ont été filtrées par prix.")
-        ])
+            ApiResponse(responseCode = "200", description = "Liste des propriétés filtrée par prix."),
+            ApiResponse(responseCode = "400", description = "Requête mal formulée."),
+            ApiResponse(responseCode = "401", description = "Non authentifié."),
+            ApiResponse(responseCode = "403", description = "Non autorisé à accéder à cette ressource.")
+        ]
+    )
     @GetMapping(value = ["/propriétés"], params = ["prixParNuit"], produces = ["application/json"])
     fun ObtenirPropriétéParPrix(@RequestParam prixParNuit: Double): ResponseEntity<List<Propriété>> {
         val proprietes = service.chercherPropriétéParPrix(prixParNuit)
@@ -61,81 +69,91 @@ class PropriétéControleur(private val service: PropriétéService) {
     }
 
     @Operation(
-        summary = "Obtenir les propriétés par équipements.",
-        description = "Retourne les propriétés qui contiennent des équipements spécifiques.",
-        operationId = "obtenirPropriétésParEquipements",
+        summary = "Filtrer les propriétés par équipements.",
+        description = "Retourne les propriétés contenant des équipements spécifiques.",
+        operationId = "obtenirProprietesParEquipements",
         responses = [
             ApiResponse(responseCode = "200", description = "Liste des propriétés avec les équipements spécifiés."),
-            ApiResponse(responseCode = "404", description = "Aucune propriété trouvée avec les équipements spécifiés."),
-            ApiResponse(responseCode = "400", description = "La requête est mal formulée.")
+            ApiResponse(responseCode = "404", description = "Aucune propriété trouvée avec ces équipements."),
+            ApiResponse(responseCode = "401", description = "Non authentifié."),
+            ApiResponse(responseCode = "403", description = "Non autorisé à accéder à cette ressource.")
         ]
     )
     @GetMapping(value = ["/propriétés"], params = ["equipements"], produces = ["application/json"])
-    fun obtenirPropriétésParEquipements(@RequestParam equipements: String): ResponseEntity<List<Propriété>> {
+    fun ObtenirPropriétésParEquipements(@RequestParam equipements: String): ResponseEntity<List<Propriété>> {
         val proprietes = service.chercherPropriétéParÉquipements(equipements)
         return ResponseEntity.ok(proprietes)
     }
 
     @Operation(
-        summary = "Obtenir les propriétés par disponibilité.",
-        description = "Retourne les propriétés disponibles à la réservation.",
-        operationId = "obtenirPropriétésParDisponible",
+        summary = "Filtrer les propriétés par disponibilité.",
+        description = "Retourne les propriétés disponibles entre les dates spécifiées.",
+        operationId = "obtenirProprietesParDisponibilites",
         responses = [
             ApiResponse(responseCode = "200", description = "Liste des propriétés disponibles."),
-            ApiResponse(responseCode = "404", description = "Aucune propriété trouvée avec la disponibilité spécifiée."),
-            ApiResponse(responseCode = "400", description = "La requête est mal formulée.")
+            ApiResponse(responseCode = "404", description = "Aucune propriété trouvée pour cette période."),
+            ApiResponse(responseCode = "400", description = "Requête mal formulée."),
+            ApiResponse(responseCode = "401", description = "Non authentifié."),
+            ApiResponse(responseCode = "403", description = "Non autorisé à accéder à cette ressource.")
         ]
     )
-    @GetMapping( value = ["/propriétés"], params = ["dateDebut", "dateFin"], produces = ["application/json"])
-    fun obtenirPropriétésParDisponibilités(@RequestParam dateDebut: LocalDate, @RequestParam dateFin: LocalDate): ResponseEntity<List<Propriété>> {
+    @GetMapping(value = ["/propriétés"], params = ["dateDebut", "dateFin"], produces = ["application/json"])
+    fun ObtenirPropriétésParDisponibilites(
+        @RequestParam dateDebut: LocalDate,
+        @RequestParam dateFin: LocalDate
+    ): ResponseEntity<List<Propriété>> {
         val propriétés = service.chercherDisponibilitésParPropriété(dateDebut, dateFin)
         return ResponseEntity.ok(propriétés)
     }
 
-
     @Operation(
         summary = "Créer une nouvelle propriété.",
-        description = "Crée une nouvelle propriété dans le système.",
+        description = "Ajoute une nouvelle propriété dans le système.",
         operationId = "creerPropriete",
         responses = [
-            ApiResponse(responseCode = "201", description = "La propriété a été créée."),
-            ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
-        ])
-    @PostMapping(value= ["/propriétés"], consumes = ["application/json"], produces = ["application/json"])
-    @PreAuthorize("hasAuthority('create:propriete')")
-    fun CréerPropriété(@RequestBody propriete: Propriété): ResponseEntity<Propriété> {
+            ApiResponse(responseCode = "201", description = "Propriété créée avec succès."),
+            ApiResponse(responseCode = "400", description = "Requête mal formulée."),
+            ApiResponse(responseCode = "401", description = "Non authentifié."),
+            ApiResponse(responseCode = "403", description = "Non autorisé à effectuer cette action.")
+        ]
+    )
+    @PostMapping(value = ["/propriétés"], consumes = ["application/json"], produces = ["application/json"])
+    fun CreerPropriete(@RequestBody propriete: Propriété): ResponseEntity<Propriété> {
         val nouvellePropriete = service.ajouterPropriété(propriete)
         return ResponseEntity.status(HttpStatus.CREATED).body(nouvellePropriete)
     }
 
     @Operation(
         summary = "Mettre à jour une propriété existante.",
-        description = "Met à jour les informations d'une propriété selon son ID.",
+        description = "Modifie les informations d'une propriété existante.",
         operationId = "majPropriete",
         responses = [
-            ApiResponse(responseCode = "200", description = "Les informations de la propriété ont été mises à jour."),
-            ApiResponse(responseCode = "404", description = "La propriété n'existe pas."),
-            ApiResponse(responseCode = "400", description = "La requête est mal formulée.")
-        ])
+            ApiResponse(responseCode = "200", description = "Propriété mise à jour avec succès."),
+            ApiResponse(responseCode = "404", description = "Propriété introuvable."),
+            ApiResponse(responseCode = "400", description = "Requête mal formulée."),
+            ApiResponse(responseCode = "401", description = "Non authentifié."),
+            ApiResponse(responseCode = "403", description = "Non autorisé à effectuer cette action.")
+        ]
+    )
     @PutMapping(value = ["/propriétés/{id}"], consumes = ["application/json"], produces = ["application/json"])
-    @PreAuthorize("hasAuthority('update:propriete')")
-    fun MajPropriété(@PathVariable id: Int, @RequestBody propriete: Propriété): ResponseEntity<Propriété> {
+    fun MajPropriete(@PathVariable id: Int, @RequestBody propriete: Propriété): ResponseEntity<Propriété> {
         return ResponseEntity.ok(service.modifierPropriété(id, propriete))
     }
 
     @Operation(
         summary = "Supprimer une propriété.",
-        description = "Supprime une propriété en utilisant son ID.",
+        description = "Supprime une propriété existante par son ID.",
         operationId = "supprimerPropriete",
         responses = [
-            ApiResponse(responseCode = "204", description = "La propriété a été supprimée."),
-            ApiResponse(responseCode = "404", description = "La propriété n'existe pas.")
-        ])
+            ApiResponse(responseCode = "204", description = "Propriété supprimée avec succès."),
+            ApiResponse(responseCode = "404", description = "Propriété introuvable."),
+            ApiResponse(responseCode = "401", description = "Non authentifié."),
+            ApiResponse(responseCode = "403", description = "Non autorisé à effectuer cette action.")
+        ]
+    )
     @DeleteMapping(value = ["/propriétés/{id}"], produces = ["application/json"])
-    @PreAuthorize("hasAuthority('delete:propriete')")
-    fun supprimerPropriété(@PathVariable id: Int): ResponseEntity<Void> {
+    fun SupprimerPropriete(@PathVariable id: Int): ResponseEntity<Void> {
         service.effacerPropriété(id)
         return ResponseEntity.noContent().build()
     }
-
 }

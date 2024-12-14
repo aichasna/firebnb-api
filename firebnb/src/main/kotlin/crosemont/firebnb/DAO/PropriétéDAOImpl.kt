@@ -12,12 +12,11 @@ import java.time.LocalDate
 import java.sql.PreparedStatement
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource
-import java.util.Base64
 
 @Repository
 @Primary
-class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
-    
+class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
+
     private val namedDb = NamedParameterJdbcTemplate(db)
 
     private val propriétéMapper = RowMapper<Propriété> { resultat: ResultSet, _ ->
@@ -49,7 +48,7 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             datesDisponibles = emptyList()
         )
     }
-    
+
     override fun chercherTous(): List<Propriété> {
         val propriétés = db.query(
             "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id",
@@ -60,7 +59,6 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
 
         return propriétés
     }
-    
 
     override fun chercherParId(id: Int): Propriété? {
         val propriété = db.query(
@@ -73,7 +71,7 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             assignerDonnéesLiéesAuxPropriétés(listOf(propriété))
         }
 
-        return propriété    
+        return propriété
     }
 
     override fun chercherParType(type: String): List<Propriété> {
@@ -82,12 +80,11 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             propriétéMapper,
             type
         )
-    
+
         assignerDonnéesLiéesAuxPropriétés(propriétés)
-    
+
         return propriétés
     }
-    
 
     override fun chercherDisponibilitésParPropriété(dateDebutRecherche: LocalDate, dateFinRecherche: LocalDate): List<Propriété> {
         val propriétés = db.query(
@@ -102,12 +99,11 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             dateFinRecherche,
             dateDebutRecherche
         )
-    
+
         assignerDonnéesLiéesAuxPropriétés(propriétés)
-    
+
         return propriétés
     }
-    
 
     override fun chercherParAdresse(adresseRecherche: String): List<Propriété> {
         val propriétés = db.query(
@@ -115,12 +111,11 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             propriétéMapper,
             "%$adresseRecherche%"
         )
-    
+
         assignerDonnéesLiéesAuxPropriétés(propriétés)
-    
+
         return propriétés
     }
-    
 
     override fun chercherParPrix(prixParNuit: Double): List<Propriété> {
         val propriétés = db.query(
@@ -128,12 +123,11 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             propriétéMapper,
             prixParNuit
         )
-    
+
         assignerDonnéesLiéesAuxPropriétés(propriétés)
-    
+
         return propriétés
     }
-    
 
     override fun chercherParEquipements(equipements: String): List<Propriété> {
         return db.query(
@@ -143,9 +137,9 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
         )
     }
 
-    override fun obtenirPhotosPropriété(id: Int): List<ByteArray> {
-        val query = "SELECT photo FROM photos JOIN Utilisateur ON Propriete.utilisateurId  = Utilisateur.id WHERE proprieteId = ?"
-        return db.query(query, { rs, _ -> rs.getBytes("photo") }, id)
+    override fun obtenirPhotosPropriété(id: Int): List<String> {
+        val query = "SELECT photo FROM photos WHERE proprieteId = ?"
+        return db.query(query, { rs, _ -> rs.getString("photo") }, id)
     }
 
     override fun ajouter(propriete: Propriété): Propriété? {
@@ -162,7 +156,7 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             ps.setString(2, propriete.description)
             ps.setString(3, propriete.adresse)
             ps.setInt(4, propriete.nbChambres)
-            ps.setInt(5, propriete.nbSallesDeBain ?: 0) 
+            ps.setInt(5, propriete.nbSallesDeBain ?: 0)
             ps.setInt(6, propriete.capacitéMax)
             ps.setDouble(7, propriete.prixParNuit)
             ps.setBoolean(8, propriete.animauxAcceptes)
@@ -170,7 +164,8 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             ps
         }
 
-        val proprieteId = db.queryForObject("SELECT LAST_INSERT_ID()", Int::class.java) ?: throw RuntimeException("Échec de la récupération de l'ID")
+        val proprieteId = db.queryForObject("SELECT LAST_INSERT_ID()", Int::class.java)
+            ?: throw RuntimeException("Échec de la récupération de l'ID")
 
         propriete.equipements?.forEach { equipement ->
             val sqlEquipement = "INSERT INTO equipements (nom, proprieteId) VALUES (?, ?)"
@@ -192,10 +187,8 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
             )
         }
 
-        return propriete.copy(id = proprieteId)    
+        return propriete.copy(id = proprieteId)
     }
-    
-    
 
     override fun modifier(id: Int, propriete: Propriété): Propriété? {
         val nbLignesAffectées = db.update(
@@ -225,25 +218,25 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
         )
 
         println("Rows affected: $nbLignesAffectées")
-    
+
         if (nbLignesAffectées <= 0) {
-            return null 
+            return null
         }
-    
+
         db.update("DELETE FROM equipements WHERE proprieteId = ?", id)
         db.update("DELETE FROM photos WHERE proprieteId = ?", id)
         db.update("DELETE FROM datesDisponibles WHERE proprieteId = ?", id)
-    
+
         propriete.equipements?.forEach { equipement ->
             val sqlEquipement = "INSERT INTO equipements (nom, proprieteId) VALUES (?, ?)"
             db.update(sqlEquipement, equipement, id)
         }
-    
+
         propriete.photos?.forEach { photo ->
             val sqlPhoto = "INSERT INTO photos (photo, proprieteId) VALUES (?, ?)"
             db.update(sqlPhoto, photo, id)
         }
-    
+
         propriete.datesDisponibles?.forEach { dateDisponible ->
             val sqlDate = "INSERT INTO datesDisponibles (dateDebut, dateFin, proprieteId) VALUES (?, ?, ?)"
             db.update(
@@ -253,10 +246,9 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
                 id
             )
         }
-    
+
         return propriete.copy(id = id)
     }
-    
 
     override fun effacer(id: Int) {
         db.update("DELETE FROM equipements WHERE proprieteId = ?", id)
@@ -265,36 +257,26 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
         db.update("DELETE FROM Propriete WHERE id = ?", id)
     }
 
-    /**
-     * Assigne les données liées (équipements, photos, dates disponibles) aux propriétés fournies.
-     *
-     * Cette fonction récupère les équipements, les photos et les dates disponibles associés à chaque propriété
-     * dans la liste fournie, puis les assigne aux propriétés correspondantes. Elle utilise des requêtes batch
-     * pour améliorer l'efficacité en récupérant toutes les données liées en une seule fois au lieu de faire
-     * une requête par propriété.
-     *
-     * @param propriétés La liste des propriétés auxquelles assigner les données liées.
-     */
     private fun assignerDonnéesLiéesAuxPropriétés(propriétés: List<Propriété>) {
         val ids = propriétés.map { it.id }
         if (ids.isEmpty()) {
             return
         }
-    
+
         val params = MapSqlParameterSource("ids", ids)
-    
+
         val equipementsMap = namedDb.query(
             "SELECT proprieteId, nom FROM equipements WHERE proprieteId IN (:ids)",
             params,
             RowMapper { rs, _ -> Pair(rs.getInt("proprieteId"), rs.getString("nom")) }
         ).groupBy({ pair -> pair.first }, { pair -> pair.second })
-    
+
         val photosMap = namedDb.query(
             "SELECT proprieteId, photo FROM photos WHERE proprieteId IN (:ids)",
             params,
-            RowMapper { rs, _ -> Pair(rs.getInt("proprieteId"), rs.getBytes("photo")) }
+            RowMapper { rs, _ -> Pair(rs.getInt("proprieteId"), rs.getString("photo")) }
         ).groupBy({ pair -> pair.first }, { pair -> pair.second })
-    
+
         val datesDisponiblesMap = namedDb.query(
             "SELECT proprieteId, dateDebut, dateFin FROM datesDisponibles WHERE proprieteId IN (:ids)",
             params,
@@ -308,13 +290,11 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO{
                 )
             }
         ).groupBy({ pair -> pair.first }, { pair -> pair.second })
-    
+
         propriétés.forEach { propriété ->
             propriété.equipements = equipementsMap[propriété.id] ?: emptyList()
-            propriété.photos = photosMap[propriété.id]?.map { Base64.getEncoder().encodeToString(it) } ?: emptyList()
+            propriété.photos = photosMap[propriété.id] ?: emptyList()
             propriété.datesDisponibles = datesDisponiblesMap[propriété.id] ?: emptyList()
         }
     }
-    
-
 }
