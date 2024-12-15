@@ -34,7 +34,7 @@ class UtilisateursController(val service: UtilisateurService) {
     @GetMapping(
         value = ["/utilisateurs"],
         produces = ["application/json"])
-    fun obtenirUtilisateurs()  =  ResponseEntity.ok(service.chercherTous())
+    fun obtenirUtilisateurs(): ResponseEntity<List<`Utilisateur`>>  =  ResponseEntity.ok(service.chercherTous())
 
     @Operation(
         summary = "Inscrire un utilisateur.",
