@@ -4,6 +4,7 @@ package crosemont.firebnb.Modeles
 import crosemont.firebnb.Modeles.Utilisateur
 import crosemont.firebnb.Propriété
 import java.time.LocalDate
+import crosemont.firebnb.Exceptions.ValidationException
 
 data class Réservation(
     val id: Int? = null, 
@@ -17,9 +18,14 @@ data class Réservation(
 ) {
 
     init {
-        require(dateArrive.isBefore(dateSortie)) { "La date d'arrivée doit être avant la date de sortie." }
-        require(prix >= 0) { "Le prix ne peut pas être négatif." }
+        if (!dateArrive.isBefore(dateSortie)) {
+            throw ValidationException("La date d'arrivée doit être avant la date de sortie.")
+        }
+        if (prix < 0) {
+            throw ValidationException("Le prix ne peut pas être négatif.")
+        }
     }
+    
 
     enum class Status {
         EN_ATTENTE, ACCEPTÉ, REFUSÉ, COMPLÉTÉ, ANNULÉ
