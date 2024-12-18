@@ -15,6 +15,12 @@ data class Réservation(
     val prix: Double, 
     val status: Status 
 ) {
+
+    init {
+        require(dateArrive.isBefore(dateSortie)) { "La date d'arrivée doit être avant la date de sortie." }
+        require(prix >= 0) { "Le prix ne peut pas être négatif." }
+    }
+
     enum class Status {
         EN_ATTENTE, ACCEPTÉ, REFUSÉ, COMPLÉTÉ, ANNULÉ
     }
