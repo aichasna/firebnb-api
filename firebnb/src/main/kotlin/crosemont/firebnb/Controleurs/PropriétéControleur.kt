@@ -99,8 +99,8 @@ class PropriétéControleur(private val service: PropriétéService) {
     )
     @GetMapping(value = ["/propriétés"], params = ["dateDebut", "dateFin"], produces = ["application/json"])
     fun ObtenirPropriétésParDisponibilites(
-        @RequestParam dateDebut: LocalDate,
-        @RequestParam dateFin: LocalDate
+        @RequestParam dateDebut: Long,
+        @RequestParam dateFin: Long
     ): ResponseEntity<List<Propriété>> {
         val propriétés = service.chercherDisponibilitésParPropriété(dateDebut, dateFin)
         return ResponseEntity.ok(propriétés)
@@ -123,8 +123,8 @@ class PropriétéControleur(private val service: PropriétéService) {
         @RequestParam(required = false) capacitéMax: Int?,
         @RequestParam(required = false) prixParNuit: Double?,
         @RequestParam(required = false) adresse: String?,
-        @RequestParam(required = false) dateDebut: LocalDate?,
-        @RequestParam(required = false) dateFin: LocalDate?
+        @RequestParam(required = false) dateDebut: Long?,
+        @RequestParam(required = false) dateFin: Long?
     ): ResponseEntity<List<Propriété>> {
         val résultats = service.chercherPropriétésParCritères(capacitéMax, prixParNuit, adresse, dateDebut, dateFin)
         return ResponseEntity.ok(résultats)

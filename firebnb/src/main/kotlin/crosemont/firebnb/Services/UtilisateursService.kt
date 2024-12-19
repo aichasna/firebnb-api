@@ -20,7 +20,7 @@ import crosemont.firebnb.Controleurs.Exceptions.JetonNonValideException
 class UtilisateurService( val dao: UtilisateursDAO) {
 
   @PreAuthorize("hasRole('ROLE_Admin')")
-    fun chercherTous(): List<Utilisateur> = dao.chercherTous()
+    fun chercherTous(): List<Utilisateur> = dao.chercherTous()?: throw OpérationNonAutoriséeException("vous n'avez pas le droit de voir d'autres utilisateurs")  
 
     @PreAuthorize("hasAnyRole('ROLE_Admin', 'ROLE_Proprietaire', 'ROLE_Locataire')")
     fun chercherParId(id: Int): Utilisateur {
@@ -35,7 +35,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
       val utilisateur = dao.chercherParId(id_utilisateur)
       ?: throw RessourceInexistanteException("Utilisateur avec l'ID $id_utilisateur n'existe pas.")
 
-      val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
+      val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
       ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
       if (utilisateur.email != courrielAuthentification) {
@@ -55,7 +55,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
         ?: throw RessourceInexistanteException("Utilisateur avec l'ID $id_utilisateur n'existe pas.")
 
     // Étape 2 : Récupérer le courriel depuis le JWT
-    val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
+    val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
         ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
     if (utilisateur.email != courrielAuthentification) {

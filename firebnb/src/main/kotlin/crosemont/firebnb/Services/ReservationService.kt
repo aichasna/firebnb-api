@@ -19,10 +19,10 @@ class ReservationService(private val ReservationDAO: ReservationDAOImpl) {
         return réservation.status == status
     }
     
-    @PreAuthorize("hasAuthority('read:Reservation')")
+    @PreAuthorize("hasAnyRole('ROLE_Proprietaire', 'ROLE_Locataire')")
 fun obtenirReservations(jeton: Jwt): List<Réservation> {
     // Extraire le courriel depuis les claims du jeton
-    val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9028/email"] as? String
+    val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
         ?: throw RequeteMalFormuleException("Votre jeton d'accès ne contient pas les informations nécessaires pour accéder aux réservations.")
 
     // Vérification du courriel
@@ -47,10 +47,10 @@ fun obtenirReservations(jeton: Jwt): List<Réservation> {
 
 
 
-@PreAuthorize("hasAuthority('read:Reservation')")
+@PreAuthorize("hasAnyRole('ROLE_Proprietaire', 'ROLE_Locataire')")
 fun obtenirReservationParId(id: Int, jeton: Jwt): Réservation {
     
-    val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9028/email"] as? String
+    val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
         ?: throw RequeteMalFormuleException("Votre jeton d'accès ne contient pas les informations nécessaires pour accéder aux réservations.")
 
     
@@ -66,14 +66,10 @@ fun obtenirReservationParId(id: Int, jeton: Jwt): Réservation {
 }
 
 
-    
-    
-    
-
-@PreAuthorize("hasAuthority('create:Reservation')")
+@PreAuthorize("hasAnyRole('ROLE_Proprietaire', 'ROLE_Locataire')")
 fun ajouterUneReservation(reservation: Réservation, jeton: Jwt): Réservation {
     
-    val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9028/email"] as? String
+    val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
         ?: throw RequeteMalFormuleException("Votre jeton d'accès ne contient pas les informations nécessaires pour ajouter une réservation.")
     if (reservation.locataire.email != courrielAuthentification) {
         throw RequeteMalFormuleException("Vous ne pouvez pas créer une réservation pour un autre utilisateur.")
@@ -85,10 +81,10 @@ fun ajouterUneReservation(reservation: Réservation, jeton: Jwt): Réservation {
 }
 
 
-@PreAuthorize("hasAuthority('edit:Reservation')")
+@PreAuthorize("hasAnyRole('ROLE_Proprietaire', 'ROLE_Locataire')")
 fun modifierUneReservation(id: Int, reservation: Réservation, jeton: Jwt): Réservation {
     
-    val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9028/email"] as? String
+    val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
         ?: throw RequeteMalFormuleException("Votre jeton d'accès ne contient pas les informations nécessaires pour modifier une réservation.")
     val reservationExistante = ReservationDAO.chercherParID(id)
         ?: throw RessourceInexistanteException("La réservation $id n'existe pas.")
@@ -102,9 +98,9 @@ fun modifierUneReservation(id: Int, reservation: Réservation, jeton: Jwt): Rés
 }
 
 
-@PreAuthorize("hasAuthority('delete:Reservation')")
+@PreAuthorize("hasAnyRole('ROLE_Proprietaire', 'ROLE_Locataire')")
 fun supprimerReservation(id: Int, jeton: Jwt) {
-    val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9028/email"] as? String
+    val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
         ?: throw RequeteMalFormuleException("Votre jeton d'accès ne contient pas les informations nécessaires pour supprimer une réservation.")
     val reservationExistante = ReservationDAO.chercherParID(id)
         ?: throw RessourceInexistanteException("La réservation $id n'existe pas.")
@@ -115,9 +111,9 @@ fun supprimerReservation(id: Int, jeton: Jwt) {
 }
 
 
-    @PreAuthorize("hasAuthority('read:Reservation')")
+@PreAuthorize("hasAnyRole('ROLE_Proprietaire', 'ROLE_Locataire')")
 fun obtenirReservationsParStatus(status: String, jeton: Jwt): List<Réservation> {
-    val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9028/email"] as? String
+    val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
         ?: throw RequeteMalFormuleException("Votre jeton d'accès ne contient pas les informations nécessaires pour accéder aux réservations.")
     val enumStatus = try {
         Réservation.Status.valueOf(status.uppercase())
@@ -135,12 +131,5 @@ fun obtenirReservationsParStatus(status: String, jeton: Jwt): List<Réservation>
     return reservationsPourUtilisateur
 }
 
-
-    
-    
-    
-
-
-    
 
 }

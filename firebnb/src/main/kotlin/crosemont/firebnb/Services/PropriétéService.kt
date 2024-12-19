@@ -31,7 +31,7 @@ class PropriétéService(val propriétéDao: PropriétéDAO) {
     }
 
     @PreAuthorize("hasRole('ROLE_Admin') or hasRole('ROLE_Locataire')") 
-    fun chercherDisponibilitésParPropriété(dateDebutRecherche: LocalDate, dateFinRecherche: LocalDate): List<Propriété> {
+    fun chercherDisponibilitésParPropriété(dateDebutRecherche: Long, dateFinRecherche: Long): List<Propriété> {
         return propriétéDao.chercherDisponibilitésParPropriété(dateDebutRecherche, dateFinRecherche)
     }
 
@@ -66,17 +66,18 @@ class PropriétéService(val propriétéDao: PropriétéDAO) {
     @PreAuthorize("hasRole('ROLE_Admin') or hasRole('ROLE_Propriétaire') or hasRole('ROLE_Locataire')") 
     fun chercherPropriétésParCritères(
         capacitéMax: Int?,
-        prixParNuit: Double?,
+        prixParNuit:Double?,
         adresse: String?,
-        dateDebut: LocalDate?,
-        dateFin: LocalDate?
+        dateDebut: Long?,
+        dateFin: Long?
     ): List<Propriété> {
         if (capacitéMax == null && prixParNuit == null && adresse.isNullOrBlank() && (dateDebut == null || dateFin == null)) {
             throw ValidationException("Au moins un paramètre de recherche doit être fourni.")
         }
-    
+        println("$capacitéMax, $prixParNuit, $adresse, $dateDebut, $dateFin")
         return propriétéDao.chercherParCritères(capacitéMax, prixParNuit, adresse, dateDebut, dateFin).ifEmpty {
             throw RessourceInexistanteException("Aucune propriété trouvée avec les critères spécifiés.")
+           
         }
     }
     
