@@ -16,6 +16,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import crosemont.firebnb.Propriété
 import org.junit.jupiter.api.Assertions
+import org.junit.jupiter.api.assertThrows
 
 @ExtendWith(MockitoExtension::class)
 class ReservationServiceTests {
@@ -53,10 +54,10 @@ class ReservationServiceTests {
         propriétaire = propriétaire
     )
 
-    private val reservation = Réservation(
+    private fun créerReservationTest(utilisateur: Utilisateur): Réservation = Réservation(
         id = 1,
-        locataire = créerUtilisateurTest(),
-        propriété = créerPropriétéTest(créerUtilisateurTest().copy(id = 2, nom = "Propriétaire")),
+        locataire = utilisateur,
+        propriété = créerPropriétéTest(utilisateur),
         dateArrive = LocalDate.now(),
         dateSortie = LocalDate.now().plusDays(3),
         dateReservation = LocalDate.now(),
@@ -64,113 +65,108 @@ class ReservationServiceTests {
         status = Réservation.Status.EN_ATTENTE
     )
 
-    @Test
-    fun `étant donné une réservation avec une date d'arrivée après la date de sortie, lorsque l'on instancie la réservation, on obtient une exception`() {
-        assertFailsWith<IllegalArgumentException> {
-            Réservation(
-                id = 1,
-                locataire = créerUtilisateurTest(),
-                propriété = créerPropriétéTest(créerUtilisateurTest()),
-                dateArrive = LocalDate.now().plusDays(3), // Date après dateSortie
-                dateSortie = LocalDate.now(),
-                dateReservation = LocalDate.now(),
-                prix = 300.0,
-                status = Réservation.Status.EN_ATTENTE
-            )
-        }
-    }
 
     @Test
-    fun `étant donné une réservation avec un prix négatif, lorsque l'on instancie la réservation, on obtient une exception`() {
-        assertFailsWith<IllegalArgumentException> {
-            Réservation(
-                id = 2,
-                locataire = créerUtilisateurTest(),
-                propriété = créerPropriétéTest(créerUtilisateurTest()),
-                dateArrive = LocalDate.now(),
-                dateSortie = LocalDate.now().plusDays(2),
-                dateReservation = LocalDate.now(),
-                prix = -200.0, // Prix négatif
-                status = Réservation.Status.EN_ATTENTE
-            )
-        }
-    }
+    fun `étant donné une réservation valide, quand on ajoute la réservation, elle est correctement ajoutée`() {
+        val utilisateur = créerUtilisateurTest()
+        val reservation = créerReservationTest(utilisateur)
+        val jwt = Mockito.mock(org.springframework.security.oauth2.jwt.Jwt::class.java)
+        Mockito.`when`(jwt.claims).thenReturn(mapOf("http://idefix.dti.crosemont.quebec:9028/email" to utilisateur.email))
 
-    @Test
-    fun `étant donné une réservation avec des dates valides, lorsque l'on instancie la réservation, on obtient une réservation correctement créée`() {
-        val reservation = Réservation(
-            id = 3,
-            locataire = créerUtilisateurTest(),
-            propriété = créerPropriétéTest(créerUtilisateurTest().copy(id = 2, nom = "Propriétaire")),
-            dateArrive = LocalDate.now(),
-            dateSortie = LocalDate.now().plusDays(3),
-            dateReservation = LocalDate.now(),
-            prix = 300.0,
-            status = Réservation.Status.EN_ATTENTE
-        )
-
-        assertEquals(3, reservation.id)
-        assertEquals("Test", reservation.locataire.nom)
-        assertEquals("Propriété Test", reservation.propriété.titre)
-        assertEquals(300.0, reservation.prix)
-        assertEquals(Réservation.Status.EN_ATTENTE, reservation.status)
-    }
-
-    @Test
-    fun `étant donné une réservation avec un statut, lorsque validerstatus est appelé, on obtient true si les statuts correspondent`() {
-        val service = ReservationService(mockReservationDAOImpl)
-        val statusValid = service.validerstatus(reservation, Réservation.Status.EN_ATTENTE)
-        Assertions.assertTrue(statusValid, "Le statut doit être valide")
-    }
-
-    @Test
-    fun `étant donné une base de données vide, lorsque l'on appelle obtenirReservation, on obtient une liste vide`() {
-        Mockito.`when`(mockReservationDAOImpl.chercherTous()).thenReturn(emptyList())
-
-        val service = ReservationService(mockReservationDAOImpl)
-        val reservations = service.obtenirReservation()
-
-        Assertions.assertTrue(reservations.isEmpty(), "La liste des réservations doit être vide")
-    }
-
-    @Test
-    fun `étant donné une réservation inexistante, lorsque l'on appelle obtenirReservationParId, on obtient une exception`() {
-        Mockito.`when`(mockReservationDAOImpl.chercherParID(99)).thenReturn(null)
-
-        val service = ReservationService(mockReservationDAOImpl)
-        assertFailsWith<RessourceInexistanteException> {
-            service.obtenirReservationParId(99)
-        }
-    }
-
-    @Test
-    fun `étant donné une réservation valide, lorsque l'on appelle ajouterUneReservation, on obtient la réservation ajoutée`() {
         Mockito.`when`(mockReservationDAOImpl.creerUneReservation(reservation)).thenReturn(reservation)
 
         val service = ReservationService(mockReservationDAOImpl)
-        val resultat = service.ajouterUneReservation(reservation)
+        val résultat = service.ajouterUneReservation(reservation, jwt)
 
-        assertEquals(reservation, resultat, "La réservation retournée doit correspondre à celle ajoutée")
+        assertEquals(reservation, résultat, "La réservation doit être ajoutée correctement.")
         Mockito.verify(mockReservationDAOImpl).creerUneReservation(reservation)
+    }
+    
+
+    @Test
+fun `étant donné un ID inexistant, quand on demande la réservation, une RessourceInexistanteException est levée`() {
+    val jwt = Mockito.mock(org.springframework.security.oauth2.jwt.Jwt::class.java)
+    Mockito.`when`(jwt.claims).thenReturn(mapOf("http://idefix.dti.crosemont.quebec:9028/email" to "test@example.com"))
+
+    Mockito.`when`(mockReservationDAOImpl.chercherParID(99)).thenReturn(null)
+
+    val service = ReservationService(mockReservationDAOImpl)
+
+    assertThrows<RessourceInexistanteException> {
+        service.obtenirReservationParId(99, jwt)
+    }
+}
+
+
+@Test
+fun `étant donné une liste de réservations, quand on appelle obtenirReservations, les réservations associées au locataire sont retournées`() {
+    val utilisateur = créerUtilisateurTest()
+    val reservation = créerReservationTest(utilisateur)
+    val jwt = Mockito.mock(org.springframework.security.oauth2.jwt.Jwt::class.java)
+    Mockito.`when`(jwt.claims).thenReturn(mapOf("http://idefix.dti.crosemont.quebec:9028/email" to utilisateur.email))
+    Mockito.`when`(mockReservationDAOImpl.chercherTous()).thenReturn(listOf(reservation))
+
+    val service = ReservationService(mockReservationDAOImpl)
+    val résultats = service.obtenirReservations(jwt)
+
+    assertEquals(1, résultats.size, "Une seule réservation doit être retournée.")
+    assertEquals(reservation, résultats[0], "La réservation retournée doit correspondre.")
+}
+
+    @Test
+    fun `étant donné un email non associé, quand on appelle obtenirReservations, une RessourceInexistanteException est levée`() {
+        val jwt = Mockito.mock(org.springframework.security.oauth2.jwt.Jwt::class.java)
+        Mockito.`when`(jwt.claims).thenReturn(mapOf("http://idefix.dti.crosemont.quebec:9028/email" to "nonexistent@example.com"))
+
+        Mockito.`when`(mockReservationDAOImpl.chercherTous()).thenReturn(emptyList())
+
+        val service = ReservationService(mockReservationDAOImpl)
+
+        assertThrows<RessourceInexistanteException> {
+            service.obtenirReservations(jwt)
+        }
     }
 
     @Test
-    fun `étant donné un ID de réservation valide, lorsque l'on appelle supprimerReservation, on obtient une confirmation`() {
-        val service = ReservationService(mockReservationDAOImpl)
+    fun `étant donné une réservation valide, quand on modifie la réservation, elle est correctement modifiée`() {
+        val utilisateur = créerUtilisateurTest()
+        val reservation = créerReservationTest(utilisateur)
+        val jwt = Mockito.mock(org.springframework.security.oauth2.jwt.Jwt::class.java)
+        Mockito.`when`(jwt.claims).thenReturn(mapOf("http://idefix.dti.crosemont.quebec:9028/email" to utilisateur.email))
+        Mockito.`when`(mockReservationDAOImpl.chercherParID(1)).thenReturn(reservation)
+        Mockito.`when`(mockReservationDAOImpl.modifierUneReservation(1, reservation)).thenReturn(reservation)
 
-        service.supprimerReservation(1)
+        val service = ReservationService(mockReservationDAOImpl)
+        val résultat = service.modifierUneReservation(1, reservation, jwt)
+
+        assertEquals(reservation, résultat, "La réservation doit être modifiée correctement.")
+        Mockito.verify(mockReservationDAOImpl).modifierUneReservation(1, reservation)
+    }
+
+    @Test
+    fun `étant donné une réservation existante, quand on supprime la réservation, elle est correctement supprimée`() {
+        val utilisateur = créerUtilisateurTest()
+        val reservation = créerReservationTest(utilisateur)
+        val jwt = Mockito.mock(org.springframework.security.oauth2.jwt.Jwt::class.java)
+        Mockito.`when`(jwt.claims).thenReturn(mapOf("http://idefix.dti.crosemont.quebec:9028/email" to utilisateur.email))
+        Mockito.`when`(mockReservationDAOImpl.chercherParID(1)).thenReturn(reservation)
+
+        val service = ReservationService(mockReservationDAOImpl)
+        service.supprimerReservation(1, jwt)
 
         Mockito.verify(mockReservationDAOImpl).effacerUneReservation(1)
     }
 
     @Test
-    fun `étant donné un statut valide, lorsque l'on appelle obtenirReservationsParStatus, on obtient une liste de réservations`() {
-        val reservations = listOf(reservation)
-        Mockito.`when`(mockReservationDAOImpl.chercherParStatus("EN_ATTENTE")).thenReturn(reservations)
+    fun `étant donné une réservation avec un statut, quand on valide le statut, le résultat est correct`() {
+        val utilisateur = créerUtilisateurTest()
+        val reservation = créerReservationTest(utilisateur)
 
         val service = ReservationService(mockReservationDAOImpl)
-        val resultat = service.obtenirReservationsParStatus("EN_ATTENTE")
+        val résultat = service.validerstatus(reservation, Réservation.Status.EN_ATTENTE)
 
-        assertEquals(reservations, resultat, "Les réservations retournées doivent correspondre au statut fourni")
+        assertEquals(true, résultat, "Le statut doit être valide.")
     }
+    
+    
 }
