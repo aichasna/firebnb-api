@@ -52,24 +52,15 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
     }
 
     override fun chercherTous(): List<Propriété> {
-        val propriétés = db.query(
-            "SELECT * FROM Propriete JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id",
-            propriétéMapper
-        )
-
-        assignerDonnéesLiéesAuxPropriétés(propriétés)
-
-        return propriétés
         val propertiesQuery = """
             SELECT * 
             FROM Propriete
             JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id
         """
-        
+    
         val properties = db.query(propertiesQuery, propriétéMapper)
-        
+    
         properties.forEach { property ->
-
             val photosQuery = "SELECT photo FROM photos WHERE proprieteId = ?"
             val photos = db.query(
                 photosQuery,
@@ -77,7 +68,7 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
                 property.id
             )
             property.photos = photos
-            
+
             val datesQuery = """
                 SELECT dateDebut, dateFin 
                 FROM datesDisponibles 
@@ -92,14 +83,14 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
                     val dateFin = Instant.ofEpochMilli(rs.getLong("dateFin"))
                         .atZone(ZoneId.systemDefault())
                         .toLocalDate()
-            
+    
                     DateDisponible(dateDebut, dateFin)
                 },
                 property.id
             )
             property.datesDisponibles = dates
         }
-        
+    
         return properties
     }
 
@@ -159,7 +150,7 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
         return propriétés
     }
 
-    override fun chercherDisponibilitésParPropriété(dateDebutRecherche: LocalDate, dateFinRecherche: LocalDate): List<Propriété> {
+    override fun chercherDisponibilitésParPropriété(dateDebutRecherche: Long, dateFinRecherche: Long): List<Propriété> {
         val propriétés = db.query(
             """
             SELECT DISTINCT Propriete.*, Utilisateur.*
@@ -219,48 +210,86 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
         capacitéMax: Int?,
         prixParNuit: Double?,
         adresse: String?,
-        dateDebut: LocalDate?,
-        dateFin: LocalDate?
+        dateDebut: Long?,
+        dateFin: Long?
     ): List<Propriété> {
         val sql = StringBuilder(
             """
-            SELECT DISTINCT Propriete.*, Utilisateur.*
+            SELECT * 
             FROM Propriete
             JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id
-            LEFT JOIN datesDisponibles ON Propriete.id = datesDisponibles.proprieteId
-            WHERE 1=1
             """
         )
-        val paramètres = mutableListOf<Any>()
-
+    
+        val conditions = mutableListOf<String>()
+        val parameters = mutableListOf<Any>()
+    
         capacitéMax?.let {
-            sql.append(" AND capaciteMax >= ?")
-            paramètres.add(it)
+            conditions.add("capaciteMax <= ?")
+            parameters.add(it)
         }
-
+    
         prixParNuit?.let {
-            sql.append(" AND prixParNuit <= ?")
-            paramètres.add(it)
+            conditions.add("prixParNuit <= ?")
+            parameters.add(it)
         }
-
+    
         adresse?.let {
-            sql.append(" AND adresse LIKE ?")
-            paramètres.add("%$it%")
+            conditions.add("adresse LIKE ?")
+            parameters.add("%$it%")
         }
-
+    
         if (dateDebut != null && dateFin != null) {
-            sql.append(" AND (datesDisponibles.dateDebut <= ? AND (datesDisponibles.dateFin >= ? OR datesDisponibles.dateFin IS NULL))")
-            paramètres.add(dateFin)
-            paramètres.add(dateDebut)
+            conditions.add("""
+                Propriete.id IN (
+                    SELECT proprieteId 
+                    FROM datesDisponibles
+                    WHERE dateDebut <= ? 
+                    AND (dateFin >= ? OR dateFin IS NULL)
+                )
+            """)
+            parameters.add(dateFin)
+            parameters.add(dateDebut)
         }
+    
+        // Add WHERE clause if conditions exist
+        if (conditions.isNotEmpty()) {
+            sql.append(" WHERE ").append(conditions.joinToString(" AND "))
+        }
+    
+        val propriétés = db.query(sql.toString(), propriétéMapper, *parameters.toTypedArray())
+    
+        // Fetch related data for each property
+        propriétés.forEach { property ->
+            val photosQuery = "SELECT photo FROM photos WHERE proprieteId = ?"
+            val photos = db.query(photosQuery, { rs, _ -> rs.getString("photo") }, property.id)
+            property.photos = photos
 
-        val propriétés = db.query(sql.toString(), propriétéMapper, *paramètres.toTypedArray())
-
-        assignerDonnéesLiéesAuxPropriétés(propriétés)
-
+            val datesQuery = """
+            SELECT dateDebut, dateFin 
+            FROM datesDisponibles 
+            WHERE proprieteId = ?
+        """
+        val dates = db.query(
+            datesQuery,
+            { rs, _ ->
+                val dateDebut = Instant.ofEpochMilli(rs.getLong("dateDebut"))
+                    .atZone(ZoneId.systemDefault())
+                    .toLocalDate()
+                val dateFin = rs.getLong("dateFin").takeIf { it > 0 }?.let {
+                    Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate()
+                }
+        
+                // Pass `dateFin` to the constructor, using a fallback value if necessary
+                DateDisponible(dateDebut, dateFin ?: dateDebut)
+            },
+            property.id
+        )
+            property.datesDisponibles = dates
+        }
+    
         return propriétés
     }
-
 
     override fun ajouter(propriete: Propriété): Propriété? {
         val sql = """
