@@ -29,10 +29,6 @@ dependencies {
 	implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
 	implementation("me.paulschwarz:spring-dotenv:4.0.0")
-	implementation("org.springframework.boot:spring-boot-starter-security")
-	implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
-	implementation("org.springframework.security:spring-security-oauth2-jose")
-	implementation("org.springframework.security:spring-security-config")
 	implementation("com.okta.spring:okta-spring-boot-starter:3.0.6")
 	runtimeOnly("org.mariadb.jdbc:mariadb-java-client")
 

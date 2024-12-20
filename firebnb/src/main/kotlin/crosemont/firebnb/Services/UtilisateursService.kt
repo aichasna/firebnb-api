@@ -20,7 +20,7 @@ import crosemont.firebnb.Controleurs.Exceptions.JetonNonValideException
 class UtilisateurService( val dao: UtilisateursDAO) {
 
   @PreAuthorize("hasRole('ROLE_Admin')")
-    fun chercherTous(): List<Utilisateur> = dao.chercherTous()?: throw OpérationNonAutoriséeException("vous n'avez pas le droit de voir d'autres utilisateurs")  
+    fun chercherTous(): List<Utilisateur> = dao.chercherTous()
 
     @PreAuthorize("hasAnyRole('ROLE_Admin', 'ROLE_Proprietaire', 'ROLE_Locataire')")
     fun chercherParId(id: Int): Utilisateur {
@@ -38,11 +38,15 @@ class UtilisateurService( val dao: UtilisateursDAO) {
       val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
       ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
-      if (utilisateur.email != courrielAuthentification) {
-          throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation pour accéder aux réservations de cet utilisateur.")
-      }
+      val roles = jeton.claims["https://firebnb.com/roles"] as? List<String>
+      ?: throw OpérationNonAutoriséeException("Votre jeton d'accès ne contient pas les éléments nécessaires à l'authentification.")
 
-      val reservations = dao.chercherReservationsParUtilisateur(id_utilisateur) 
+     if ("ROLE_Admin" !in roles) {
+     if (utilisateur.email != courrielAuthentification) {
+      throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation pour accéder aux réservations de cet utilisateur.")
+      }
+    }
+     val reservations = dao.chercherReservationsParUtilisateur(id_utilisateur) 
       ?: throw RessourceInexistanteException("Erreur lors de la récupération des réservations.")
   
       return reservations
@@ -58,9 +62,14 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
         ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
-    if (utilisateur.email != courrielAuthentification) {
-        throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation pour accéder aux réservations de cet utilisateur.")
-    }
+   val roles = jeton.claims["https://firebnb.com/roles"] as? List<String>
+     ?: throw OpérationNonAutoriséeException("Votre jeton d'accès ne contient pas les éléments nécessaires à l'authentification.")
+  
+    if ("ROLE_Admin" !in roles) {
+      if (utilisateur.email != courrielAuthentification) {
+       throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation pour accéder aux réservations de cet utilisateur.")
+      }
+     }
 
     // Étape 5 : Chercher la réservation par ID
     val reservation = dao.chercherUneReservationParUtilisateur(id_utilisateur, id_reservation)
@@ -70,7 +79,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
   }
     
     fun ajouter(utilisateur: Utilisateur, jeton: Jwt): Utilisateur {
-      val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
+      val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
         ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
         
       if(utilisateur.email != null && utilisateur.email != courrielAuthentification) throw RequeteMalFormuleException("Vous devez créer votre profil avec la même adresse courriel que celle que vous utilisez pour l'authentification.")
@@ -82,7 +91,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     @PreAuthorize("hasAnyRole('ROLE_Admin', 'ROLE_Proprietaire', 'ROLE_Locataire')")
     fun modifier(id_utilisateur: Int, utilisateur: Utilisateur,jeton: Jwt): Utilisateur {
       chercherParId(id_utilisateur)
-      val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
+      val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
       ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
       val utilisateurConnecté = dao.chercherParEmail(courrielAuthentification)?:throw RessourceInexistanteException("Utilisateur avec le courriel $courrielAuthentification n'est pas enregistré dans le service.")
@@ -101,13 +110,17 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     fun effacer(id_utilisateur: Int,jeton: Jwt) {
 		val utilisateur = chercherParId(id_utilisateur)
 
-    val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
+    val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
     ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
-    if (utilisateur.email != courrielAuthentification) {
-        throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation de supprimer cet utilisateur.")
+    val roles = jeton.claims["https://firebnb.com/roles"] as? List<String>
+    ?: throw OpérationNonAutoriséeException("Votre jeton d'accès ne contient pas les éléments nécessaires à l'authentification.")
+ 
+   if ("ROLE_Admin" !in roles) {
+     if (utilisateur.email != courrielAuthentification) {
+      throw OpérationNonAutoriséeException("Vous n'avez pas l'autorisation pour supprimer cet utilisateur.")
+     }
     }
-
     dao.effacer(id_utilisateur)
     }
 }
