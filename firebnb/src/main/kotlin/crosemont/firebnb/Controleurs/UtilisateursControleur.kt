@@ -1,0 +1,148 @@
+package crosemont.firebnb.Controleurs
+
+import crosemont.firebnb.Modeles.Utilisateur
+import org.springframework.security.core.AuthenticatedPrincipal
+import org.springframework.security.core.annotation.AuthenticationPrincipal
+import org.springframework.security.oauth2.jwt.Jwt
+import crosemont.firebnb.Modeles.Réservation
+import crosemont.firebnb.Services.UtilisateurService
+import io.swagger.v3.oas.annotations.Operation
+import io.swagger.v3.oas.annotations.responses.ApiResponse
+import io.swagger.v3.oas.annotations.tags.Tag
+import org.springframework.web.bind.annotation.*
+import org.springframework.http.HttpStatus
+import org.springframework.http.ResponseEntity
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder
+import java.time.LocalDate
+import crosemont.firebnb.Controleurs.Exceptions.ConflitAvecUneRessourceExistanteException
+import crosemont.firebnb.Controleurs.Exceptions.RessourceInexistanteException
+
+@RestController
+@RequestMapping("\${api.base-path:}")
+@Tag(
+    name = "Utilisateur",
+    description = "Points d'accès aux ressources liées aux utilisateurs inscrits au service."
+)
+class UtilisateursController(val service: UtilisateurService) {
+    @Operation(
+        summary = "Obtenir la liste des utilisateurs.",
+        description = "Retourne la liste de tous les utilisateurs inscrits au service.",
+        operationId = "obtenirUtilisateurs",
+        responses = [
+            ApiResponse(responseCode = "200", description = "Une liste des utilisateurs, potentiellement vide, a été retournée."),
+        ])
+    @GetMapping(
+        value = ["/utilisateurs"],
+        produces = ["application/json"])
+    fun obtenirUtilisateurs()  =  ResponseEntity.ok(service.chercherTous())
+
+    @Operation(
+        summary = "Inscrire un utilisateur.",
+        description = "Inscrit un utilisateur au se: ResponseEntity<List<`Utilisateur`>>rvice.",
+        operationId = "creerUtilisateur",
+        responses = [
+            ApiResponse(responseCode = "201", description = "L'utilisateur a été ajouté."),
+            ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
+            ApiResponse(responseCode = "409", description = "L'utilisateur est déjà inscrit au service.")
+        ])
+    @PostMapping(
+        value = ["/utilisateurs"],
+        consumes = ["application/json"],
+        produces = ["application/json"])
+    fun creerUtilisateur(@RequestBody utilisateur : Utilisateur, @AuthenticationPrincipal jeton: Jwt): ResponseEntity<Utilisateur> = ResponseEntity.status(HttpStatus.CREATED).body(service.ajouter(utilisateur,jeton))
+        
+    @Operation(
+        summary = "Obtenir un utilisateur par son id.",
+        description = "Retourne les informations d'un utiliateur en le cherchant par son id.",
+        operationId = "afficherUtilisateurParId",
+        responses = [
+            ApiResponse(responseCode = "200", description = "L'utilisateur a été trouvé."),
+            ApiResponse(responseCode = "404", description = "L'utilisateur recherché n'existe pas dans le service.")
+        ])
+    @GetMapping(
+        value = ["utilisateurs/{id}"],
+        produces = ["application/json"])
+    fun afficherUtilisateurParId(@PathVariable id: Int): ResponseEntity<Utilisateur> = ResponseEntity.ok(service.chercherParId(id))
+    
+    @Operation(
+        summary = "Obtenir la liste des utilisateurs par role.",
+        description = "Retourne la liste de tous les utilisateurs qui ont le même rôle.",
+        operationId = "obtenirUtilisateursParRole",
+        responses = [
+            ApiResponse(responseCode = "200", description = "Une liste des utilisateurs, potentiellement vide, a été retournée."),
+        ])
+    @GetMapping(
+        value = ["/utilisateurs"],
+        params = ["role"],
+        produces = ["application/json"])
+    fun obtenirUtilisateursParRole(@RequestParam role: String): ResponseEntity<List<`Utilisateur`>> = ResponseEntity.ok(service.chercherTousParRole(role))
+
+    @Operation(
+    summary = "Obtenir une liste de réservations par ID utilisateur.",
+    description = "Retourne une liste de réservations en utilisant l'ID de l'utilisateur",
+    operationId = "obtenirReservationsParUtilisateur",
+    responses = [
+        ApiResponse(responseCode = "200", description = "Les réservation ont été trouvée."),
+        ApiResponse(responseCode = "404", description = "Les réservations ou l'utilisateur spécifié n'existe pas."),
+        ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
+    ])
+
+    @GetMapping(
+         value = ["/utilisateurs/{id}/reservations"],
+         produces = ["application/json"])
+    fun afficherReservationsParUtilisateurId(@PathVariable id: Int, @AuthenticationPrincipal jeton: Jwt):  ResponseEntity<List<`Réservation`>> = ResponseEntity.ok(service.chercherReservationsParUtilisateur(id,jeton))
+
+    @Operation( 
+    summary = "Obtenir une réservation spécifique par ID pour un utilisateur.",
+    description = "Retourne une réservation spécifique en utilisant l'ID de l'utilisateur et l'ID de la réservation.",
+    operationId = "obtenirReservationParUtilisateur",
+    responses = [
+        ApiResponse(responseCode = "200", description = "La réservation a été trouvée."),
+        ApiResponse(responseCode = "404", description = "La réservation ou l'utilisateur spécifié n'existe pas."),
+        ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
+    ])
+
+    @GetMapping("/utilisateurs/{id}/reservations/{reservationId}")
+    fun afficherReservationParId(@PathVariable id: Int, @PathVariable reservationId: Int,  @AuthenticationPrincipal jeton: Jwt): ResponseEntity<Réservation> = ResponseEntity.ok(service.chercherUneReservationParUtilisateur(id,reservationId,jeton))
+
+    @Operation(
+        summary = "Modifier un compte utilisateur.",
+        description = "Modifie les informations du compte utilisateur.",
+        operationId = "maj",
+        responses = [
+            ApiResponse(responseCode = "200", description = "Les informations de l'utilisateur ont été mises à jour."),
+            ApiResponse(responseCode = "404", description = "L'utilisateur n'existait pas"),
+            ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
+            ApiResponse(responseCode = "401", description = "L'utilisateur voulant effectuer l'opération n'est pas correctement authentifié."),
+            ApiResponse(responseCode = "403", description = "L'utilisateur voulant effectuer l'opération n'a pas les droits nécessaires."),
+        ])
+    @PutMapping(
+        value = ["/utilisateurs/{id}"],
+        consumes = ["application/json"],
+        produces = ["application/json"])
+    fun modifierUtilisateur(@PathVariable id: Int,@RequestBody utilisateur: Utilisateur, @AuthenticationPrincipal jeton: Jwt): ResponseEntity<Utilisateur> = ResponseEntity.ok(service.modifier(id,utilisateur,jeton))
+
+    @Operation(
+        summary = "supprimer un utilisateur.",
+        description = "supprimer un utilisateur du service.",
+        operationId = "supprimerUtilisateur",
+        responses = [
+            ApiResponse(responseCode = "204", description = "La suppression de l'utilisateur a été effectuée."),
+            ApiResponse(responseCode = "400", description = "La requête est mal formulée."),
+            ApiResponse(responseCode = "401", description = "L'utilisateur voulant effectuer l'opération n'est pas correctement authentifié."),
+            ApiResponse(responseCode = "403", description = "L'utilisateur voulant effectuer l'opération n'a pas les droits nécessaires."),
+            ApiResponse(responseCode = "404", description = "ce compte n'est pas inscrit au service."),
+        ])
+
+    @DeleteMapping(
+        value = ["/utilisateurs/{id}"]
+    )
+    fun supprimerUtilisateur(@PathVariable id: Int, @AuthenticationPrincipal jeton: Jwt): ResponseEntity<Void> {
+            service.effacer(id,jeton)
+            return  ResponseEntity.noContent().build()
+}
+}
+
+
+
+
