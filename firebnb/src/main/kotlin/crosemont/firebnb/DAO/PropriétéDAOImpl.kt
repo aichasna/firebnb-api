@@ -56,42 +56,11 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
             SELECT * 
             FROM Propriete
             JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id
-        """
-    
-        val properties = db.query(propertiesQuery, propriétéMapper)
-    
-        properties.forEach { property ->
-            val photosQuery = "SELECT photo FROM photos WHERE proprieteId = ?"
-            val photos = db.query(
-                photosQuery,
-                { rs, _ -> rs.getString("photo") },
-                property.id
-            )
-            property.photos = photos
+        """.trimIndent()
 
-            val datesQuery = """
-                SELECT dateDebut, dateFin 
-                FROM datesDisponibles 
-                WHERE proprieteId = ?
-            """
-            val dates = db.query(
-                datesQuery,
-                { rs, _ ->
-                    val dateDebut = Instant.ofEpochMilli(rs.getLong("dateDebut"))
-                        .atZone(ZoneId.systemDefault())
-                        .toLocalDate()
-                    val dateFin = Instant.ofEpochMilli(rs.getLong("dateFin"))
-                        .atZone(ZoneId.systemDefault())
-                        .toLocalDate()
-    
-                    DateDisponible(dateDebut, dateFin)
-                },
-                property.id
-            )
-            property.datesDisponibles = dates
-        }
-    
-        return properties
+        val propriétés = db.query(propertiesQuery, propriétéMapper)
+        assignerDonnéesLiéesAuxPropriétés(propriétés)
+        return propriétés
     }
 
     override fun chercherParId(id: Int): Propriété? {
@@ -100,43 +69,12 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
             FROM Propriete
             JOIN Utilisateur ON Propriete.utilisateurId = Utilisateur.id
             WHERE Propriete.id = ?
-        """
-    
-        val property = db.query(propertyQuery, propriétéMapper, id).firstOrNull()
-    
-        property?.let {
-            val photosQuery = "SELECT photo FROM photos WHERE proprieteId = ?"
-            val photos = db.query(
-                photosQuery,
-                { rs, _ -> rs.getString("photo") },
-                id
-            )
-            it.photos = photos
+        """.trimIndent()
 
-        val datesQuery = """
-        SELECT dateDebut, dateFin 
-        FROM datesDisponibles 
-        WHERE proprieteId = ?
-        """
-        val dates = db.query(
-        datesQuery,
-        { rs, _ ->
-            val dateDebut = Instant.ofEpochMilli(rs.getLong("dateDebut"))
-                .atZone(ZoneId.systemDefault())
-                .toLocalDate()
-            val dateFin = Instant.ofEpochMilli(rs.getLong("dateFin"))
-                .atZone(ZoneId.systemDefault())
-                .toLocalDate()
-
-            DateDisponible(dateDebut, dateFin)
-        },
-        property.id
-        )
-        property.datesDisponibles = dates
-     }
-
-        return property
- }
+        val propriété = db.query(propertyQuery, propriétéMapper, id).firstOrNull()
+        propriété?.let { assignerDonnéesLiéesAuxPropriétés(listOf(it)) }
+        return propriété
+    }
 
     override fun chercherParType(type: String): List<Propriété> {
         val propriétés = db.query(
@@ -146,7 +84,6 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
         )
 
         assignerDonnéesLiéesAuxPropriétés(propriétés)
-
         return propriétés
     }
 
@@ -252,14 +189,12 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
             parameters.add(dateDebut)
         }
     
-        // Add WHERE clause if conditions exist
         if (conditions.isNotEmpty()) {
             sql.append(" WHERE ").append(conditions.joinToString(" AND "))
         }
     
         val propriétés = db.query(sql.toString(), propriétéMapper, *parameters.toTypedArray())
     
-        // Fetch related data for each property
         propriétés.forEach { property ->
             val photosQuery = "SELECT photo FROM photos WHERE proprieteId = ?"
             val photos = db.query(photosQuery, { rs, _ -> rs.getString("photo") }, property.id)
@@ -280,7 +215,6 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
                     Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate()
                 }
         
-                // Pass `dateFin` to the constructor, using a fallback value if necessary
                 DateDisponible(dateDebut, dateFin ?: dateDebut)
             },
             property.id
@@ -433,12 +367,19 @@ class PropriétéDAOImpl(private val db: JdbcTemplate) : PropriétéDAO {
                 Pair(
                     rs.getInt("proprieteId"),
                     DateDisponible(
-                        dateDebut = rs.getDate("dateDebut").toLocalDate(),
-                        dateFin = rs.getDate("dateFin").toLocalDate()
+                        dateDebut = Instant.ofEpochMilli(rs.getLong("dateDebut"))
+                            .atZone(ZoneId.systemDefault())
+                            .toLocalDate(),
+                        dateFin = rs.getLong("dateFin").takeIf { it > 0 }?.let {
+                            Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate()
+                        } ?: Instant.ofEpochMilli(rs.getLong("dateDebut"))
+                            .atZone(ZoneId.systemDefault())
+                            .toLocalDate() 
                     )
                 )
             }
         ).groupBy({ pair -> pair.first }, { pair -> pair.second })
+
 
         propriétés.forEach { propriété ->
             propriété.equipements = equipementsMap[propriété.id] ?: emptyList()

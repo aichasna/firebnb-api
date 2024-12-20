@@ -19,6 +19,8 @@ import crosemont.firebnb.Controleurs.Exceptions.JetonNonValideException
 @Service
 class UtilisateurService( val dao: UtilisateursDAO) {
 
+  val EMAIL_CLAIM = "http://idefix.dti.crosemont.quebec:9003//email"
+
   @PreAuthorize("hasRole('ROLE_Admin')")
     fun chercherTous(): List<Utilisateur> = dao.chercherTous()?: throw OpérationNonAutoriséeException("vous n'avez pas le droit de voir d'autres utilisateurs")  
 
@@ -35,7 +37,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
       val utilisateur = dao.chercherParId(id_utilisateur)
       ?: throw RessourceInexistanteException("Utilisateur avec l'ID $id_utilisateur n'existe pas.")
 
-      val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
+      val courrielAuthentification = jeton.claims[EMAIL_CLAIM] as? String
       ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
       if (utilisateur.email != courrielAuthentification) {
@@ -55,7 +57,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
         ?: throw RessourceInexistanteException("Utilisateur avec l'ID $id_utilisateur n'existe pas.")
 
     // Étape 2 : Récupérer le courriel depuis le JWT
-    val courrielAuthentification = jeton.claims["https://firebnb.com/email"] as? String
+    val courrielAuthentification = jeton.claims[EMAIL_CLAIM] as? String
         ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
     if (utilisateur.email != courrielAuthentification) {
@@ -70,7 +72,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
   }
     
     fun ajouter(utilisateur: Utilisateur, jeton: Jwt): Utilisateur {
-      val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
+      val courrielAuthentification = jeton.claims[EMAIL_CLAIM] as? String
         ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
         
       if(utilisateur.email != null && utilisateur.email != courrielAuthentification) throw RequeteMalFormuleException("Vous devez créer votre profil avec la même adresse courriel que celle que vous utilisez pour l'authentification.")
@@ -82,7 +84,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     @PreAuthorize("hasAnyRole('ROLE_Admin', 'ROLE_Proprietaire', 'ROLE_Locataire')")
     fun modifier(id_utilisateur: Int, utilisateur: Utilisateur,jeton: Jwt): Utilisateur {
       chercherParId(id_utilisateur)
-      val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
+      val courrielAuthentification = jeton.claims[EMAIL_CLAIM] as? String
       ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
       val utilisateurConnecté = dao.chercherParEmail(courrielAuthentification)?:throw RessourceInexistanteException("Utilisateur avec le courriel $courrielAuthentification n'est pas enregistré dans le service.")
@@ -101,7 +103,7 @@ class UtilisateurService( val dao: UtilisateursDAO) {
     fun effacer(id_utilisateur: Int,jeton: Jwt) {
 		val utilisateur = chercherParId(id_utilisateur)
 
-    val courrielAuthentification = jeton.claims["http://idefix.dti.crosemont.quebec:9019/api//email"] as? String
+    val courrielAuthentification = jeton.claims[EMAIL_CLAIM] as? String
     ?: throw JetonNonValideException("Votre jeton n'autorise pas l'accès à cet audience.")
 
     if (utilisateur.email != courrielAuthentification) {

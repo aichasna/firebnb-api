@@ -193,6 +193,8 @@ class UtilisateursDAOImpl(private val db: JdbcTemplate) : UtilisateursDAO {
                                 .toLocalDate()
                         )
                     },
+                    equipements = db.query("SELECT nom FROM equipements WHERE proprieteId = ?", arrayOf(proprieteRs.getInt("id"))) { equipementsRs, _ -> 
+                        equipementsRs.getString("nom") },
                     animauxAcceptes = proprieteRs.getBoolean("animauxAcceptes"),
                     propriétaire = propriétaire
                 )
