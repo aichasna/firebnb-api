@@ -1,0 +1,4285 @@
+{
+	"info": {
+		"_postman_id": "f18ab3a4-29a9-4f3e-a4dd-0cc0dc694e92",
+		"name": "FirebnbUtilisateurCollection IDEFIX Selim",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38025158",
+		"_collection_link": "https://josephineselim.postman.co/workspace/Team-Workspace~6392140b-ecc3-4c11-82dc-844814bda133/collection/38025158-f18ab3a4-29a9-4f3e-a4dd-0cc0dc694e92?action=share&source=collection_link&creator=38025158"
+	},
+	"item": [
+		{
+			"name": "Locataire",
+			"item": [
+				{
+					"name": "Utilisateur",
+					"item": [
+						{
+							"name": "afficher utilisateurs",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher utilisateur par id",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher un autre utilisateur par id Copy",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/2",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "rechercher tous utilisateurs par role en tant que ADMIN seulement",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs?role=LOCATAIRE",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "LOCATAIRE"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher réservations par utilisateur id",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/2/reservations",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"2",
+										"reservations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher réservations par utilisateur id Copy",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/1/reservations",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"1",
+										"reservations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher réservation id par utilisateur id",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/3/reservations/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"3",
+										"reservations",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir réservations d'un autre utilisateur",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/4/reservations",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"4",
+										"reservations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "créer utilisateur",
+							"protocolProfileBehavior": {
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"nom\": \"ben othman\",\n    \"prénom\": \"selim\",\n    \"email\": \"selim@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2024-11-12\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modifier numéro d'utilisateur ou nom",
+							"protocolProfileBehavior": {
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n        \"nom\": \"Dupont\",\r\n        \"prénom\": \"Jean\",\r\n        \"email\": \"jean.dupont@example.com\",\r\n        \"motDePasse\": \"password123\",\r\n        \"téléphone\": \"0123456789\",\r\n        \"role\": \"PROPRIÉTAIRE\",\r\n        \"scoreSatisfaction\": 4.5,\r\n        \"anneeNaissance\": 1985,\r\n        \"sexe\": \"FEMME\",\r\n        \"dateCréation\": \"2024-12-07\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"1"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "modifier son prénom",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"Prénom\": \"Selimmmmmm\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{serveur}}/utilisateurs/2",
+											"host": [
+												"{{serveur}}"
+											],
+											"path": [
+												"utilisateurs",
+												"2"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json",
+											"description": "",
+											"type": "text"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": 2,\n    \"nom\": \"Ben Othman\",\n    \"prénom\": \"Selimmmmm\",\n    \"email\": \"selim.benothman@example.com\",\n    \"téléphone\": \"514-555-5678\",\n    \"role\": \"locataire\",\n    \"scoreSatisfaction\":0.0,\n    \"anneNaissance\": 1992,\n    \"sexe\": \"Homme\",\n    \"dateCreation\": \"20-10-2024\"\n}"
+								},
+								{
+									"name": "modifier son numéro de téléphone",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"Téléphone\": \"123-456-7890\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{serveur}}/utilisateurs/1",
+											"host": [
+												"{{serveur}}"
+											],
+											"path": [
+												"utilisateurs",
+												"1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json",
+											"description": "",
+											"type": "text"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"id\": 1,\n    \"nom\": \"Barbier\",\n    \"prénom\": \"Josephine\",\n    \"email\": \"josephine@gmail.com\",\n    \"téléphone\": \"514-444-4733\",\n    \"role\": \"propriétaire\",\n    \"scoreSatisfaction\":2.9,\n    \"anneNaissance\": 2002,\n    \"sexe\": \"Femme\",\n    \"dateCreation\": \"2024-02-02\"\n}"
+								}
+							]
+						},
+						{
+							"name": "supprimer utilisateurs par id",
+							"protocolProfileBehavior": {
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/10",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"10"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "supprimer utilisateur par id existant",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{serveur}}/utilisateurs/1",
+											"host": [
+												"{{serveur}}"
+											],
+											"path": [
+												"utilisateurs",
+												"1"
+											]
+										}
+									},
+									"status": "No Content",
+									"code": 204,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json",
+											"description": "",
+											"type": "text"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								},
+								{
+									"name": "supprimer un utilisateur inexistant",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{serveur}}/utilisateurs/3",
+											"host": [
+												"{{serveur}}"
+											],
+											"path": [
+												"utilisateurs",
+												"3"
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json",
+											"description": "",
+											"type": "text"
+										}
+									],
+									"cookie": [],
+									"body": "{\r\n    \"message\": \"404 Utilisateur Not Found\"\r\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Propriété",
+					"item": [
+						{
+							"name": "Obtenir les propriétés",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/propriétés",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir une propriété selon l'id",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/propriétés/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "rechercher propriété par filtre",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/propriétés/recherche?capacitéMax=10&prixParNuit=350&adresse=Paris&dateDebut=1733011200000&dateFin=1733788800000",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés",
+										"recherche"
+									],
+									"query": [
+										{
+											"key": "capacitéMax",
+											"value": "10"
+										},
+										{
+											"key": "prixParNuit",
+											"value": "350"
+										},
+										{
+											"key": "adresse",
+											"value": "Paris"
+										},
+										{
+											"key": "dateDebut",
+											"value": "1733011200000"
+										},
+										{
+											"key": "dateFin",
+											"value": "1733788800000"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir des propriétés selon le prix par nuit",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/propriétés?prixParNuit=130",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés"
+									],
+									"query": [
+										{
+											"key": "prixParNuit",
+											"value": "130"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir des propriétés selon les équipements",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/propriétés?equipements=Wi-Fi",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés"
+									],
+									"query": [
+										{
+											"key": "equipements",
+											"value": "Wi-Fi"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir des propriétés selon la disponibilité",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/propriétés?dateDebut=1733011200000&dateFin=1733788800000",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés"
+									],
+									"query": [
+										{
+											"key": "dateDebut",
+											"value": "1733011200000"
+										},
+										{
+											"key": "dateFin",
+											"value": "1733788800000"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir les propriétés selon la capacité, le prix, l'adresse et les dates",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/propriétés/recherche?prixParNuit=276.0&adresse=Lyon",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés",
+										"recherche"
+									],
+									"query": [
+										{
+											"key": "capacitéMax",
+											"value": "2",
+											"disabled": true
+										},
+										{
+											"key": "prixParNuit",
+											"value": "276.0"
+										},
+										{
+											"key": "adresse",
+											"value": "Lyon"
+										},
+										{
+											"key": "dateDebut",
+											"value": "2024-11-18",
+											"disabled": true
+										},
+										{
+											"key": "dateFin",
+											"value": "2024-11-23",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Créer propriété",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"titre\": \"Penthouse\",\r\n  \"description\": \"Superbe penthouse avec terrasse et vue sur le centre-ville.\",\r\n  \"adresse\": \"123 Rue du Centre, Montréal, Québec, Canada\",\r\n  \"nbChambres\": 4,\r\n  \"nbSallesDeBain\": 2,\r\n  \"capaciteMax\": 8,\r\n  \"prixParNuit\": 250.0,\r\n  \"photos\": [\"imagePenthouse.png\"],\r\n  \"equipements\": [\r\n    \"Wifi\",\r\n    \"Parking\"\r\n  ],\r\n  \"datesDisponibles\": [\r\n    {\r\n      \"dateDebut\": \"2024-12-01\",\r\n      \"dateFin\": \"2024-12-31\"\r\n    },\r\n    {\r\n      \"dateDebut\": \"2025-01-01\",\r\n      \"dateFin\": \"2025-01-15\"\r\n    }\r\n  ],\r\n  \"animauxAcceptes\": true,\r\n  \"propriétaire\": {\r\n    \"id\": 2,\r\n            \"nom\": \"Martin\",\r\n            \"prénom\": \"Sophie\",\r\n            \"email\": \"sophie.martin@example.com\",\r\n            \"motDePasse\": \"motdepasse456\",\r\n            \"téléphone\": \"0698765432\",\r\n            \"role\": \"PROPRIÉTAIRE\",\r\n            \"scoreSatisfaction\": 5.0,\r\n            \"anneeNaissance\": 1988,\r\n            \"sexe\": \"FEMME\",\r\n            \"dateCréation\": \"2024-11-13\"\r\n     \r\n  }\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/propriétés",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Modifier une propriéte",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"titre\": \"Nouveau Penthouse\",\r\n  \"description\": \"Superbe penthouse avec terrasse et vue sur le centre-ville.\",\r\n  \"adresse\": \"123 Rue du Centre, Montréal, Québec, Canada\",\r\n  \"nbChambres\": 4,\r\n  \"nbSallesDeBain\": 2,\r\n  \"capaciteMax\": 8,\r\n  \"prixParNuit\": 250.0,\r\n  \"photos\": [\"imagePenthouse.png\"],\r\n  \"equipements\": [\r\n    \"Wifi\",\r\n    \"Parking\"\r\n  ],\r\n  \"datesDisponibles\": [\r\n  ],\r\n  \"animauxAcceptes\": true,\r\n  \"propriétaire\": {\r\n    \"id\": 2,\r\n            \"nom\": \"Martin\",\r\n            \"prénom\": \"Sophie\",\r\n            \"email\": \"sophie.martin@example.com\",\r\n            \"motDePasse\": \"motdepasse456\",\r\n            \"téléphone\": \"0698765432\",\r\n            \"role\": \"PROPRIÉTAIRE\",\r\n            \"scoreSatisfaction\": 5.0,\r\n            \"anneeNaissance\": 1988,\r\n            \"sexe\": \"FEMME\",\r\n            \"dateCréation\": \"2024-11-13\"   \r\n  }\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/propriétés/6",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés",
+										"6"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Supprimer une propriété",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/propriétés/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés",
+										"1"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Reservation",
+					"item": [
+						{
+							"name": "afficher reservation",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur1}}/Reservation",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "avoir tous les reservations par id en vrai vie Copy",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"utilisateurId\": 1,\n    \"proprieteId\": 2,\n    \"dateArrive\": \"2024-12-01\",\n    \"dateSortie\": \"2024-12-10\",\n    \"dateReservation\": \"2024-11-12\",\n    \"prix\": 100.0,\n    \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur1}}/Reservation/4",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation",
+										"4"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Par status",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur1}}/Reservation/status/EN_ATTENTE",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation",
+										"status",
+										"EN_ATTENTE"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "creation d'une reservation en vrai Copy",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"locataire\": {\n    \"id\": 1,\n    \"nom\": \"Dupont\",\n    \"prénom\": \"Jean\",\n    \"email\": \"jean.dupont@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2022-01-01\"\n  },\n  \"propriété\": {\n    \"id\": 1,\n    \"titre\": \"Maison de campagne\",\n    \"description\": \"Belle maison avec vue sur la montagne\",\n    \"adresse\": \"123 Rue des Alpes, Lyon\",\n    \"nbChambres\": 3,\n    \"nbSallesDeBain\": 2,\n    \"capacitéMax\": 6,\n    \"prixParNuit\": 120.0,\n    \"animauxAcceptes\": true,\n    \"propriétaire\": {\n      \"id\": 2,\n      \"nom\": \"Martin\",\n      \"prénom\": \"Sophie\",\n      \"email\": \"sophie.martin@example.com\",\n      \"motDePasse\": \"motdepasse456\",\n      \"téléphone\": \"0698765432\",\n      \"role\": \"PROPRIÉTAIRE\",\n      \"scoreSatisfaction\": 5.0,\n      \"anneeNaissance\": 1988,\n      \"sexe\": \"FEMME\",\n      \"dateCréation\": \"2022-01-01\"\n    }\n  },\n  \"dateArrive\": \"2024-12-20\",\n  \"dateSortie\": \"2024-12-27\",\n  \"dateReservation\": \"2024-10-25\",\n  \"prix\": 840.0,\n  \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur1}}/Reservation",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modification d'une reservation en vrai Copy",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"locataire\": {\n    \"id\": 1,\n    \"nom\": \"Dupont\",\n    \"prénom\": \"Jean\",\n    \"email\": \"jean.dupont@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2022-01-01\"\n  },\n  \"propriété\": {\n    \"id\": 1,\n    \"titre\": \"Maison de campagne\",\n    \"description\": \"Belle maison avec vue sur la montagne\",\n    \"adresse\": \"123 Rue des Alpes, Lyon\",\n    \"nbChambres\": 3,\n    \"nbSallesDeBain\": 2,\n    \"capacitéMax\": 6,\n    \"prixParNuit\": 120.0,\n    \"animauxAcceptes\": true,\n    \"propriétaire\": {\n      \"id\": 2,\n      \"nom\": \"Martin\",\n      \"prénom\": \"Sophie\",\n      \"email\": \"sophie.martin@example.com\",\n      \"motDePasse\": \"motdepasse456\",\n      \"téléphone\": \"0698765432\",\n      \"role\": \"PROPRIÉTAIRE\",\n      \"scoreSatisfaction\": 5.0,\n      \"anneeNaissance\": 1988,\n      \"sexe\": \"FEMME\",\n      \"dateCréation\": \"2022-01-01\"\n    }\n  },\n  \"dateArrive\": \"2024-12-20\",\n  \"dateSortie\": \"2024-12-27\",\n  \"dateReservation\": \"2024-10-25\",\n  \"prix\": 1.0,\n  \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur1}}/Reservation/3",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation",
+										"3"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modification d'une reservation en vrai Copy 2",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"locataire\": {\n    \"id\": 1,\n    \"nom\": \"Dupont\",\n    \"prénom\": \"Jean\",\n    \"email\": \"jean.dupont@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2022-01-01\"\n  },\n  \"propriété\": {\n    \"id\": 1,\n    \"titre\": \"Maison de campagne\",\n    \"description\": \"Belle maison avec vue sur la montagne\",\n    \"adresse\": \"123 Rue des Alpes, Lyon\",\n    \"nbChambres\": 3,\n    \"nbSallesDeBain\": 2,\n    \"capacitéMax\": 6,\n    \"prixParNuit\": 120.0,\n    \"animauxAcceptes\": true,\n    \"propriétaire\": {\n      \"id\": 2,\n      \"nom\": \"Martin\",\n      \"prénom\": \"Sophie\",\n      \"email\": \"sophie.martin@example.com\",\n      \"motDePasse\": \"motdepasse456\",\n      \"téléphone\": \"0698765432\",\n      \"role\": \"PROPRIÉTAIRE\",\n      \"scoreSatisfaction\": 5.0,\n      \"anneeNaissance\": 1988,\n      \"sexe\": \"FEMME\",\n      \"dateCréation\": \"2022-01-01\"\n    }\n  },\n  \"dateArrive\": \"2024-12-20\",\n  \"dateSortie\": \"2024-12-27\",\n  \"dateReservation\": \"2024-10-25\",\n  \"prix\": 1.0,\n  \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{firebnb}}/Reservation/2",
+									"host": [
+										"{{firebnb}}"
+									],
+									"path": [
+										"Reservation",
+										"2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modification d'une reservation en vrai Copy 3",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"locataire\": {\n    \"id\": 1,\n    \"nom\": \"Dupont\",\n    \"prénom\": \"Jean\",\n    \"email\": \"jean.example@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2022-01-01\"\n  },\n  \"propriété\": {\n    \"id\": 1,\n    \"titre\": \"Maison de campagne\",\n    \"description\": \"Belle maison avec vue sur la montagne\",\n    \"adresse\": \"123 Rue des Alpes, Lyon\",\n    \"nbChambres\": 3,\n    \"nbSallesDeBain\": 2,\n    \"capacitéMax\": 6,\n    \"prixParNuit\": 120.0,\n    \"animauxAcceptes\": true,\n    \"propriétaire\": {\n      \"id\": 2,\n      \"nom\": \"Martin\",\n      \"prénom\": \"Sophie\",\n      \"email\": \"sophie.martin@example.com\",\n      \"motDePasse\": \"motdepasse456\",\n      \"téléphone\": \"0698765432\",\n      \"role\": \"PROPRIÉTAIRE\",\n      \"scoreSatisfaction\": 5.0,\n      \"anneeNaissance\": 1988,\n      \"sexe\": \"FEMME\",\n      \"dateCréation\": \"2022-01-01\"\n    }\n  },\n  \"dateArrive\": \"2024-12-20\",\n  \"dateSortie\": \"2024-12-27\",\n  \"dateReservation\": \"2024-10-25\",\n  \"prix\": 1.0,\n  \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{firebnb}}/Reservation/2",
+									"host": [
+										"{{firebnb}}"
+									],
+									"path": [
+										"Reservation",
+										"2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Supprimer une reservation en vrai Copy",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{serveur1}}/Reservation/4",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation",
+										"4"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "créer reservation",
+							"protocolProfileBehavior": {
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"locataire\": {\n    \"id\": 1,\n    \"nom\": \"Dupont\",\n    \"prénom\": \"Jean\",\n    \"email\": \"jean.dupont@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2022-01-01\"\n  },\n  \"propriété\": {\n    \"id\": 1,\n    \"titre\": \"Maison de campagne\",\n    \"description\": \"Belle maison avec vue sur la montagne\",\n    \"adresse\": \"123 Rue des Alpes, Lyon\",\n    \"nbChambres\": 3,\n    \"nbSallesDeBain\": 2,\n    \"capacitéMax\": 6,\n    \"prixParNuit\": 120.0,\n    \"animauxAcceptes\": true,\n    \"propriétaire\": {\n      \"id\": 2,\n      \"nom\": \"Martin\",\n      \"prénom\": \"Sophie\",\n      \"email\": \"sophie.martin@example.com\",\n      \"motDePasse\": \"motdepasse456\",\n      \"téléphone\": \"0698765432\",\n      \"role\": \"PROPRIÉTAIRE\",\n      \"scoreSatisfaction\": 5.0,\n      \"anneeNaissance\": 1988,\n      \"sexe\": \"FEMME\",\n      \"dateCréation\": \"2022-01-01\"\n    }\n  },\n  \"dateArrive\": \"2024-12-20\",\n  \"dateSortie\": \"2024-12-25\",\n  \"dateReservation\": \"2024-10-25\",\n  \"prix\": 840.0,\n  \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur1}}/Reservation",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			],
+			"auth": {
+				"type": "oauth2",
+				"oauth2": [
+					{
+						"key": "accessTokenUrl",
+						"value": "https://dev-8dddptjinchz16ai.us.auth0.com/oauth/token",
+						"type": "string"
+					},
+					{
+						"key": "tokenRequestParams",
+						"value": [
+							{
+								"key": "audience",
+								"value": "https://firebnb.com",
+								"enabled": true,
+								"send_as": "request_body"
+							}
+						],
+						"type": "any"
+					},
+					{
+						"key": "tokenName",
+						"value": "userFirebnbToken",
+						"type": "string"
+					},
+					{
+						"key": "password",
+						"value": "{{userFirebnb mdp}}",
+						"type": "string"
+					},
+					{
+						"key": "username",
+						"value": "{{userFirebnb ID}}",
+						"type": "string"
+					},
+					{
+						"key": "clientSecret",
+						"value": "{{Selim_Client secret }}",
+						"type": "string"
+					},
+					{
+						"key": "clientId",
+						"value": "{{Selim_Client}}",
+						"type": "string"
+					},
+					{
+						"key": "scope",
+						"value": "openid",
+						"type": "string"
+					},
+					{
+						"key": "grant_type",
+						"value": "password_credentials",
+						"type": "string"
+					},
+					{
+						"key": "addTokenTo",
+						"value": "header",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Reservation Copy",
+					"item": [
+						{
+							"name": "afficher reservation",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur1}}/Reservation",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "avoir tous les reservations par id en vrai vie Copy",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"utilisateurId\": 1,\n    \"proprieteId\": 2,\n    \"dateArrive\": \"2024-12-01\",\n    \"dateSortie\": \"2024-12-10\",\n    \"dateReservation\": \"2024-11-12\",\n    \"prix\": 100.0,\n    \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur1}}/Reservation/3",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation",
+										"3"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Par status",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{firebnb}}/Reservation/status/EN_ATTENTE",
+									"host": [
+										"{{firebnb}}"
+									],
+									"path": [
+										"Reservation",
+										"status",
+										"EN_ATTENTE"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "creation d'une reservation en vrai Copy",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"locataire\": {\n    \"id\": 1,\n    \"nom\": \"Dupont\",\n    \"prénom\": \"Jean\",\n    \"email\": \"jean.dupont@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2022-01-01\"\n  },\n  \"propriété\": {\n    \"id\": 1,\n    \"titre\": \"Maison de campagne\",\n    \"description\": \"Belle maison avec vue sur la montagne\",\n    \"adresse\": \"123 Rue des Alpes, Lyon\",\n    \"nbChambres\": 3,\n    \"nbSallesDeBain\": 2,\n    \"capacitéMax\": 6,\n    \"prixParNuit\": 120.0,\n    \"animauxAcceptes\": true,\n    \"propriétaire\": {\n      \"id\": 2,\n      \"nom\": \"Martin\",\n      \"prénom\": \"Sophie\",\n      \"email\": \"sophie.martin@example.com\",\n      \"motDePasse\": \"motdepasse456\",\n      \"téléphone\": \"0698765432\",\n      \"role\": \"PROPRIÉTAIRE\",\n      \"scoreSatisfaction\": 5.0,\n      \"anneeNaissance\": 1988,\n      \"sexe\": \"FEMME\",\n      \"dateCréation\": \"2022-01-01\"\n    }\n  },\n  \"dateArrive\": \"2024-12-20\",\n  \"dateSortie\": \"2024-12-27\",\n  \"dateReservation\": \"2024-10-25\",\n  \"prix\": 840.0,\n  \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{firebnb}}/Reservation",
+									"host": [
+										"{{firebnb}}"
+									],
+									"path": [
+										"Reservation"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modification d'une reservation en vrai Copy",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"locataire\": {\n    \"id\": 1,\n    \"nom\": \"Dupont\",\n    \"prénom\": \"Jean\",\n    \"email\": \"jean.dupont@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2022-01-01\"\n  },\n  \"propriété\": {\n    \"id\": 1,\n    \"titre\": \"Maison de campagne\",\n    \"description\": \"Belle maison avec vue sur la montagne\",\n    \"adresse\": \"123 Rue des Alpes, Lyon\",\n    \"nbChambres\": 3,\n    \"nbSallesDeBain\": 2,\n    \"capacitéMax\": 6,\n    \"prixParNuit\": 120.0,\n    \"animauxAcceptes\": true,\n    \"propriétaire\": {\n      \"id\": 2,\n      \"nom\": \"Martin\",\n      \"prénom\": \"Sophie\",\n      \"email\": \"sophie.martin@example.com\",\n      \"motDePasse\": \"motdepasse456\",\n      \"téléphone\": \"0698765432\",\n      \"role\": \"PROPRIÉTAIRE\",\n      \"scoreSatisfaction\": 5.0,\n      \"anneeNaissance\": 1988,\n      \"sexe\": \"FEMME\",\n      \"dateCréation\": \"2022-01-01\"\n    }\n  },\n  \"dateArrive\": \"2024-12-20\",\n  \"dateSortie\": \"2025-02-31\",\n  \"dateReservation\": \"2024-10-25\",\n  \"prix\": 1.0,\n  \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{firebnb}}/Reservation/1",
+									"host": [
+										"{{firebnb}}"
+									],
+									"path": [
+										"Reservation",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Supprimer une reservation en vrai Copy",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{firebnb}}/Reservation/10",
+									"host": [
+										"{{firebnb}}"
+									],
+									"path": [
+										"Reservation",
+										"10"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "créer reservation",
+							"protocolProfileBehavior": {
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"locataire\": {\n    \"id\": 1,\n    \"nom\": \"Dupont\",\n    \"prénom\": \"Jean\",\n    \"email\": \"jean.dupont@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2022-01-01\"\n  },\n  \"propriété\": {\n    \"id\": 1,\n    \"titre\": \"Maison de campagne\",\n    \"description\": \"Belle maison avec vue sur la montagne\",\n    \"adresse\": \"123 Rue des Alpes, Lyon\",\n    \"nbChambres\": 3,\n    \"nbSallesDeBain\": 2,\n    \"capacitéMax\": 6,\n    \"prixParNuit\": 120.0,\n    \"animauxAcceptes\": true,\n    \"propriétaire\": {\n      \"id\": 2,\n      \"nom\": \"Martin\",\n      \"prénom\": \"Sophie\",\n      \"email\": \"sophie.martin@example.com\",\n      \"motDePasse\": \"motdepasse456\",\n      \"téléphone\": \"0698765432\",\n      \"role\": \"PROPRIÉTAIRE\",\n      \"scoreSatisfaction\": 5.0,\n      \"anneeNaissance\": 1988,\n      \"sexe\": \"FEMME\",\n      \"dateCréation\": \"2022-01-01\"\n    }\n  },\n  \"dateArrive\": \"2024-12-20\",\n  \"dateSortie\": \"2024-12-27\",\n  \"dateReservation\": \"2024-10-25\",\n  \"prix\": 840.0,\n  \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur1}}/Reservation",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Utilisateur Copy",
+					"item": [
+						{
+							"name": "afficher utilisateurs",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher utilisateur par id",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/2",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher un autre utilisateur par id Copy",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/2",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "rechercher tous utilisateurs par role en tant que ADMIN seulement",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs?role=LOCATAIRE",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "LOCATAIRE"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher réservations par utilisateur id",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/1/reservations/11",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"1",
+										"reservations",
+										"11"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher réservation id par utilisateur id",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/1/reservations/2",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"1",
+										"reservations",
+										"2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir réservations d'un autre utilisateur",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://idefix.dti.crosemont.quebec:9048/api/utilisateurs/4/reservations",
+									"protocol": "http",
+									"host": [
+										"idefix",
+										"dti",
+										"crosemont",
+										"quebec"
+									],
+									"port": "9048",
+									"path": [
+										"api",
+										"utilisateurs",
+										"4",
+										"reservations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "créer utilisateur",
+							"protocolProfileBehavior": {
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"nom\": \"ben othman\",\n    \"prénom\": \"selim\",\n    \"email\": \"selim14.benothman@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2024-11-12\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modifier numéro d'utilisateur ou nom",
+							"protocolProfileBehavior": {
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"nom\": \"ben othman\",\r\n    \"prénom\": \"selim\",\r\n    \"email\": \"selim.benothman@example.com\",\r\n    \"motDePasse\": \"motdepasse123\",\r\n    \"téléphone\": \"0612345678\",\r\n    \"role\": \"PROPRIETAIRE\",\r\n    \"scoreSatisfaction\": 4.5,\r\n    \"anneeNaissance\": 1990,\r\n    \"sexe\": \"HOMME\",\r\n    \"dateCréation\": \"2024-11-12\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/9",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"9"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "modifier son prénom",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"Prénom\": \"Selimmmmmm\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{serveur}}/utilisateurs/2",
+											"host": [
+												"{{serveur}}"
+											],
+											"path": [
+												"utilisateurs",
+												"2"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json",
+											"description": "",
+											"type": "text"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": 2,\n    \"nom\": \"Ben Othman\",\n    \"prénom\": \"Selimmmmm\",\n    \"email\": \"selim.benothman@example.com\",\n    \"téléphone\": \"514-555-5678\",\n    \"role\": \"locataire\",\n    \"scoreSatisfaction\":0.0,\n    \"anneNaissance\": 1992,\n    \"sexe\": \"Homme\",\n    \"dateCreation\": \"20-10-2024\"\n}"
+								},
+								{
+									"name": "modifier son numéro de téléphone",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"Téléphone\": \"123-456-7890\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{serveur}}/utilisateurs/1",
+											"host": [
+												"{{serveur}}"
+											],
+											"path": [
+												"utilisateurs",
+												"1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json",
+											"description": "",
+											"type": "text"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"id\": 1,\n    \"nom\": \"Barbier\",\n    \"prénom\": \"Josephine\",\n    \"email\": \"josephine@gmail.com\",\n    \"téléphone\": \"514-444-4733\",\n    \"role\": \"propriétaire\",\n    \"scoreSatisfaction\":2.9,\n    \"anneNaissance\": 2002,\n    \"sexe\": \"Femme\",\n    \"dateCreation\": \"2024-02-02\"\n}"
+								}
+							]
+						},
+						{
+							"name": "supprimer utilisateurs par id",
+							"protocolProfileBehavior": {
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/4",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"4"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "supprimer utilisateur par id existant",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{serveur}}/utilisateurs/1",
+											"host": [
+												"{{serveur}}"
+											],
+											"path": [
+												"utilisateurs",
+												"1"
+											]
+										}
+									},
+									"status": "No Content",
+									"code": 204,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json",
+											"description": "",
+											"type": "text"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								},
+								{
+									"name": "supprimer un utilisateur inexistant",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{serveur}}/utilisateurs/3",
+											"host": [
+												"{{serveur}}"
+											],
+											"path": [
+												"utilisateurs",
+												"3"
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json",
+											"description": "",
+											"type": "text"
+										}
+									],
+									"cookie": [],
+									"body": "{\r\n    \"message\": \"404 Utilisateur Not Found\"\r\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Propriété Copy",
+					"item": [
+						{
+							"name": "Obtenir une propriété selon l'id",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{server}}/propriétés/1",
+									"host": [
+										"{{server}}"
+									],
+									"path": [
+										"propriétés",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "rechercher propriété par",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/propriétés/recherche?capacitéMax=10&prixParNuit=350&adresse=Paris&dateDebut=1733011200000&dateFin=1733788800000",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés",
+										"recherche"
+									],
+									"query": [
+										{
+											"key": "capacitéMax",
+											"value": "10"
+										},
+										{
+											"key": "prixParNuit",
+											"value": "350"
+										},
+										{
+											"key": "adresse",
+											"value": "Paris"
+										},
+										{
+											"key": "dateDebut",
+											"value": "1733011200000"
+										},
+										{
+											"key": "dateFin",
+											"value": "1733788800000"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir des propriétés selon le prix par nuit",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{server}}/propriétés?prixParNuit=130",
+									"host": [
+										"{{server}}"
+									],
+									"path": [
+										"propriétés"
+									],
+									"query": [
+										{
+											"key": "prixParNuit",
+											"value": "130"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir des propriétés selon les équipements",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{server}}/propriétés?equipements=piscine",
+									"host": [
+										"{{server}}"
+									],
+									"path": [
+										"propriétés"
+									],
+									"query": [
+										{
+											"key": "equipements",
+											"value": "piscine"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir des propriétés selon la disponibilité",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{server}}/propriétés?dateDebut=1733011200000&dateFin=1733788800000",
+									"host": [
+										"{{server}}"
+									],
+									"path": [
+										"propriétés"
+									],
+									"query": [
+										{
+											"key": "dateDebut",
+											"value": "1733011200000"
+										},
+										{
+											"key": "dateFin",
+											"value": "1733788800000"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir les propriétés selon la capacité, le prix, l'adresse et les dates",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{server}}/propriétés/recherche?prixParNuit=276.0&adresse=Lyon",
+									"host": [
+										"{{server}}"
+									],
+									"path": [
+										"propriétés",
+										"recherche"
+									],
+									"query": [
+										{
+											"key": "capacitéMax",
+											"value": "2",
+											"disabled": true
+										},
+										{
+											"key": "prixParNuit",
+											"value": "276.0"
+										},
+										{
+											"key": "adresse",
+											"value": "Lyon"
+										},
+										{
+											"key": "dateDebut",
+											"value": "2024-11-18",
+											"disabled": true
+										},
+										{
+											"key": "dateFin",
+											"value": "2024-11-23",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Créer propriété",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"titre\": \"Penthouse\",\r\n  \"description\": \"Superbe penthouse avec terrasse et vue sur le centre-ville.\",\r\n  \"adresse\": \"123 Rue du Centre, Montréal, Québec, Canada\",\r\n  \"nbChambres\": 4,\r\n  \"nbSallesDeBain\": 2,\r\n  \"capaciteMax\": 8,\r\n  \"prixParNuit\": 250.0,\r\n  \"photos\": [\"imagePenthouse.png\"],\r\n  \"equipements\": [\r\n    \"Wifi\",\r\n    \"Parking\"\r\n  ],\r\n  \"datesDisponibles\": [\r\n    {\r\n      \"dateDebut\": \"2024-12-01\",\r\n      \"dateFin\": \"2024-12-31\"\r\n    },\r\n    {\r\n      \"dateDebut\": \"2025-01-01\",\r\n      \"dateFin\": \"2025-01-15\"\r\n    }\r\n  ],\r\n  \"animauxAcceptes\": true,\r\n  \"propriétaire\": {\r\n    \"id\": 2,\r\n            \"nom\": \"Martin\",\r\n            \"prénom\": \"Sophie\",\r\n            \"email\": \"sophie.martin@example.com\",\r\n            \"motDePasse\": \"motdepasse456\",\r\n            \"téléphone\": \"0698765432\",\r\n            \"role\": \"PROPRIÉTAIRE\",\r\n            \"scoreSatisfaction\": 5.0,\r\n            \"anneeNaissance\": 1988,\r\n            \"sexe\": \"FEMME\",\r\n            \"dateCréation\": \"2024-11-13\"\r\n     \r\n  }\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/propriétés",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Modifier une propriéte",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"titre\": \"Nouveau Penthouse\",\r\n  \"description\": \"Superbe penthouse avec terrasse et vue sur le centre-ville.\",\r\n  \"adresse\": \"123 Rue du Centre, Montréal, Québec, Canada\",\r\n  \"nbChambres\": 4,\r\n  \"nbSallesDeBain\": 2,\r\n  \"capaciteMax\": 8,\r\n  \"prixParNuit\": 250.0,\r\n  \"photos\": [\"imagePenthouse.png\"],\r\n  \"equipements\": [\r\n    \"Wifi\",\r\n    \"Parking\"\r\n  ],\r\n  \"datesDisponibles\": [\r\n    {\r\n      \"dateDebut\": \"2024-12-01\",\r\n      \"dateFin\": \"2024-12-31\"\r\n    },\r\n    {\r\n      \"dateDebut\": \"2025-01-01\",\r\n      \"dateFin\": \"2025-01-15\"\r\n    }\r\n  ],\r\n  \"animauxAcceptes\": true,\r\n  \"propriétaire\": {\r\n    \"id\": 2,\r\n            \"nom\": \"Martin\",\r\n            \"prénom\": \"Sophie\",\r\n            \"email\": \"sophie.martin@example.com\",\r\n            \"motDePasse\": \"motdepasse456\",\r\n            \"téléphone\": \"0698765432\",\r\n            \"role\": \"PROPRIÉTAIRE\",\r\n            \"scoreSatisfaction\": 5.0,\r\n            \"anneeNaissance\": 1988,\r\n            \"sexe\": \"FEMME\",\r\n            \"dateCréation\": \"2024-11-13\"   \r\n  }\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{server}}/propriétés/6",
+									"host": [
+										"{{server}}"
+									],
+									"path": [
+										"propriétés",
+										"6"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Supprimer une propriété",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{server}}/propriétés/1",
+									"host": [
+										"{{server}}"
+									],
+									"path": [
+										"propriétés",
+										"1"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			],
+			"auth": {
+				"type": "oauth2",
+				"oauth2": [
+					{
+						"key": "accessTokenUrl",
+						"value": "https://dev-8dddptjinchz16ai.us.auth0.com/oauth/token",
+						"type": "string"
+					},
+					{
+						"key": "tokenName",
+						"value": "AdminToken",
+						"type": "string"
+					},
+					{
+						"key": "tokenRequestParams",
+						"value": [
+							{
+								"key": "audience",
+								"value": "https://firebnb.com",
+								"enabled": true,
+								"send_as": "request_body"
+							}
+						],
+						"type": "any"
+					},
+					{
+						"key": "password",
+						"value": "selim2020.",
+						"type": "string"
+					},
+					{
+						"key": "username",
+						"value": "adminfirebnb@gmail.com",
+						"type": "string"
+					},
+					{
+						"key": "clientSecret",
+						"value": "{{Selim_Client secret }}",
+						"type": "string"
+					},
+					{
+						"key": "clientId",
+						"value": "{{Selim_Client}}",
+						"type": "string"
+					},
+					{
+						"key": "scope",
+						"value": "openid",
+						"type": "string"
+					},
+					{
+						"key": "grant_type",
+						"value": "password_credentials",
+						"type": "string"
+					},
+					{
+						"key": "addTokenTo",
+						"value": "header",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Guest",
+			"item": [
+				{
+					"name": "afficher utilisateurs",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "afficher utilisateur par id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs/2",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "rechercher tous utilisateurs par role en tant que ADMIN seulement",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs?role=LOCATAIRE",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs"
+							],
+							"query": [
+								{
+									"key": "role",
+									"value": "LOCATAIRE"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "afficher réservations par utilisateur id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs/1/reservations",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs",
+								"1",
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "afficher réservation id par utilisateur id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs/2/reservations/2",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs",
+								"2",
+								"reservations",
+								"2"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "afficher réservation id par utilisateur id",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/1/reservations/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"1",
+										"reservations",
+										"1"
+									]
+								}
+							},
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json",
+									"description": "",
+									"type": "text"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 2,\n    \"locataire\": {\n        \"id\": 1,\n        \"nom\": \"Dupont\",\n        \"prénom\": \"Jean\",\n        \"email\": \"jean.dupont@example.com\",\n        \"motDePasse\": \"motdepasse123\",\n        \"téléphone\": \"0612345678\",\n        \"role\": \"LOCATAIRE\",\n        \"scoreSatisfaction\": 4.5,\n        \"anneeNaissance\": 1990,\n        \"sexe\": \"HOMME\",\n        \"dateCréation\": \"2024-11-12\"\n    },\n    \"propriété\": {\n        \"id\": 2,\n        \"titre\": \"Appartement en ville\",\n        \"description\": \"Appartement moderne en plein centre-ville\",\n        \"type\": \"Maison\",\n        \"adresse\": \"45 Boulevard Haussmann, Paris\",\n        \"nbChambres\": 2,\n        \"nbSallesDeBain\": 1,\n        \"capacitéMax\": 4,\n        \"prixParNuit\": 90,\n        \"photos\": [],\n        \"equipements\": [],\n        \"datesDisponibles\": [\n            {\n                \"dateDebut\": \"2024-12-01\",\n                \"dateFin\": \"2024-12-31\"\n            },\n            {\n                \"dateDebut\": \"2025-01-01\",\n                \"dateFin\": \"2025-01-15\"\n            }\n        ],\n        \"animauxAcceptes\": false,\n        \"propriétaire\": {\n            \"id\": 2,\n            \"nom\": \"Martin\",\n            \"prénom\": \"Sophie\",\n            \"email\": \"sophie.martin@example.com\",\n            \"motDePasse\": \"motdepasse456\",\n            \"téléphone\": \"0698765432\",\n            \"role\": \"PROPRIÉTAIRE\",\n            \"scoreSatisfaction\": 5,\n            \"anneeNaissance\": 1988,\n            \"sexe\": \"FEMME\",\n            \"dateCréation\": \"2024-11-12\"\n        }\n    },\n    \"dateArrivée\": \"2025-01-10\",\n    \"dateDépart\": \"2025-01-15\",\n    \"dateRéservation\": \"2024-10-26\",\n    \"prix\": 450,\n    \"status\": \"ACCEPTE\"\n}"
+						}
+					]
+				},
+				{
+					"name": "créer utilisateur",
+					"protocolProfileBehavior": {
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"ben othman\",\n    \"prénom\": \"selim\",\n    \"email\": \"selim@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2024-11-12\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "modifier numéro d'utilisateur ou nom",
+					"protocolProfileBehavior": {
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nom\": \"Martin\",\r\n    \"prénom\": \"Marie\",\r\n    \"email\": \"marie.martin@example.com\",\r\n    \"motDePasse\": \"password123\",\r\n    \"téléphone\": \"0987654321\",\r\n    \"role\": \"PROPRIÉTAIRE\",\r\n    \"scoreSatisfaction\": 4.8,\r\n    \"anneeNaissance\": 1990,\r\n    \"sexe\": \"FEMME\",\r\n    \"dateCréation\": \"2024-12-07\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs/9",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs",
+								"9"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "modifier son prénom",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"Prénom\": \"Selimmmmmm\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/2",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"2"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json",
+									"description": "",
+									"type": "text"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": 2,\n    \"nom\": \"Ben Othman\",\n    \"prénom\": \"Selimmmmm\",\n    \"email\": \"selim.benothman@example.com\",\n    \"téléphone\": \"514-555-5678\",\n    \"role\": \"locataire\",\n    \"scoreSatisfaction\":0.0,\n    \"anneNaissance\": 1992,\n    \"sexe\": \"Homme\",\n    \"dateCreation\": \"20-10-2024\"\n}"
+						},
+						{
+							"name": "modifier son numéro de téléphone",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"Téléphone\": \"123-456-7890\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json",
+									"description": "",
+									"type": "text"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"nom\": \"Barbier\",\n    \"prénom\": \"Josephine\",\n    \"email\": \"josephine@gmail.com\",\n    \"téléphone\": \"514-444-4733\",\n    \"role\": \"propriétaire\",\n    \"scoreSatisfaction\":2.9,\n    \"anneNaissance\": 2002,\n    \"sexe\": \"Femme\",\n    \"dateCreation\": \"2024-02-02\"\n}"
+						}
+					]
+				},
+				{
+					"name": "supprimer utilisateurs par id",
+					"protocolProfileBehavior": {
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs/8",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs",
+								"8"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "supprimer utilisateur par id existant",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"1"
+									]
+								}
+							},
+							"status": "No Content",
+							"code": 204,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json",
+									"description": "",
+									"type": "text"
+								}
+							],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "supprimer un utilisateur inexistant",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/3",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"3"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json",
+									"description": "",
+									"type": "text"
+								}
+							],
+							"cookie": [],
+							"body": "{\r\n    \"message\": \"404 Utilisateur Not Found\"\r\n}"
+						}
+					]
+				}
+			],
+			"auth": {
+				"type": "oauth2",
+				"oauth2": [
+					{
+						"key": "tokenRequestParams",
+						"value": [
+							{
+								"key": "audience",
+								"value": "https://firebnb.com",
+								"enabled": true,
+								"send_as": "request_body"
+							}
+						],
+						"type": "any"
+					},
+					{
+						"key": "tokenName",
+						"value": "firebnb",
+						"type": "string"
+					},
+					{
+						"key": "scope",
+						"value": "openid",
+						"type": "string"
+					},
+					{
+						"key": "password",
+						"value": "selim2020.",
+						"type": "string"
+					},
+					{
+						"key": "username",
+						"value": "selim@example.com",
+						"type": "string"
+					},
+					{
+						"key": "grant_type",
+						"value": "password_credentials",
+						"type": "string"
+					},
+					{
+						"key": "clientSecret",
+						"value": "{{Selim_Client secret }}",
+						"type": "string"
+					},
+					{
+						"key": "clientId",
+						"value": "{{Selim_Client}}",
+						"type": "string"
+					},
+					{
+						"key": "accessTokenUrl",
+						"value": "https://dev-8dddptjinchz16ai.us.auth0.com/oauth/token",
+						"type": "string"
+					},
+					{
+						"key": "authUrl",
+						"value": "https://dev-8dddptjinchz16ai.us.auth0.com/oauth/token",
+						"type": "string"
+					},
+					{
+						"key": "addTokenTo",
+						"value": "header",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Propriétaire",
+			"item": [
+				{
+					"name": "Reservation Copy 2",
+					"item": [
+						{
+							"name": "afficher reservation",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur1}}/Reservation",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "avoir tous les reservations par id en vrai vie Copy",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"utilisateurId\": 1,\n    \"proprieteId\": 2,\n    \"dateArrive\": \"2024-12-01\",\n    \"dateSortie\": \"2024-12-10\",\n    \"dateReservation\": \"2024-11-12\",\n    \"prix\": 100.0,\n    \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur1}}/Reservation/1",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Par status",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{firebnb}}/Reservation/status/EN_ATTENTE",
+									"host": [
+										"{{firebnb}}"
+									],
+									"path": [
+										"Reservation",
+										"status",
+										"EN_ATTENTE"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "creation d'une reservation en vrai Copy",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"locataire\": {\n    \"id\": 1,\n    \"nom\": \"Dupont\",\n    \"prénom\": \"Jean\",\n    \"email\": \"jean.dupont@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2022-01-01\"\n  },\n  \"propriété\": {\n    \"id\": 1,\n    \"titre\": \"Maison de campagne\",\n    \"description\": \"Belle maison avec vue sur la montagne\",\n    \"adresse\": \"123 Rue des Alpes, Lyon\",\n    \"nbChambres\": 3,\n    \"nbSallesDeBain\": 2,\n    \"capacitéMax\": 6,\n    \"prixParNuit\": 120.0,\n    \"animauxAcceptes\": true,\n    \"propriétaire\": {\n      \"id\": 2,\n      \"nom\": \"Martin\",\n      \"prénom\": \"Sophie\",\n      \"email\": \"sophie.martin@example.com\",\n      \"motDePasse\": \"motdepasse456\",\n      \"téléphone\": \"0698765432\",\n      \"role\": \"PROPRIÉTAIRE\",\n      \"scoreSatisfaction\": 5.0,\n      \"anneeNaissance\": 1988,\n      \"sexe\": \"FEMME\",\n      \"dateCréation\": \"2022-01-01\"\n    }\n  },\n  \"dateArrive\": \"2024-12-20\",\n  \"dateSortie\": \"2024-12-27\",\n  \"dateReservation\": \"2024-10-25\",\n  \"prix\": 840.0,\n  \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{firebnb}}/Reservation",
+									"host": [
+										"{{firebnb}}"
+									],
+									"path": [
+										"Reservation"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modification d'une reservation en vrai Copy",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"locataire\": {\n    \"id\": 1,\n    \"nom\": \"Dupont\",\n    \"prénom\": \"Jean\",\n    \"email\": \"jean.dupont@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2022-01-01\"\n  },\n  \"propriété\": {\n    \"id\": 1,\n    \"titre\": \"Maison de campagne\",\n    \"description\": \"Belle maison avec vue sur la montagne\",\n    \"adresse\": \"123 Rue des Alpes, Lyon\",\n    \"nbChambres\": 3,\n    \"nbSallesDeBain\": 2,\n    \"capacitéMax\": 6,\n    \"prixParNuit\": 120.0,\n    \"animauxAcceptes\": true,\n    \"propriétaire\": {\n      \"id\": 2,\n      \"nom\": \"Martin\",\n      \"prénom\": \"Sophie\",\n      \"email\": \"sophie.martin@example.com\",\n      \"motDePasse\": \"motdepasse456\",\n      \"téléphone\": \"0698765432\",\n      \"role\": \"PROPRIÉTAIRE\",\n      \"scoreSatisfaction\": 5.0,\n      \"anneeNaissance\": 1988,\n      \"sexe\": \"FEMME\",\n      \"dateCréation\": \"2022-01-01\"\n    }\n  },\n  \"dateArrive\": \"2024-12-20\",\n  \"dateSortie\": \"2024-12-27\",\n  \"dateReservation\": \"2024-10-25\",\n  \"prix\": 1.0,\n  \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{firebnb}}/Reservation/16",
+									"host": [
+										"{{firebnb}}"
+									],
+									"path": [
+										"Reservation",
+										"16"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Supprimer une reservation en vrai Copy",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{firebnb}}/Reservation/14",
+									"host": [
+										"{{firebnb}}"
+									],
+									"path": [
+										"Reservation",
+										"14"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "créer reservation",
+							"protocolProfileBehavior": {
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"locataire\": {\n    \"id\": 1,\n    \"nom\": \"Dupont\",\n    \"prénom\": \"Jean\",\n    \"email\": \"jean.dupont@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2022-01-01\"\n  },\n  \"propriété\": {\n    \"id\": 1,\n    \"titre\": \"Maison de campagne\",\n    \"description\": \"Belle maison avec vue sur la montagne\",\n    \"adresse\": \"123 Rue des Alpes, Lyon\",\n    \"nbChambres\": 3,\n    \"nbSallesDeBain\": 2,\n    \"capacitéMax\": 6,\n    \"prixParNuit\": 120.0,\n    \"animauxAcceptes\": true,\n    \"propriétaire\": {\n      \"id\": 2,\n      \"nom\": \"Martin\",\n      \"prénom\": \"Sophie\",\n      \"email\": \"sophie.martin@example.com\",\n      \"motDePasse\": \"motdepasse456\",\n      \"téléphone\": \"0698765432\",\n      \"role\": \"PROPRIÉTAIRE\",\n      \"scoreSatisfaction\": 5.0,\n      \"anneeNaissance\": 1988,\n      \"sexe\": \"FEMME\",\n      \"dateCréation\": \"2022-01-01\"\n    }\n  },\n  \"dateArrive\": \"2024-12-20\",\n  \"dateSortie\": \"2024-12-27\",\n  \"dateReservation\": \"2024-10-25\",\n  \"prix\": 840.0,\n  \"status\": \"EN_ATTENTE\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur1}}/Reservation",
+									"host": [
+										"{{serveur1}}"
+									],
+									"path": [
+										"Reservation"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Utilisateur Copy 2",
+					"item": [
+						{
+							"name": "afficher utilisateurs",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher utilisateur par id",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/2",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher un autre utilisateur par id Copy",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "rechercher tous utilisateurs par role en tant que ADMIN seulement",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs?role=LOCATAIRE",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "LOCATAIRE"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher réservations par utilisateur id",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/2/reservations",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"2",
+										"reservations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "afficher réservation id par utilisateur id",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/2/reservations/2",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"2",
+										"reservations",
+										"2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir réservations d'un autre utilisateur",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://idefix.dti.crosemont.quebec:9048/api/utilisateurs/4/reservations",
+									"protocol": "http",
+									"host": [
+										"idefix",
+										"dti",
+										"crosemont",
+										"quebec"
+									],
+									"port": "9048",
+									"path": [
+										"api",
+										"utilisateurs",
+										"4",
+										"reservations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "créer utilisateur",
+							"protocolProfileBehavior": {
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"nom\": \"ben othman\",\n    \"prénom\": \"selim\",\n    \"email\": \"selim.be2nothman@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2024-11-12\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "modifier numéro d'utilisateur ou nom",
+							"protocolProfileBehavior": {
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"nom\": \"ben othman\",\r\n    \"prénom\": \"selim\",\r\n    \"email\": \"selim.benothman@example.com\",\r\n    \"motDePasse\": \"motdepasse123\",\r\n    \"téléphone\": \"0612345678\",\r\n    \"role\": \"PROPRIETAIREE\",\r\n    \"scoreSatisfaction\": 4.5,\r\n    \"anneeNaissance\": 1990,\r\n    \"sexe\": \"HOMME\",\r\n    \"dateCréation\": \"2024-11-12\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/9",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"9"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "modifier son prénom",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"Prénom\": \"Selimmmmmm\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{serveur}}/utilisateurs/2",
+											"host": [
+												"{{serveur}}"
+											],
+											"path": [
+												"utilisateurs",
+												"2"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json",
+											"description": "",
+											"type": "text"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": 2,\n    \"nom\": \"Ben Othman\",\n    \"prénom\": \"Selimmmmm\",\n    \"email\": \"selim.benothman@example.com\",\n    \"téléphone\": \"514-555-5678\",\n    \"role\": \"locataire\",\n    \"scoreSatisfaction\":0.0,\n    \"anneNaissance\": 1992,\n    \"sexe\": \"Homme\",\n    \"dateCreation\": \"20-10-2024\"\n}"
+								},
+								{
+									"name": "modifier son numéro de téléphone",
+									"originalRequest": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"Téléphone\": \"123-456-7890\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{serveur}}/utilisateurs/1",
+											"host": [
+												"{{serveur}}"
+											],
+											"path": [
+												"utilisateurs",
+												"1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json",
+											"description": "",
+											"type": "text"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"id\": 1,\n    \"nom\": \"Barbier\",\n    \"prénom\": \"Josephine\",\n    \"email\": \"josephine@gmail.com\",\n    \"téléphone\": \"514-444-4733\",\n    \"role\": \"propriétaire\",\n    \"scoreSatisfaction\":2.9,\n    \"anneNaissance\": 2002,\n    \"sexe\": \"Femme\",\n    \"dateCreation\": \"2024-02-02\"\n}"
+								}
+							]
+						},
+						{
+							"name": "supprimer utilisateurs par id",
+							"protocolProfileBehavior": {
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/8",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"8"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "supprimer utilisateur par id existant",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{serveur}}/utilisateurs/1",
+											"host": [
+												"{{serveur}}"
+											],
+											"path": [
+												"utilisateurs",
+												"1"
+											]
+										}
+									},
+									"status": "No Content",
+									"code": 204,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json",
+											"description": "",
+											"type": "text"
+										}
+									],
+									"cookie": [],
+									"body": ""
+								},
+								{
+									"name": "supprimer un utilisateur inexistant",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{serveur}}/utilisateurs/3",
+											"host": [
+												"{{serveur}}"
+											],
+											"path": [
+												"utilisateurs",
+												"3"
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json",
+											"description": "",
+											"type": "text"
+										}
+									],
+									"cookie": [],
+									"body": "{\r\n    \"message\": \"404 Utilisateur Not Found\"\r\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Propriété Copy 2",
+					"item": [
+						{
+							"name": "Obtenir une propriété selon l'id",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/propriétés/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "rechercher propriété par",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true,
+								"protocolVersion": "http1"
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/propriétés/recherche?capacitéMax=10&prixParNuit=350&adresse=Paris&dateDebut=1733011200000&dateFin=1733788800000",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés",
+										"recherche"
+									],
+									"query": [
+										{
+											"key": "capacitéMax",
+											"value": "10"
+										},
+										{
+											"key": "prixParNuit",
+											"value": "350"
+										},
+										{
+											"key": "adresse",
+											"value": "Paris"
+										},
+										{
+											"key": "dateDebut",
+											"value": "1733011200000"
+										},
+										{
+											"key": "dateFin",
+											"value": "1733788800000"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir des propriétés selon le prix par nuit",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{server}}/propriétés?prixParNuit=130",
+									"host": [
+										"{{server}}"
+									],
+									"path": [
+										"propriétés"
+									],
+									"query": [
+										{
+											"key": "prixParNuit",
+											"value": "130"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir des propriétés selon les équipements",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/propriétés?equipements=piscine",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés"
+									],
+									"query": [
+										{
+											"key": "equipements",
+											"value": "piscine"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir des propriétés selon la disponibilité",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/propriétés?dateDebut=1733011200000&dateFin=1733788800000",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés"
+									],
+									"query": [
+										{
+											"key": "dateDebut",
+											"value": "1733011200000"
+										},
+										{
+											"key": "dateFin",
+											"value": "1733788800000"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Obtenir les propriétés selon la capacité, le prix, l'adresse et les dates",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/propriétés/recherche?prixParNuit=276.0&adresse=Lyon",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés",
+										"recherche"
+									],
+									"query": [
+										{
+											"key": "capacitéMax",
+											"value": "2",
+											"disabled": true
+										},
+										{
+											"key": "prixParNuit",
+											"value": "276.0"
+										},
+										{
+											"key": "adresse",
+											"value": "Lyon"
+										},
+										{
+											"key": "dateDebut",
+											"value": "2024-11-18",
+											"disabled": true
+										},
+										{
+											"key": "dateFin",
+											"value": "2024-11-23",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Créer propriété",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"titre\": \"Penthouse\",\r\n  \"description\": \"Superbe penthouse avec terrasse et vue sur le centre-ville.\",\r\n  \"adresse\": \"123 Rue du Centre, Montréal, Québec, Canada\",\r\n  \"nbChambres\": 4,\r\n  \"nbSallesDeBain\": 2,\r\n  \"capaciteMax\": 8,\r\n  \"prixParNuit\": 250.0,\r\n  \"photos\": [\"imagePenthouse.png\"],\r\n  \"equipements\": [\r\n    \"Wifi\",\r\n    \"Parking\"\r\n  ],\r\n  \"datesDisponibles\": [\r\n\r\n  ],\r\n  \"animauxAcceptes\": true,\r\n  \"propriétaire\": {\r\n    \"id\": 2,\r\n            \"nom\": \"Martin\",\r\n            \"prénom\": \"Sophie\",\r\n            \"email\": \"sophie.martin@example.com\",\r\n            \"motDePasse\": \"motdepasse456\",\r\n            \"téléphone\": \"0698765432\",\r\n            \"role\": \"PROPRIÉTAIRE\",\r\n            \"scoreSatisfaction\": 5.0,\r\n            \"anneeNaissance\": 1988,\r\n            \"sexe\": \"FEMME\",\r\n            \"dateCréation\": \"2024-11-13\"\r\n     \r\n  }\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/propriétés",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Modifier une propriéte",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"titre\": \"Nouveau Penthouse\",\r\n  \"description\": \"Superbe penthouse avec terrasse et vue sur le centre-ville.\",\r\n  \"adresse\": \"123 Rue du Centre, Montréal, Québec, Canada\",\r\n  \"nbChambres\": 4,\r\n  \"nbSallesDeBain\": 2,\r\n  \"capaciteMax\": 8,\r\n  \"prixParNuit\": 250.0,\r\n  \"photos\": [\"imagePenthouse.png\"],\r\n  \"equipements\": [\r\n    \"Wifi\",\r\n    \"Parking\"\r\n  ],\r\n  \"datesDisponibles\": [\r\n  ],\r\n  \"animauxAcceptes\": true,\r\n  \"propriétaire\": {\r\n    \"id\": 2,\r\n            \"nom\": \"Martin\",\r\n            \"prénom\": \"Sophie\",\r\n            \"email\": \"sophie.martin@example.com\",\r\n            \"motDePasse\": \"motdepasse456\",\r\n            \"téléphone\": \"0698765432\",\r\n            \"role\": \"PROPRIÉTAIRE\",\r\n            \"scoreSatisfaction\": 5.0,\r\n            \"anneeNaissance\": 1988,\r\n            \"sexe\": \"FEMME\",\r\n            \"dateCréation\": \"2024-11-13\"   \r\n  }\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/propriétés/6",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés",
+										"6"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Supprimer une propriété",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{serveur}}/propriétés/11",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"propriétés",
+										"11"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "afficher utilisateurs",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "afficher utilisateur par id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs/2",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "rechercher tous utilisateurs par role en tant que ADMIN seulement",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs?role=LOCATAIRE",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs"
+							],
+							"query": [
+								{
+									"key": "role",
+									"value": "LOCATAIRE"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "afficher réservations par utilisateur id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs/1/reservations",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs",
+								"1",
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "afficher réservation id par utilisateur id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true,
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs/2/reservations/2",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs",
+								"2",
+								"reservations",
+								"2"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "afficher réservation id par utilisateur id",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/1/reservations/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"1",
+										"reservations",
+										"1"
+									]
+								}
+							},
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json",
+									"description": "",
+									"type": "text"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 2,\n    \"locataire\": {\n        \"id\": 1,\n        \"nom\": \"Dupont\",\n        \"prénom\": \"Jean\",\n        \"email\": \"jean.dupont@example.com\",\n        \"motDePasse\": \"motdepasse123\",\n        \"téléphone\": \"0612345678\",\n        \"role\": \"LOCATAIRE\",\n        \"scoreSatisfaction\": 4.5,\n        \"anneeNaissance\": 1990,\n        \"sexe\": \"HOMME\",\n        \"dateCréation\": \"2024-11-12\"\n    },\n    \"propriété\": {\n        \"id\": 2,\n        \"titre\": \"Appartement en ville\",\n        \"description\": \"Appartement moderne en plein centre-ville\",\n        \"type\": \"Maison\",\n        \"adresse\": \"45 Boulevard Haussmann, Paris\",\n        \"nbChambres\": 2,\n        \"nbSallesDeBain\": 1,\n        \"capacitéMax\": 4,\n        \"prixParNuit\": 90,\n        \"photos\": [],\n        \"equipements\": [],\n        \"datesDisponibles\": [\n            {\n                \"dateDebut\": \"2024-12-01\",\n                \"dateFin\": \"2024-12-31\"\n            },\n            {\n                \"dateDebut\": \"2025-01-01\",\n                \"dateFin\": \"2025-01-15\"\n            }\n        ],\n        \"animauxAcceptes\": false,\n        \"propriétaire\": {\n            \"id\": 2,\n            \"nom\": \"Martin\",\n            \"prénom\": \"Sophie\",\n            \"email\": \"sophie.martin@example.com\",\n            \"motDePasse\": \"motdepasse456\",\n            \"téléphone\": \"0698765432\",\n            \"role\": \"PROPRIÉTAIRE\",\n            \"scoreSatisfaction\": 5,\n            \"anneeNaissance\": 1988,\n            \"sexe\": \"FEMME\",\n            \"dateCréation\": \"2024-11-12\"\n        }\n    },\n    \"dateArrivée\": \"2025-01-10\",\n    \"dateDépart\": \"2025-01-15\",\n    \"dateRéservation\": \"2024-10-26\",\n    \"prix\": 450,\n    \"status\": \"ACCEPTE\"\n}"
+						}
+					]
+				},
+				{
+					"name": "créer utilisateur",
+					"protocolProfileBehavior": {
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nom\": \"ben othman\",\n    \"prénom\": \"selim\",\n    \"email\": \"selim.be2nothman@example.com\",\n    \"motDePasse\": \"motdepasse123\",\n    \"téléphone\": \"0612345678\",\n    \"role\": \"LOCATAIRE\",\n    \"scoreSatisfaction\": 4.5,\n    \"anneeNaissance\": 1990,\n    \"sexe\": \"HOMME\",\n    \"dateCréation\": \"2024-11-12\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "modifier numéro d'utilisateur ou nom",
+					"protocolProfileBehavior": {
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nom\": \"ben othman\",\r\n    \"prénom\": \"selim\",\r\n    \"email\": \"selim.benothman@example.com\",\r\n    \"motDePasse\": \"motdepasse123\",\r\n    \"téléphone\": \"0612345678\",\r\n    \"role\": \"PROPRIETAIREE\",\r\n    \"scoreSatisfaction\": 4.5,\r\n    \"anneeNaissance\": 1990,\r\n    \"sexe\": \"HOMME\",\r\n    \"dateCréation\": \"2024-11-12\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs/9",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs",
+								"9"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "modifier son prénom",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"Prénom\": \"Selimmmmmm\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/2",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"2"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json",
+									"description": "",
+									"type": "text"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": 2,\n    \"nom\": \"Ben Othman\",\n    \"prénom\": \"Selimmmmm\",\n    \"email\": \"selim.benothman@example.com\",\n    \"téléphone\": \"514-555-5678\",\n    \"role\": \"locataire\",\n    \"scoreSatisfaction\":0.0,\n    \"anneNaissance\": 1992,\n    \"sexe\": \"Homme\",\n    \"dateCreation\": \"20-10-2024\"\n}"
+						},
+						{
+							"name": "modifier son numéro de téléphone",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"Téléphone\": \"123-456-7890\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json",
+									"description": "",
+									"type": "text"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"nom\": \"Barbier\",\n    \"prénom\": \"Josephine\",\n    \"email\": \"josephine@gmail.com\",\n    \"téléphone\": \"514-444-4733\",\n    \"role\": \"propriétaire\",\n    \"scoreSatisfaction\":2.9,\n    \"anneNaissance\": 2002,\n    \"sexe\": \"Femme\",\n    \"dateCreation\": \"2024-02-02\"\n}"
+						}
+					]
+				},
+				{
+					"name": "supprimer utilisateurs par id",
+					"protocolProfileBehavior": {
+						"protocolVersion": "http1"
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{serveur}}/utilisateurs/8",
+							"host": [
+								"{{serveur}}"
+							],
+							"path": [
+								"utilisateurs",
+								"8"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "supprimer utilisateur par id existant",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/1",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"1"
+									]
+								}
+							},
+							"status": "No Content",
+							"code": 204,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json",
+									"description": "",
+									"type": "text"
+								}
+							],
+							"cookie": [],
+							"body": ""
+						},
+						{
+							"name": "supprimer un utilisateur inexistant",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{serveur}}/utilisateurs/3",
+									"host": [
+										"{{serveur}}"
+									],
+									"path": [
+										"utilisateurs",
+										"3"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json",
+									"description": "",
+									"type": "text"
+								}
+							],
+							"cookie": [],
+							"body": "{\r\n    \"message\": \"404 Utilisateur Not Found\"\r\n}"
+						}
+					]
+				}
+			],
+			"auth": {
+				"type": "oauth2",
+				"oauth2": [
+					{
+						"key": "username",
+						"value": "marie.martin@example.com",
+						"type": "string"
+					},
+					{
+						"key": "clientId",
+						"value": "{{Selim_Client}}",
+						"type": "string"
+					},
+					{
+						"key": "tokenName",
+						"value": "PropriétaireToken",
+						"type": "string"
+					},
+					{
+						"key": "tokenRequestParams",
+						"value": [
+							{
+								"key": "audience",
+								"value": "https://firebnb.com",
+								"enabled": true,
+								"send_as": "request_body"
+							}
+						],
+						"type": "any"
+					},
+					{
+						"key": "password",
+						"value": "selim2020.",
+						"type": "string"
+					},
+					{
+						"key": "clientSecret",
+						"value": "{{Selim_Client secret }}",
+						"type": "string"
+					},
+					{
+						"key": "accessTokenUrl",
+						"value": "https://dev-8dddptjinchz16ai.us.auth0.com/oauth/token",
+						"type": "string"
+					},
+					{
+						"key": "scope",
+						"value": "openid",
+						"type": "string"
+					},
+					{
+						"key": "grant_type",
+						"value": "password_credentials",
+						"type": "string"
+					},
+					{
+						"key": "addTokenTo",
+						"value": "header",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "oauth2",
+		"oauth2": [
+			{
+				"key": "accessTokenUrl",
+				"value": "",
+				"type": "string"
+			},
+			{
+				"key": "password",
+				"value": "{{Sophie_proprioMDP}}",
+				"type": "string"
+			},
+			{
+				"key": "username",
+				"value": "{{Sophie_proprioID}}",
+				"type": "string"
+			},
+			{
+				"key": "clientSecret",
+				"value": "{{Josephine_clientSecret}}",
+				"type": "string"
+			},
+			{
+				"key": "clientId",
+				"value": "{{Josephine_clientID}}",
+				"type": "string"
+			},
+			{
+				"key": "tokenName",
+				"value": "Token de propriétaire",
+				"type": "string"
+			},
+			{
+				"key": "tokenRequestParams",
+				"value": [
+					{
+						"key": "audience",
+						"value": "http://idefix.dti.crosemont.quebec:9019/api/",
+						"enabled": true,
+						"send_as": "request_body"
+					}
+				],
+				"type": "any"
+			},
+			{
+				"key": "scope",
+				"value": "openid",
+				"type": "string"
+			},
+			{
+				"key": "grant_type",
+				"value": "password_credentials",
+				"type": "string"
+			},
+			{
+				"key": "addTokenTo",
+				"value": "header",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "serveur",
+			"value": "http://idefix.dti.crosemont.quebec:9019/api"
+		},
+		{
+			"key": "Josephine_serveur_authentification",
+			"value": "https://dev-stciqh8w1nj7tlwl.us.auth0.com/oauth/token",
+			"type": "string"
+		},
+		{
+			"key": "Josephine_clientID",
+			"value": "MhcNhZMn7boqoebjbbWMwcz9QDGVJmzc",
+			"type": "string"
+		},
+		{
+			"key": "Josephine_clientSecret",
+			"value": "Vnye-xhBmuBhdx9l_jKL4-qo73xRtVrOdXYj42p7xHDzoWvhJh5iCWfcTQqTowZW",
+			"type": "string"
+		},
+		{
+			"key": "Sophie_proprioID",
+			"value": "sophie.martin@example.com",
+			"type": "string"
+		},
+		{
+			"key": "Sophie_proprioMDP",
+			"value": "motdepasse456sophie.martin@example.com",
+			"type": "string"
+		},
+		{
+			"key": "serveurSelim",
+			"value": "http://idefix.dti.crosemont.quebec:9048/api",
+			"type": "string"
+		},
+		{
+			"key": "Selim_server_authentification\n",
+			"value": "https://dev-8dddptjinchz16ai.us.auth0.com/oauth/token",
+			"type": "string"
+		},
+		{
+			"key": "Selim_Client",
+			"value": "x9dvahF8TYUnVE8TyDLoEbuhHSIT1TxL",
+			"type": "string"
+		},
+		{
+			"key": "userFirebnb ID",
+			"value": "userfirebnb@gmail.com",
+			"type": "string"
+		},
+		{
+			"key": "userFirebnb mdp",
+			"value": "Selim2020",
+			"type": "string"
+		},
+		{
+			"key": "Selim_Client secret ",
+			"value": "O3zazZdBy-NBBOMo4VzYMSbBuPgHs0q0adcc42Tz8KGB0pYsfMx7Nb7DXWD0TXlO",
+			"type": "string"
+		}
+	]
+}
