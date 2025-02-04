@@ -1,0 +1,74 @@
+-- Utilisateur
+CREATE TABLE Utilisateur (
+    id INT AUTO_INCREMENT NOT NULL,
+    nom VARCHAR(255) NOT NULL,
+    prenom VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    motDePasse VARCHAR(255) NOT NULL,
+    telephone VARCHAR(255) NOT NULL,
+    role ENUM('LOCATAIRE', 'PROPRIÉTAIRE') NOT NULL,
+    scoreSatisfaction DOUBLE DEFAULT 0.0 NOT NULL,
+    anneeNaissance INT(4),
+    sexe ENUM('HOMME', 'FEMME', 'AUTRE'),
+    dateCreation DATE NOT NULL DEFAULT (CURRENT_DATE),
+    PRIMARY KEY (id)
+);
+
+-- Propriete
+CREATE TABLE Propriete (
+    id INT AUTO_INCREMENT NOT NULL,
+    titre VARCHAR(255),
+    description TEXT,
+    adresse VARCHAR(255),
+    nbChambres INT NOT NULL,
+    nbSallesDeBain INT,
+    capaciteMax INT NOT NULL,
+    prixParNuit DOUBLE NOT NULL,
+    animauxAcceptes BOOLEAN,
+    utilisateurId INT NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY (utilisateurId) REFERENCES Utilisateur(id)
+);
+
+-- Reservation
+CREATE TABLE Reservation (
+    id INT AUTO_INCREMENT NOT NULL,
+    utilisateurId INT NOT NULL,
+    proprieteId INT NOT NULL,
+    dateArrive DATE,
+    dateSortie DATE,
+    dateReservation DATE,
+    prix DOUBLE,
+    status ENUM('EN_ATTENTE', 'ACCEPTÉ', 'REFUSÉ', 'COMPLÉTÉ', 'ANNULÉ'),
+    PRIMARY KEY (id),
+    FOREIGN KEY (utilisateurId) REFERENCES Utilisateur(id),
+    FOREIGN KEY (proprieteId) REFERENCES Propriete(id)
+);
+
+CREATE TABLE `photos` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `photo` blob NOT NULL,
+  `proprieteId` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `propriete_id_idx` (`proprieteId`),
+  CONSTRAINT `propriete_id` FOREIGN KEY (`proprieteId`) REFERENCES `Propriete` (`id`)
+);
+
+CREATE TABLE `datesDisponibles` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `dateDebut` Date,
+  `dateFin` Date,
+  `proprieteId` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `propriete_id_idx` (`proprieteId`),
+  CONSTRAINT `propriete_idDate` FOREIGN KEY (`proprieteId`) REFERENCES `Propriete` (`id`)
+  );
+  
+  CREATE TABLE `equipements` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nom` blob NOT NULL,
+  `proprieteId` int NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `propriete_id_idx` (`proprieteId`),
+  CONSTRAINT `propriete_idEquip` FOREIGN KEY (`proprieteId`) REFERENCES `Propriete` (`id`)
+);
